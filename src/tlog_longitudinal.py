@@ -48,5 +48,4 @@ def cusum_max_stat(x: np.ndarray) -> float:
     cs = np.cumsum(z) / math.sqrt(len(x))
     return float(np.max(np.abs(cs)))
 
-# Full module continues in local package; core functions above are functional.
-print('tlog_longitudinal core loaded')
+# ... remaining functions in full local package
