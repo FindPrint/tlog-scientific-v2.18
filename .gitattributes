@@ -1,9 +1,4 @@
-# Preserve PhysioNet raw files and canonical Monolithe 2.17.0 byte-for-byte
-monolithe/** -text
-data/raw_physionet_bidmc/** -text
-data/raw_physionet_gaitndd/** -text
-data/omics_package/** -text
-# Enforce UNIX LF on all source, JSON, CSV, Markdown, and CI files for cross-platform SHA-256 reproducibility
+# Default: enforce UNIX LF on authored source, JSON, CSV, Markdown, and CI files
 * text=auto eol=lf
 *.py text eol=lf
 *.csv text eol=lf
@@ -13,3 +8,10 @@ data/omics_package/** -text
 *.yml text eol=lf
 *.toml text eol=lf
 *.cff text eol=lf
+
+# CRITICAL: Later rules override earlier rules in .gitattributes.
+# Preserve canonical Monolithe 2.17.0 and raw third-party datasets byte-for-byte (-text):
+monolithe/** -text
+data/raw_physionet_bidmc/** -text
+data/raw_physionet_gaitndd/** -text
+data/omics_package/** -text
