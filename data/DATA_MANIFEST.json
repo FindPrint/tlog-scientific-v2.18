@@ -1,1 +1,851 @@
-{"note": "Full DATA_MANIFEST.json with SHA-256 and ODC-By 1.0 is in the local ZIP package. Download script available."}
+{
+  "manifest_version": "2.20.0",
+  "generated_date": "2026-12-31",
+  "monolithe_reference": {
+    "path": "monolithe/Monolithe_2_17_0_Theoreme_Tlog.py",
+    "bytes": 853599,
+    "sha256": "dab8ea820beacd763d5d1efbf6a36b56b46466c311dc6764c131cb169f614667",
+    "archive_repo": "https://github.com/FindPrint/theoreme-tlog-archive",
+    "note": "Byte-for-byte intact from ThéorèmeTlog.zip (verified in Volet 0)."
+  },
+  "sources": [
+    {
+      "name": "PhysioNet BIDMC PPG and Respiration Dataset",
+      "version": "1.0.0",
+      "doi": "10.13026/C2208R",
+      "license": "ODC-By 1.0",
+      "url": "https://physionet.org/content/bidmc/1.0.0/",
+      "citation": "Pimentel M. A. F. et al. (2017), IEEE Trans. Biomed. Eng. 64(8), 1914-1923.",
+      "files": [
+        {
+          "filename": "bidmc_01_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_01_Fix.txt",
+          "bytes": 830,
+          "sha256": "5acedc860fdf03ac117b333bc0ef6b6579fe066382ba89abfd14ccc863b83831"
+        },
+        {
+          "filename": "bidmc_01_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_01_Numerics.csv",
+          "bytes": 7644,
+          "sha256": "27d43794cf2e7150db10e8bfe61d2bfdb26873a8f1629ffc5fbee5c9a4eb6ef5"
+        },
+        {
+          "filename": "bidmc_01_Signals_12.5Hz.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_01_Signals_12.5Hz.csv",
+          "bytes": 178457,
+          "sha256": "6f73d69d01def0ecbe5b7e4f293bf519447193de67679af21d407a8964f6ad1d"
+        },
+        {
+          "filename": "bidmc_02_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_02_Fix.txt",
+          "bytes": 830,
+          "sha256": "d201db17781166b11c865c64bfc0c2a2f292d66462f9f5ff5a666a25aa7ecb24"
+        },
+        {
+          "filename": "bidmc_02_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_02_Numerics.csv",
+          "bytes": 8094,
+          "sha256": "99aef20b2846815d45ecde184da753de58c8a85b7dd7af74a2f4c5282013704d"
+        },
+        {
+          "filename": "bidmc_02_Signals_12.5Hz.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_02_Signals_12.5Hz.csv",
+          "bytes": 183372,
+          "sha256": "db573051c16fe392ede3851782666e6fd310cac32808424381314cd5417d658b"
+        },
+        {
+          "filename": "bidmc_03_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_03_Fix.txt",
+          "bytes": 835,
+          "sha256": "1dabc778bfd78ca9507e2090a8a3dd64ea431a2b400df947c5f36185ccc70c71"
+        },
+        {
+          "filename": "bidmc_03_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_03_Numerics.csv",
+          "bytes": 7619,
+          "sha256": "6666475c072fe079f35f1fffe0890a97b56d1086985f8a5d76a23b88eb6c6036"
+        },
+        {
+          "filename": "bidmc_03_Signals_12.5Hz.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_03_Signals_12.5Hz.csv",
+          "bytes": 208589,
+          "sha256": "a0ebdeed4d10c1450d7848e364568b3e78dd1aed07436e8c3171158aebf1c8e4"
+        },
+        {
+          "filename": "bidmc_04_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_04_Fix.txt",
+          "bytes": 835,
+          "sha256": "827cd32b04c38784aeb20cc682ad6cb52f42499eaf8432037fcd640c11f09387"
+        },
+        {
+          "filename": "bidmc_04_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_04_Numerics.csv",
+          "bytes": 7618,
+          "sha256": "2d3f34558f11ae5ff4170793942c86fd76ecc9c11a3868fd9dbaabf3249ee121"
+        },
+        {
+          "filename": "bidmc_04_Signals_12.5Hz.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_04_Signals_12.5Hz.csv",
+          "bytes": 176027,
+          "sha256": "8171ebd334488d2d0b4c6e17869317a0f4bcdd2de20709d05e06a54f41cf812b"
+        },
+        {
+          "filename": "bidmc_05_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_05_Fix.txt",
+          "bytes": 830,
+          "sha256": "e690cbdeee11e7309bff2ff44810f5f1a3b8e88c3ce7654e1d3ffce3581fa0a2"
+        },
+        {
+          "filename": "bidmc_05_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_05_Numerics.csv",
+          "bytes": 7836,
+          "sha256": "b26e17895c9961bf36c0172e0da2fd58120e30ab6df5c21a3cfc56665630c308"
+        },
+        {
+          "filename": "bidmc_05_Signals_12.5Hz.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_05_Signals_12.5Hz.csv",
+          "bytes": 176881,
+          "sha256": "b28e7f809360f9344af1f86bfb1fc39570f2c6e9d2a412d3e3982da634093fa3"
+        },
+        {
+          "filename": "bidmc_06_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_06_Fix.txt",
+          "bytes": 840,
+          "sha256": "19eddcfc359689d59b21cbecaed9952ee720903d208162c625c33f2cfd586599"
+        },
+        {
+          "filename": "bidmc_06_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_06_Numerics.csv",
+          "bytes": 7619,
+          "sha256": "d7b221639fe1baa3360544ac6507af78871ec190ac79a44f122ddde119c22d05"
+        },
+        {
+          "filename": "bidmc_06_Signals_12.5Hz.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_06_Signals_12.5Hz.csv",
+          "bytes": 220167,
+          "sha256": "30024e046b8d218c4ac7838cb34084aa8ed17883a87869acbfc37cf1ecda81a8"
+        },
+        {
+          "filename": "bidmc_07_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_07_Fix.txt",
+          "bytes": 840,
+          "sha256": "06ec092cc3fb5dd5dc295eb9fcb660b8724206f26a6178d0801a58b0b99d5309"
+        },
+        {
+          "filename": "bidmc_07_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_07_Numerics.csv",
+          "bytes": 7619,
+          "sha256": "ea43103b33f9cb4d5b99076d642f79819b971a5b177dae8e30718f32bd240d00"
+        },
+        {
+          "filename": "bidmc_08_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_08_Fix.txt",
+          "bytes": 840,
+          "sha256": "082ddc305c5caf7ffd0f577ed7203c7fb4bf1533c562ed9683e58b67acdebfc1"
+        },
+        {
+          "filename": "bidmc_08_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_08_Numerics.csv",
+          "bytes": 8304,
+          "sha256": "a2d66b1e07d2845a3a9e50329bdea1288fa98f7adaca5cd8077cb091104c96f2"
+        },
+        {
+          "filename": "bidmc_09_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_09_Fix.txt",
+          "bytes": 833,
+          "sha256": "7ca0bf2488078c96787ba8030337b1dbcd858c7e095320096f682cb15237e505"
+        },
+        {
+          "filename": "bidmc_09_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_09_Numerics.csv",
+          "bytes": 7618,
+          "sha256": "f73d989891d2eed70868750aa9529c148bd90d771b4c8b199e815c68f00f7932"
+        },
+        {
+          "filename": "bidmc_10_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_10_Fix.txt",
+          "bytes": 835,
+          "sha256": "e2bf5eadbf6130b02dbeb3ced89f3dd1e573a9632c3bbf72ca5afbeead19b0d5"
+        },
+        {
+          "filename": "bidmc_10_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_10_Numerics.csv",
+          "bytes": 7638,
+          "sha256": "fc697ba7af8bb74eed871ab0eba10f4913ad14633e9e6b6337cdc19d03fb6df0"
+        },
+        {
+          "filename": "bidmc_11_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_11_Fix.txt",
+          "bytes": 830,
+          "sha256": "598dac42dd0598a149de95e46808326d7683037f0b0870e8d98f9df636e16ed7"
+        },
+        {
+          "filename": "bidmc_11_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_11_Numerics.csv",
+          "bytes": 7760,
+          "sha256": "8adf747b0c52ea69cea47a8562149b68cb900b9b99215e6e17a33f88ad62f664"
+        },
+        {
+          "filename": "bidmc_12_Fix.txt",
+          "path": "data/raw_physionet_bidmc/bidmc_12_Fix.txt",
+          "bytes": 830,
+          "sha256": "2c7ee62e7a53bbaa8018b3b5e601f91f6571ca82e930a26b555082671faa2384"
+        },
+        {
+          "filename": "bidmc_12_Numerics.csv",
+          "path": "data/raw_physionet_bidmc/bidmc_12_Numerics.csv",
+          "bytes": 7618,
+          "sha256": "9add05d655e275b955bd8462be9c65433eb9c6433d0c567f25b6f984ccdbd8d4"
+        },
+        {
+          "filename": "SOURCE_ET_LICENCE.md",
+          "path": "data/raw_physionet_bidmc/SOURCE_ET_LICENCE.md",
+          "bytes": 1196,
+          "sha256": "15441c84e72bd7d0206e850ad216464b244864d718d2858b6d14238fd1f7141c"
+        }
+      ],
+      "n_files": 31
+    },
+    {
+      "name": "PhysioNet Gait in Neurodegenerative Disease Database (gaitndd)",
+      "version": "1.0.0",
+      "doi": "10.13026/C27G6C",
+      "license": "ODC-By 1.0",
+      "url": "https://physionet.org/content/gaitndd/1.0.0/",
+      "citation": "Hausdorff J. M. et al. (2000), J. Appl. Physiol. 88(6), 2045-2053.",
+      "note": "64 real human subjects (16 control, 15 Parkinson, 20 Huntington, 13 ALS), verified against official PhysioNet SHA256SUMS.txt.",
+      "files": [
+        {
+          "filename": "als1.ts",
+          "path": "data/raw_physionet_gaitndd/als1.ts",
+          "bytes": 17008,
+          "sha256": "fab9430aba632de571d97bb7cd65e01f6b2d93a09066dd41c0f7003dbfd1383c"
+        },
+        {
+          "filename": "als10.ts",
+          "path": "data/raw_physionet_gaitndd/als10.ts",
+          "bytes": 21579,
+          "sha256": "6bc1d65f1df7feb5ca768a6527d9cf3e0841e731dfc68edacfa67e3e1b391749"
+        },
+        {
+          "filename": "als11.ts",
+          "path": "data/raw_physionet_gaitndd/als11.ts",
+          "bytes": 20087,
+          "sha256": "4bdf4a7729b4fc6e06a75a7c6972ef16dcfa09c6ab1b1ff351ec7c089db99f25"
+        },
+        {
+          "filename": "als12.ts",
+          "path": "data/raw_physionet_gaitndd/als12.ts",
+          "bytes": 10698,
+          "sha256": "f5ab14ed6250c9d3f390ff1ec1b5904e5e85e87ff9d1fc3cc13ea4e96d24e3fe"
+        },
+        {
+          "filename": "als13.ts",
+          "path": "data/raw_physionet_gaitndd/als13.ts",
+          "bytes": 16051,
+          "sha256": "d4a8e492bce61e00e8dfc6b65cd4dfa1229cecc6c276a163073f702dd0251301"
+        },
+        {
+          "filename": "als2.ts",
+          "path": "data/raw_physionet_gaitndd/als2.ts",
+          "bytes": 21227,
+          "sha256": "e48f7fa8b64e24ffaebf346284e0df719fe71d08ce85965bbf1a3531a1093a16"
+        },
+        {
+          "filename": "als3.ts",
+          "path": "data/raw_physionet_gaitndd/als3.ts",
+          "bytes": 18849,
+          "sha256": "0c7ad1dc5763f847007ef64dabce386de68e54ce8790b64dd4ae65aff2b34a39"
+        },
+        {
+          "filename": "als4.ts",
+          "path": "data/raw_physionet_gaitndd/als4.ts",
+          "bytes": 11837,
+          "sha256": "7c6290be41297120390084ad66cc4f69064d754b43b2d05cca444d40ca87c72f"
+        },
+        {
+          "filename": "als5.ts",
+          "path": "data/raw_physionet_gaitndd/als5.ts",
+          "bytes": 18071,
+          "sha256": "b53dac71ad38b68531c3f10f0e49e14347a4955d8c8b061782f5e0b549421627"
+        },
+        {
+          "filename": "als6.ts",
+          "path": "data/raw_physionet_gaitndd/als6.ts",
+          "bytes": 15438,
+          "sha256": "34f88755f111c432654c1be09efcee9b6e7541c9d7a264a639d9faacf6fcf1ba"
+        },
+        {
+          "filename": "als7.ts",
+          "path": "data/raw_physionet_gaitndd/als7.ts",
+          "bytes": 13984,
+          "sha256": "4195e7b387fc8848a5c17fbb1a9834eab15230922d4a46507dedae03b2dcd043"
+        },
+        {
+          "filename": "als8.ts",
+          "path": "data/raw_physionet_gaitndd/als8.ts",
+          "bytes": 20349,
+          "sha256": "3a242c3b1fc77f2ec6edf355a14b346563a41e0438aa8e53ec8f9df68315fb02"
+        },
+        {
+          "filename": "als9.ts",
+          "path": "data/raw_physionet_gaitndd/als9.ts",
+          "bytes": 18592,
+          "sha256": "77e38e81d30359148036a2714394edf2beb37598c28ebbe70c8c3f986058ffc4"
+        },
+        {
+          "filename": "control1.ts",
+          "path": "data/raw_physionet_gaitndd/control1.ts",
+          "bytes": 22718,
+          "sha256": "7a4141329960d75fb6a3c96dffb1e41d2f1e80fbee495874e363ab06bdf1c223"
+        },
+        {
+          "filename": "control10.ts",
+          "path": "data/raw_physionet_gaitndd/control10.ts",
+          "bytes": 24297,
+          "sha256": "0d287447d9292b4a51f3b7cb972a1357ad2a8c3c7ce6a55b08c3f16ad5afa14c"
+        },
+        {
+          "filename": "control11.ts",
+          "path": "data/raw_physionet_gaitndd/control11.ts",
+          "bytes": 23596,
+          "sha256": "08627c635a81ef0642127b814cfba0b1743ef8ee0af0c600786c873536b9c718"
+        },
+        {
+          "filename": "control12.ts",
+          "path": "data/raw_physionet_gaitndd/control12.ts",
+          "bytes": 21403,
+          "sha256": "3d70eddf9b365a4b1bd98a71de7aa44a838c2bef89d95ab54057b1fd73687a13"
+        },
+        {
+          "filename": "control13.ts",
+          "path": "data/raw_physionet_gaitndd/control13.ts",
+          "bytes": 22017,
+          "sha256": "df3cd3cc29e1987cdc47c1d69fbde9f8250abab9476041362378bb8b1ac9a92b"
+        },
+        {
+          "filename": "control14.ts",
+          "path": "data/raw_physionet_gaitndd/control14.ts",
+          "bytes": 21843,
+          "sha256": "cb7f6f7761e8ace34e5c7c37a67fbf73407090cc44724c7e4ed9a26812abec5e"
+        },
+        {
+          "filename": "control15.ts",
+          "path": "data/raw_physionet_gaitndd/control15.ts",
+          "bytes": 17370,
+          "sha256": "d99b240b07871c6365ebfadb55e1d27e65a8367e80447f21b7d81a48fc25c9f6"
+        },
+        {
+          "filename": "control16.ts",
+          "path": "data/raw_physionet_gaitndd/control16.ts",
+          "bytes": 21928,
+          "sha256": "769cfa70fdf67bac0605f83902015b5d48f65365cbb10c81681a54751a0d01cd"
+        },
+        {
+          "filename": "control2.ts",
+          "path": "data/raw_physionet_gaitndd/control2.ts",
+          "bytes": 21140,
+          "sha256": "80cb31c2fd416c00898f92e9e5ff432dd922fd5f26eade639b5a7dab4b83c786"
+        },
+        {
+          "filename": "control3.ts",
+          "path": "data/raw_physionet_gaitndd/control3.ts",
+          "bytes": 22368,
+          "sha256": "455e706cfc4ee875da073f821a89a6ebb07ad1c95f49eed2018397013f6280d2"
+        },
+        {
+          "filename": "control4.ts",
+          "path": "data/raw_physionet_gaitndd/control4.ts",
+          "bytes": 23420,
+          "sha256": "5d105cc3216658aaa29515049177abdfade9782bc28f6687557e209445bd1710"
+        },
+        {
+          "filename": "control5.ts",
+          "path": "data/raw_physionet_gaitndd/control5.ts",
+          "bytes": 21929,
+          "sha256": "382f1c0eb3d730f331b16ce2a83ce34c67967cb89afe895ecc84586622099b77"
+        },
+        {
+          "filename": "control6.ts",
+          "path": "data/raw_physionet_gaitndd/control6.ts",
+          "bytes": 23685,
+          "sha256": "ea380ba3fbbc9c0216b91bfcfdbc9859f2687c0177a905b106a53c2c69fd4eee"
+        },
+        {
+          "filename": "control7.ts",
+          "path": "data/raw_physionet_gaitndd/control7.ts",
+          "bytes": 22807,
+          "sha256": "d9f2b338cf17161c2a06b669bf7839257519197a11698cd8fcf0974c633b446e"
+        },
+        {
+          "filename": "control8.ts",
+          "path": "data/raw_physionet_gaitndd/control8.ts",
+          "bytes": 22894,
+          "sha256": "1cb5dde664a9f517222394dafbb66f8df763083a386a8fc2af8540bdbefe03ba"
+        },
+        {
+          "filename": "control9.ts",
+          "path": "data/raw_physionet_gaitndd/control9.ts",
+          "bytes": 24122,
+          "sha256": "6ea565a20e8206b44afb281eba8dcb12a33f0f72d4a8c06315fcfb2bfe844ed7"
+        },
+        {
+          "filename": "hunt1.ts",
+          "path": "data/raw_physionet_gaitndd/hunt1.ts",
+          "bytes": 27193,
+          "sha256": "b9fb4dae2dc1c9f345f2454889a06a3dfbf2ad5da60aad25cbfdd583b92eb3a7"
+        },
+        {
+          "filename": "hunt10.ts",
+          "path": "data/raw_physionet_gaitndd/hunt10.ts",
+          "bytes": 19296,
+          "sha256": "7ae9bf7e6fed70c088af0bec1818171dcf692bacf81a9afe8cef6013e02d44fe"
+        },
+        {
+          "filename": "hunt11.ts",
+          "path": "data/raw_physionet_gaitndd/hunt11.ts",
+          "bytes": 20965,
+          "sha256": "7d851238da00f62f55e3a29f6e6ce3031c2cedc5c47156801bd227e00ab90d5d"
+        },
+        {
+          "filename": "hunt12.ts",
+          "path": "data/raw_physionet_gaitndd/hunt12.ts",
+          "bytes": 22631,
+          "sha256": "7589a1fdfda626d6e5c2e4142985b7467eea8b3578fae7ea8aa92f9d30933614"
+        },
+        {
+          "filename": "hunt13.ts",
+          "path": "data/raw_physionet_gaitndd/hunt13.ts",
+          "bytes": 14651,
+          "sha256": "80744ebe1f9341bf1cd48ff7efd6a4c03568fde5565993e365867aeaf4abdc3b"
+        },
+        {
+          "filename": "hunt14.ts",
+          "path": "data/raw_physionet_gaitndd/hunt14.ts",
+          "bytes": 22363,
+          "sha256": "2349206d7350483d5a01ef5e7f5df4be0d09be6ee12695405bba4c658c44e317"
+        },
+        {
+          "filename": "hunt15.ts",
+          "path": "data/raw_physionet_gaitndd/hunt15.ts",
+          "bytes": 19027,
+          "sha256": "b5e654fbfde5e408a1e7b69daff832dd2e9c88746eefda86ede3df6b6d3c3bee"
+        },
+        {
+          "filename": "hunt16.ts",
+          "path": "data/raw_physionet_gaitndd/hunt16.ts",
+          "bytes": 16664,
+          "sha256": "f15b34a140c6cce22081ab5cf5d2bbc3a73e874216dd09bd6041c73821efb6cd"
+        },
+        {
+          "filename": "hunt17.ts",
+          "path": "data/raw_physionet_gaitndd/hunt17.ts",
+          "bytes": 21752,
+          "sha256": "06d813f8320fb130ff12f108d4e2829dec69b18d72b9409bc1d93f6c64224a05"
+        },
+        {
+          "filename": "hunt18.ts",
+          "path": "data/raw_physionet_gaitndd/hunt18.ts",
+          "bytes": 22100,
+          "sha256": "4880d60ed04540d29224b7768afaf26648b473787c25831f90da3cffe75d5ad0"
+        },
+        {
+          "filename": "hunt19.ts",
+          "path": "data/raw_physionet_gaitndd/hunt19.ts",
+          "bytes": 21314,
+          "sha256": "5048a87820a467db7d38034ee1b08abf58fb8af395653b7f5d1236da3847efde"
+        },
+        {
+          "filename": "hunt2.ts",
+          "path": "data/raw_physionet_gaitndd/hunt2.ts",
+          "bytes": 19742,
+          "sha256": "72cc2e6bbe2ef2017f82ba9cd3f55dffdbb393d87dcad0b8f1a6e3fc3fcf0dad"
+        },
+        {
+          "filename": "hunt20.ts",
+          "path": "data/raw_physionet_gaitndd/hunt20.ts",
+          "bytes": 21610,
+          "sha256": "6da3f74b015c78d59f3cd6141eaa9b72ea6f1c6cf583d3f880aafdb9f94a4d11"
+        },
+        {
+          "filename": "hunt3.ts",
+          "path": "data/raw_physionet_gaitndd/hunt3.ts",
+          "bytes": 20348,
+          "sha256": "0d85cf16e85ae99665c30153aab8fbfdb1a57631655d9156e36e6d0736d48fba"
+        },
+        {
+          "filename": "hunt4.ts",
+          "path": "data/raw_physionet_gaitndd/hunt4.ts",
+          "bytes": 23507,
+          "sha256": "ef9428ee130e91b8cef935e927efbd5253aad7f8aa88fd53c7931f9c325a100d"
+        },
+        {
+          "filename": "hunt5.ts",
+          "path": "data/raw_physionet_gaitndd/hunt5.ts",
+          "bytes": 23071,
+          "sha256": "eaef792e0150c862a1ab2878296fecbf4059620227a1ee5eb18c682f17c56fd4"
+        },
+        {
+          "filename": "hunt6.ts",
+          "path": "data/raw_physionet_gaitndd/hunt6.ts",
+          "bytes": 23069,
+          "sha256": "0776b192d226ad4347dd045ab5477b1c0d4d33559530c142b615e652434dd5d4"
+        },
+        {
+          "filename": "hunt7.ts",
+          "path": "data/raw_physionet_gaitndd/hunt7.ts",
+          "bytes": 20352,
+          "sha256": "0aae984766f921e2d08a5bfc8eb9783192dfae20cfb5d8ac8de03642c429c170"
+        },
+        {
+          "filename": "hunt8.ts",
+          "path": "data/raw_physionet_gaitndd/hunt8.ts",
+          "bytes": 22454,
+          "sha256": "189035f36afc255289f226e97a5431ffc46de463706be086774bd4c407a7102e"
+        },
+        {
+          "filename": "hunt9.ts",
+          "path": "data/raw_physionet_gaitndd/hunt9.ts",
+          "bytes": 23685,
+          "sha256": "9b78fcbf99c31399d134fa6dbcc065f4b8602afb9eba61b2bdf9c709159dc6b9"
+        },
+        {
+          "filename": "park1.ts",
+          "path": "data/raw_physionet_gaitndd/park1.ts",
+          "bytes": 21491,
+          "sha256": "6d2b0af6dc5b20fffb0ed1ca5b297049a82afbea522aea03d29b9a00f7e4a105"
+        },
+        {
+          "filename": "park10.ts",
+          "path": "data/raw_physionet_gaitndd/park10.ts",
+          "bytes": 25263,
+          "sha256": "857d8a17524c35560cc9909fd000bdf04e61c88bf1a6c211f61c4b3a79ef9221"
+        },
+        {
+          "filename": "park11.ts",
+          "path": "data/raw_physionet_gaitndd/park11.ts",
+          "bytes": 20174,
+          "sha256": "00a03c785b75c6f036a38f168514b86423aed0890a05547e79f1cc195c5e7f19"
+        },
+        {
+          "filename": "park12.ts",
+          "path": "data/raw_physionet_gaitndd/park12.ts",
+          "bytes": 21667,
+          "sha256": "5c02a1962a1e50146f2f37e80709994caff4b04ca5a7e3db45041bd7b36ab476"
+        },
+        {
+          "filename": "park13.ts",
+          "path": "data/raw_physionet_gaitndd/park13.ts",
+          "bytes": 22015,
+          "sha256": "4a9821c1beb9796634bd6762d122c88190a75e47db9479660394d6463393929b"
+        },
+        {
+          "filename": "park14.ts",
+          "path": "data/raw_physionet_gaitndd/park14.ts",
+          "bytes": 24403,
+          "sha256": "af64d5a4a8302c7a568c6b7b35115a1617fa59f1a2e5f784bd0aa63eeb1f1a8f"
+        },
+        {
+          "filename": "park15.ts",
+          "path": "data/raw_physionet_gaitndd/park15.ts",
+          "bytes": 20787,
+          "sha256": "dbe55b9b864ca175808d3fb366c5027f6d57175676d43175ad27edeaf7e4ef7b"
+        },
+        {
+          "filename": "park2.ts",
+          "path": "data/raw_physionet_gaitndd/park2.ts",
+          "bytes": 24298,
+          "sha256": "eeab743620b5a862154af15c5ada1ff1b943c4e4431c0975d31f42519c9fd7db"
+        },
+        {
+          "filename": "park3.ts",
+          "path": "data/raw_physionet_gaitndd/park3.ts",
+          "bytes": 20176,
+          "sha256": "938af54386cbc49f396e43b8910a234b847896954a84a4c74526ccbf8791e7c0"
+        },
+        {
+          "filename": "park4.ts",
+          "path": "data/raw_physionet_gaitndd/park4.ts",
+          "bytes": 19474,
+          "sha256": "d1d04784abe9bc4d81ccd94489cc550fba9d7cbc124f913936692f1667bb21a0"
+        },
+        {
+          "filename": "park5.ts",
+          "path": "data/raw_physionet_gaitndd/park5.ts",
+          "bytes": 23071,
+          "sha256": "1d5cff91eafa01e274d2743f256c2e63d88cad17dd1dbb4386552edf83456cbd"
+        },
+        {
+          "filename": "park6.ts",
+          "path": "data/raw_physionet_gaitndd/park6.ts",
+          "bytes": 23596,
+          "sha256": "e928629fa237ef1f7d194e983c995cc93b77222358f00bec729781c244c4eed2"
+        },
+        {
+          "filename": "park7.ts",
+          "path": "data/raw_physionet_gaitndd/park7.ts",
+          "bytes": 19820,
+          "sha256": "46fee4160156cf4bba13af17ffd264b57df177502be9b850a004090c0295ee9d"
+        },
+        {
+          "filename": "park8.ts",
+          "path": "data/raw_physionet_gaitndd/park8.ts",
+          "bytes": 17804,
+          "sha256": "887c385828e6a30bf34b78aebbdacbb44afc8222349c2967f9f8512fc7392664"
+        },
+        {
+          "filename": "park9.ts",
+          "path": "data/raw_physionet_gaitndd/park9.ts",
+          "bytes": 19474,
+          "sha256": "d7f18925b8125bc19e153f267fe24caf86a2e084a2f3a25bc73e0a80890c82d5"
+        },
+        {
+          "filename": "SHA256SUMS.txt",
+          "path": "data/raw_physionet_gaitndd/SHA256SUMS.txt",
+          "bytes": 24712,
+          "sha256": "7c3691a585b054541060406ddba0e56fd382956ab4993f478c88fad15fda80aa"
+        },
+        {
+          "filename": "SOURCE_ET_LICENCE.md",
+          "path": "data/raw_physionet_gaitndd/SOURCE_ET_LICENCE.md",
+          "bytes": 781,
+          "sha256": "f757dad5cb1d5bd2dbec969dc969fecf46b70fb442125e3c7de79f1b42f2aa1c"
+        },
+        {
+          "filename": "subject-description.txt",
+          "path": "data/raw_physionet_gaitndd/subject-description.txt",
+          "bytes": 2362,
+          "sha256": "4d145da3ef7d61ecf601cf6462cf65b5faa86487d5cfa241306421bd2b05d014"
+        }
+      ],
+      "n_files": 67
+    },
+    {
+      "name": "NCBI GEO Omics Extracts (PDAC + Breast PRMT5/WDR77 + PDAC CRISPR)",
+      "accessions": [
+        "GSE71989 (PDAC vs Normal microarray, PMID 27363020)",
+        "GSE75741 (Breast MDA-MB-231 WDR77/PRMT5 KD RNA-seq, PMID 28977470)",
+        "GSE161365 (PDAC 6 cell lines CRISPR screen)"
+      ],
+      "urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71989",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75741",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161365"
+      ],
+      "files": [
+        {
+          "filename": "gene_diff_ranked_with_symbols.csv",
+          "path": "data/omics_package/gene_diff_ranked_with_symbols.csv",
+          "bytes": 1936468,
+          "sha256": "bcd3f969e66b83bdf9273a5062c0a8a898c865c67a0506ae008f15fbf1a88253"
+        },
+        {
+          "filename": "prmt5_post_kd.csv",
+          "path": "data/omics_package/prmt5_post_kd.csv",
+          "bytes": 692756,
+          "sha256": "6deeec46880b3d24cc693aa95a3c3c3f36ef728ed1f68d9a8642c3985d9f6534"
+        },
+        {
+          "filename": "prmt5_pre_control.csv",
+          "path": "data/omics_package/prmt5_pre_control.csv",
+          "bytes": 692756,
+          "sha256": "182ebcfec061268dbf215904aa64c690599b11346ee9eb0482043379987091eb"
+        },
+        {
+          "filename": "shortlist_priority_targets.csv",
+          "path": "data/omics_package/shortlist_priority_targets.csv",
+          "bytes": 834,
+          "sha256": "462006b9987f10c7c86a47ab68fb43e696ddb360f077ab4d3b28102d3a93ae96"
+        },
+        {
+          "filename": "wdr77_post_kd.csv",
+          "path": "data/omics_package/wdr77_post_kd.csv",
+          "bytes": 692756,
+          "sha256": "4d8a7497a9abf09262b938d2a8a4553927ad4fecd4a9852db57f445ea016e489"
+        },
+        {
+          "filename": "wdr77_pre_control.csv",
+          "path": "data/omics_package/wdr77_pre_control.csv",
+          "bytes": 692756,
+          "sha256": "fef642c7eca58fc80a3d20e3acfc6f75b7c077f6cb3142b21b75946a306c5b61"
+        }
+      ],
+      "n_files": 6
+    },
+    {
+      "name": "Biomedical Evidence Snapshots (TCGA PanCancer Atlas, Open Targets, ChEMBL, ClinicalTrials.gov)",
+      "urls": [
+        "https://www.cbioportal.org/",
+        "https://platform-docs.opentargets.org/licence",
+        "https://www.ebi.ac.uk/chembl/",
+        "https://clinicaltrials.gov/"
+      ],
+      "note": "Deterministic API snapshots archived with SHA-256 checksums for full offline auditability.",
+      "files": [
+        {
+          "filename": "ch_adagrasib.json",
+          "path": "data/biomed_evidence/ch_adagrasib.json",
+          "bytes": 9204,
+          "sha256": "c1f6a379ba59ce369d6179443e0d1a51d989ea9fdc6f6558a057ca54d10bfe3e"
+        },
+        {
+          "filename": "ch_ag270.json",
+          "path": "data/biomed_evidence/ch_ag270.json",
+          "bytes": 21628,
+          "sha256": "4e54db37388ce5b3c793683a561fc03b15867347018f2170bf5d0405187f4310"
+        },
+        {
+          "filename": "ch_daraxonrasib.json",
+          "path": "data/biomed_evidence/ch_daraxonrasib.json",
+          "bytes": 7682,
+          "sha256": "286aa78a8ffc5b6a03aaa45a1dc962fab4512bc6ab2049e90371cb246c5867e4"
+        },
+        {
+          "filename": "ch_gsk3326595.json",
+          "path": "data/biomed_evidence/ch_gsk3326595.json",
+          "bytes": 11524,
+          "sha256": "0952591e63c74a571191c804da4d4d05cba2edc6f3e815a1e6898e0ade7cf499"
+        },
+        {
+          "filename": "ch_ide397.json",
+          "path": "data/biomed_evidence/ch_ide397.json",
+          "bytes": 4273,
+          "sha256": "29bd3accde6e3f9e7a5a87722a57871c1568a4f2d2f2bea82ae58437898c7e1d"
+        },
+        {
+          "filename": "ch_jnj64619178.json",
+          "path": "data/biomed_evidence/ch_jnj64619178.json",
+          "bytes": 25085,
+          "sha256": "3378fe811bbb6c63c20b643f2edec28900a7d3bbbb132829b38af36ba7bffc2b"
+        },
+        {
+          "filename": "ch_mrtx1133.json",
+          "path": "data/biomed_evidence/ch_mrtx1133.json",
+          "bytes": 31919,
+          "sha256": "d79d630ae47a80280f60b1ef46ef96207b70d451c4960f8d57947d64691de7d1"
+        },
+        {
+          "filename": "ch_mrtx1719.json",
+          "path": "data/biomed_evidence/ch_mrtx1719.json",
+          "bytes": 5227,
+          "sha256": "8f0cadc402e2eba7fc59a3f0faa9d74c72335a7b85a08d76f0fd34ca7dabce44"
+        },
+        {
+          "filename": "ch_onvansertib.json",
+          "path": "data/biomed_evidence/ch_onvansertib.json",
+          "bytes": 19579,
+          "sha256": "0006c6f98aae105075b00cb3f487f6a703af24c9be04ffb2ca67d4c14bb3b33f"
+        },
+        {
+          "filename": "ch_sotorasib.json",
+          "path": "data/biomed_evidence/ch_sotorasib.json",
+          "bytes": 20860,
+          "sha256": "886944daf33ae4d36a0aacf424d683c16a7e93839127821859c3990f38fe0d38"
+        },
+        {
+          "filename": "ch_tng462.json",
+          "path": "data/biomed_evidence/ch_tng462.json",
+          "bytes": 5617,
+          "sha256": "d56681b8482cb73b08aeb7d645a478e68d12244fcbdb4d67bb8288992343155f"
+        },
+        {
+          "filename": "ch_tng908.json",
+          "path": "data/biomed_evidence/ch_tng908.json",
+          "bytes": 4871,
+          "sha256": "4745f193603951a52e458a39097156b9e587bc2dc61e081de5d68df0b344cc36"
+        },
+        {
+          "filename": "ct_mtap_kras.json",
+          "path": "data/biomed_evidence/ct_mtap_kras.json",
+          "bytes": 39,
+          "sha256": "052730abf263478e4af90a816476ecfbc0c74937f0f4706bd3bada1e4761baa5"
+        },
+        {
+          "filename": "ct_mtap_prmt5.json",
+          "path": "data/biomed_evidence/ct_mtap_prmt5.json",
+          "bytes": 31051,
+          "sha256": "35a4377728b43f2cd5b80b18ffe6d44bc0449de200b72c4bfd3f7dbca7db2cb9"
+        },
+        {
+          "filename": "ct_pdac_activin.json",
+          "path": "data/biomed_evidence/ct_pdac_activin.json",
+          "bytes": 1712,
+          "sha256": "60219276319b819f8aa5f56ae7c3603d9c3497955232eeaf55eca92b280aedcd"
+        },
+        {
+          "filename": "ct_pdac_bimagrumab.json",
+          "path": "data/biomed_evidence/ct_pdac_bimagrumab.json",
+          "bytes": 843,
+          "sha256": "a3007abf18ec7c58951aaf444ec7ff52bae2d2c56db94d564b9309170f2b28f8"
+        },
+        {
+          "filename": "ct_pdac_kras_recruiting.json",
+          "path": "data/biomed_evidence/ct_pdac_kras_recruiting.json",
+          "bytes": 27164,
+          "sha256": "13aa734e0b286e7138bd2ba8362c965003d60f2ba0c354b5063d4241de8b6eba"
+        },
+        {
+          "filename": "ct_pdac_mat2a.json",
+          "path": "data/biomed_evidence/ct_pdac_mat2a.json",
+          "bytes": 1683,
+          "sha256": "13b2a780b46ccbbac04b13fcd6fdfe20a38e1148acacff5150c5e10de6ecbc27"
+        },
+        {
+          "filename": "ct_pdac_plk1.json",
+          "path": "data/biomed_evidence/ct_pdac_plk1.json",
+          "bytes": 3857,
+          "sha256": "e22f0852b1f9f1ff7e24056055c3313d67fa0c750eeb4909f246ffb2d1cde11d"
+        },
+        {
+          "filename": "ct_pdac_prmt5.json",
+          "path": "data/biomed_evidence/ct_pdac_prmt5.json",
+          "bytes": 10744,
+          "sha256": "0e3822c6e53137f35a6dc94ce9b00aa58db8bbfa0ae09fb68478c2fd741e8a91"
+        },
+        {
+          "filename": "ct_wdr77.json",
+          "path": "data/biomed_evidence/ct_wdr77.json",
+          "bytes": 39,
+          "sha256": "052730abf263478e4af90a816476ecfbc0c74937f0f4706bd3bada1e4761baa5"
+        },
+        {
+          "filename": "ot_pdac_search.json",
+          "path": "data/biomed_evidence/ot_pdac_search.json",
+          "bytes": 2195,
+          "sha256": "f53b871641ba07c8e9b5d5d89a3fc276695cb6f53b9230942f29c2cd56cd37f0"
+        },
+        {
+          "filename": "ot_targets_audit.json",
+          "path": "data/biomed_evidence/ot_targets_audit.json",
+          "bytes": 5151064,
+          "sha256": "835787c9afb96fe58cf04e0e9ca1a1d8c16abe9af4e574e0d0a9bc58e83827c2"
+        },
+        {
+          "filename": "ot_targets_diseases.json",
+          "path": "data/biomed_evidence/ot_targets_diseases.json",
+          "bytes": 404648,
+          "sha256": "f81a29804cd64855f4710c8c5bc699702e6bd5dc9b08d675bca09a1a856fb56f"
+        },
+        {
+          "filename": "ot_targets_essentiality.json",
+          "path": "data/biomed_evidence/ot_targets_essentiality.json",
+          "bytes": 1568,
+          "sha256": "637dcbb9261014249786bfbb9a03ad67ed94345d2eb5b2874c043028c1032b9e"
+        },
+        {
+          "filename": "SOURCE_ET_LICENCE.md",
+          "path": "data/biomed_evidence/SOURCE_ET_LICENCE.md",
+          "bytes": 2012,
+          "sha256": "54e5c37892e4e397524bb5f9c7dcdba13950070975dd172a8dc5a5b0300d0ed3"
+        },
+        {
+          "filename": "tcga_pancancer_9cancers_mtap_kras.json",
+          "path": "data/biomed_evidence/tcga_pancancer_9cancers_mtap_kras.json",
+          "bytes": 9398,
+          "sha256": "025323bf62181b392f9563f4b1d3cc6f96252bb3fbf8e4a3c7b66be1bd090f1a"
+        }
+      ],
+      "n_files": 27
+    }
+  ]
+}

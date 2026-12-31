@@ -1,0 +1,66 @@
+{
+  "totalCount": 2,
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT02262455",
+          "briefTitle": "Effects of STM 434 Alone or in Combination With Liposomal Doxorubicin in Patients With Ovarian Cancer or Other Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Santa Maria Biotherapeutics"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "STM 434"
+            },
+            {
+              "name": "Liposomal doxorubicin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03042442",
+          "briefTitle": "Relation Between Cachexia, Diabetes and periNeural Invasion in PANcreatic Cancer- Biomarkers Substudy"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Iuliu Hatieganu University of Medicine and Pharmacy"
+          }
+        },
+        "designModule": {},
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Point-of care biomarkers"
+            },
+            {
+              "name": "Clinical, venous blood samples, pancreatic tissue"
+            },
+            {
+              "name": "Follow-up"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

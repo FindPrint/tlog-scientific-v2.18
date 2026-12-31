@@ -1,0 +1,1216 @@
+{
+  "totalCount": 30,
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06883747",
+          "briefTitle": "Clinical Trial of BMS-986504 in Recurrent GBM Patients"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Nader Sanai"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Glioblastoma WHO Grade IV"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "EARLY_PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BMS-986504"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07382544",
+          "briefTitle": "Phase 1b Trial of BMS-986504 in Combination With Olaparib in Patients With MTAP Loss"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "M.D. Anderson Cancer Center"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Cancer",
+            "Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "MRTX1719"
+            },
+            {
+              "name": "Olaparib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06137144",
+          "briefTitle": "AZD3470 as Monotherapy or in Combination With Anticancer Agent(s) in Participants With Haematologic Malignancies."
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "AstraZeneca"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Lymphoma",
+            "Non-Hodgkin Lymphoma",
+            "Hodgkin Lymphoma",
+            "Peripheral T-cell Lymphoma (PTCL)",
+            "PTCL-NOS",
+            "ALCL",
+            "AITL"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "AZD3470"
+            },
+            {
+              "name": "Pembrolizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05094336",
+          "briefTitle": "A Study of Anvumetostat in Participants With Advanced MTAP-null Solid Tumors (MTAPESTRY 101)"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Amgen"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced MTAP-null Solid Tumors"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Anvumetostat"
+            },
+            {
+              "name": "Docetaxel"
+            },
+            {
+              "name": "Comparator Anvumetostat Test Tablet"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07777133",
+          "briefTitle": "A Study to Evaluate the Metabolism, the Routes and Extent of Elimination, and Drug Levels of [14C]Navlimetostat (BMS-986504) in Healthy Female Participants"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bristol-Myers Squibb"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Healthy Female Participants"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Navlimetostat"
+            },
+            {
+              "name": "[14C]Navlimetostat"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04794699",
+          "briefTitle": "Study of IDE397 in Participants With Solid Tumors Harboring MTAP Deletion"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "IDEAYA Biosciences"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "IDE397"
+            },
+            {
+              "name": "Sacituzumab govitecan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07897734",
+          "briefTitle": "TNG462-C103: Study to Evaluate the Safety, Tolerability, and Antitumor Activity of Vopimetostat in Combination With ERAS-0015 in Pancreatic and Non-Small Cell Lung Cancer (NSCLC) Patients"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Tango Therapeutics, Inc."
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "PDAC",
+            "PDAC - Pancreatic Ductal Adenocarcinoma",
+            "NSCLC",
+            "RAS Mutation",
+            "MTAP Deletion",
+            "Lung Cancer",
+            "Pancreatic Cancer Metastatic",
+            "Thoracic Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "vopimetostat"
+            },
+            {
+              "name": "ERAS-0015"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06914128",
+          "briefTitle": "A Study of PRMT5 Inhibitor BAY 3713372 in Participants With MTAP-deleted Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bayer"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "MTAP-deleted Solid Tumors"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BAY 3713372"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06973863",
+          "briefTitle": "A Study of PEP08 in Patients With MTAP-Del Advanced or Metastatic Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "PharmaEngine"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Solid Tumor",
+            "Solid Tumors",
+            "MTAP-deleted Solid Tumors",
+            "MTAP Deletion"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "PEP08"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07077434",
+          "briefTitle": "A Study to Assess Safety, Tolerability and Drug Levels of Navlimetostat (BMS-986504) in Participants With Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bristol-Myers Squibb"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Solid Tumors"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BMS-986504"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07800897",
+          "briefTitle": "A Study of Navlimetostat (BMS-986504) Drug Interactions and Food Effect in Healthy Participants"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bristol-Myers Squibb"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Healthy Female Adults"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Navlimetostat"
+            },
+            {
+              "name": "Itraconazole"
+            },
+            {
+              "name": "Rifampin"
+            },
+            {
+              "name": "Midazolam"
+            },
+            {
+              "name": "Pantoprazole"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07485049",
+          "briefTitle": "BGB-58067 in Newly Diagnosed Glioblastoma Patients With MTAP-Deleted Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Nader Sanai"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Glioblastoma (GBM)"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "EARLY_PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BGB-58067"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06333951",
+          "briefTitle": "Anvumetostat Alone or in Combination With Other Therapies in Subjects With Advanced Thoracic Tumors With Homozygous MTAP-deletion (Master Protocol) (MTAPESTRY 104)."
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Amgen"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Thoracic Tumors",
+            "Non-small Cell Lung Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Anvumetostat"
+            },
+            {
+              "name": "Carboplatin"
+            },
+            {
+              "name": "Paclitaxel"
+            },
+            {
+              "name": "Pembrolizumab"
+            },
+            {
+              "name": "Pemetrexed"
+            },
+            {
+              "name": "Sotorasib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07076121",
+          "briefTitle": "A Study Comparing Navlimetostat (BMS-986504) in Combination With Nab-paclitaxel and Gemcitabine Versus Placebo in Combination With Nab-paclitaxel and Gemcitabine in Participants With Untreated Metastatic Pancreatic Ductal Adenocarcinoma With Homozygous MTAP Deletion (MountainTAP-30)"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bristol-Myers Squibb"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Pancreatic Ductal Adenocarcinoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2",
+            "PHASE3"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Navlimetostat"
+            },
+            {
+              "name": "Gemcitabine"
+            },
+            {
+              "name": "Nab-paclitaxel"
+            },
+            {
+              "name": "Placebo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06971523",
+          "briefTitle": "A Phase I/II Clinical Study of CTS3497 in Patients With MTAP Deficient Malignacies"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "CytosinLab Therapeutics Co., Ltd."
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Solid Tumor",
+            "Lymphoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "CTS3497"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05732831",
+          "briefTitle": "Safety and Tolerability of TNG462 in Patients With MTAP-deleted Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Tango Therapeutics, Inc."
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Locally Advanced Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "TNG462"
+            },
+            {
+              "name": "Pembrolizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07594626",
+          "briefTitle": "BMS-986504 in Combination With Pemetrexed for the Treatment of Metastatic Solid Tumors With MTAP Deletion"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Northwestern University"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Metastatic Biliary Tract Carcinoma",
+            "Metastatic Colon Carcinoma",
+            "Metastatic Esophageal Carcinoma",
+            "Metastatic Malignant Digestive System Neoplasm",
+            "Metastatic Malignant Solid Neoplasm",
+            "Metastatic Pancreatic Carcinoma",
+            "Stage IV Colon Cancer AJCC v8",
+            "Stage IV Pancreatic Cancer AJCC v8"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Biospecimen Collection"
+            },
+            {
+              "name": "Computed Tomography"
+            },
+            {
+              "name": "Pemetrexed"
+            },
+            {
+              "name": "PRMT5 Inhibitor BMS-986504"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07602946",
+          "briefTitle": "SELECTmeso A Trial for Patients With Relapsed Malignant Mesothelioma SELECTmeso1 A Trial of BMS-986504 in Patients With MTAP-deficient Relapsed Mesothelioma"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "University of Southampton"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Mesothelioma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BMS-986504"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07288957",
+          "briefTitle": "A Early Study of ABSK131 in Patients With Advanced/Metastatic Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Abbisko Therapeutics Co, Ltd"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Solid Tumors (Phase 1)"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "ABSK131"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06672523",
+          "briefTitle": "A Study to Evaluate the Mass Balance, Metabolism, Elimination, and Drug Levels of [14C]-BMS-986504 (MRTX1719) in Participants With Advanced Solid Tumors With Homozygous Methylthioadenosine Phosphorylase Deletion"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bristol-Myers Squibb"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Solid Tumors With Homozygous MTAP Deletion"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BMS-986504"
+            },
+            {
+              "name": "[14C]-BMS-986504"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05275478",
+          "briefTitle": "Safety and Tolerability of TNG908 in Patients With MTAP-deleted Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Tango Therapeutics, Inc."
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Locally Advanced Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "TNG908"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07492680",
+          "briefTitle": "A Study of Navlimetostat (BMS-986504) Monotherapy and in Combination With Other Agents in Participants With Advanced and/or Metastatic Solid Tumors With Homozygous MTAP Deletion (MountainTAP-5)"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bristol-Myers Squibb"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Solid Tumors"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Navlimetostat"
+            },
+            {
+              "name": "Daraxonrasib"
+            },
+            {
+              "name": "Temozolomide"
+            },
+            {
+              "name": "Pumitamig"
+            },
+            {
+              "name": "Pemetrexed"
+            },
+            {
+              "name": "Carboplatin"
+            },
+            {
+              "name": "Nab-paclitaxel"
+            },
+            {
+              "name": "Gemcitabine"
+            },
+            {
+              "name": "Paclitaxel"
+            },
+            {
+              "name": "Cisplatin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06810544",
+          "briefTitle": "Safety and Tolerability of TNG456 Alone and in Combination With Abemaciclib in Patients With Solid Tumors With MTAP Loss"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Tango Therapeutics, Inc."
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Non Small Cell Lung Cancer",
+            "Glioma Glioblastoma Multiforme",
+            "Glioma, Malignant",
+            "Solid Tumor",
+            "Non-Small Cell Adenocarcinoma",
+            "Lung Cancer",
+            "Brain Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "TNG456"
+            },
+            {
+              "name": "abemaciclib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06922591",
+          "briefTitle": "Study to Evaluate the Safety, Tolerability & Efficacy of TNG462 in Combination in PDAC & NSCLC Patients"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Tango Therapeutics, Inc."
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "PDAC",
+            "PDAC - Pancreatic Ductal Adenocarcinoma",
+            "NSCLC",
+            "RAS Mutation",
+            "MTAP Deletion",
+            "Lung Cancer",
+            "Pancreatic Cancer Metastatic",
+            "Thoracic Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "TNG462"
+            },
+            {
+              "name": "RMC-9805"
+            },
+            {
+              "name": "RMC-6236"
+            },
+            {
+              "name": "mFOLFIRINOX"
+            },
+            {
+              "name": "gemcitabine/nab-paclitaxel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05245500",
+          "briefTitle": "Phase 1 Study of MRTX1719 in Solid Tumors With MTAP Deletion"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bristol-Myers Squibb"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Mesothelioma",
+            "Non Small Cell Lung Cancer",
+            "Malignant Peripheral Nerve Sheath Tumors",
+            "Solid Tumor",
+            "Pancreatic Adenocarcinoma",
+            "Advanced Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "MRTX1719"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06188702",
+          "briefTitle": "S095035 as a Single Agent and in Combination in Adult Participants With Advanced or Metastatic Solid Tumors With Deletion of MTAP"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Servier Bio-Innovation LLC"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "MTAP-deleted Solid Tumors"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "S095035"
+            },
+            {
+              "name": "TNG462"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06130553",
+          "briefTitle": "A Study of AZD3470, a PRMT5 Inhibitor, Given as Monotherapy and in Combination in Patients With MTAP Deficient Advanced/Metastatic Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "AstraZeneca"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Solid Tumors That Are MTAP Deficient"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "AZD3470"
+            },
+            {
+              "name": "Datopotamab deruxtecan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07063745",
+          "briefTitle": "A Study to Compare the Combination of Navlimetostat (BMS-986504) With Pembrolizumab and Chemotherapy Versus Placebo Plus Pembrolizumab and Chemotherapy in First-line Metastatic Non-small Cell Lung Cancer Participants With Homozygous MTAP Deletion"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Bristol-Myers Squibb"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Metastatic Non-small Cell Lung Cancer With MTAP Deletion"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2",
+            "PHASE3"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BMS-986504"
+            },
+            {
+              "name": "Pembrolizumab"
+            },
+            {
+              "name": "Placebo"
+            },
+            {
+              "name": "Cisplatin"
+            },
+            {
+              "name": "Carboplatin"
+            },
+            {
+              "name": "Pemetrexed"
+            },
+            {
+              "name": "Paclitaxel"
+            },
+            {
+              "name": "Nab-paclitaxel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07277413",
+          "briefTitle": "A Study of IDE892 as Monotherapy and Combination in MTAP-deleted Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "IDEAYA Biosciences"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Bladder Cancer",
+            "Mesothelioma",
+            "Pleural Mesothelioma",
+            "Non-Small Cell Lung Cancer NSCLC",
+            "NSCLC Adenocarcinoma",
+            "Urothelial Carcinoma (UC)",
+            "Pancreatic Ductal Adenocarcinoma (mPDAC)",
+            "Peritoneal Mesothelioma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "IDE892"
+            },
+            {
+              "name": "IDE397"
+            },
+            {
+              "name": "RO7673396"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06589596",
+          "briefTitle": "An Investigational Study of BGB-58067 As a Single Agent and in Combination With Anticancer Agents in Participants With Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "BeOne Medicines"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BGB-58067"
+            },
+            {
+              "name": "BG-89894"
+            },
+            {
+              "name": "Standard of Care Therapy"
+            },
+            {
+              "name": "RAS(ON) Inhibitors"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

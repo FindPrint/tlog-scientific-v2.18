@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "T_log Scientific Pipeline — Multi-Disease Clinical LOPO, Permutation-Invariant Omics & PDAC Therapeutic Evidence Audit (v2.20.0)"
+message: "If you use this software or audit framework, please cite this metadata."
+type: software
+authors:
+  - alias: "FindPrint"
+repository-code: "https://github.com/FindPrint/tlog-scientific-v2.18"
+url: "https://github.com/FindPrint/tlog-scientific-v2.18"
+version: "2.20.0"
+date-released: "2026-12-31"
+license: "MIT"
+keywords:
+  - T_log
+  - time-series
+  - PhysioNet
+  - pancreatic-cancer
+  - PDAC
+  - MTAP-PRMT5
+  - reproducibility

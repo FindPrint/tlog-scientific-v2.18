@@ -1,0 +1,79 @@
+{
+  "targets": [
+    {
+      "id": "ENSG00000116455",
+      "approvedSymbol": "WDR77",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000100462",
+      "approvedSymbol": "PRMT5",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000099810",
+      "approvedSymbol": "MTAP",
+      "isEssential": false
+    },
+    {
+      "id": "ENSG00000168906",
+      "approvedSymbol": "MAT2A",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000133703",
+      "approvedSymbol": "KRAS",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000147889",
+      "approvedSymbol": "CDKN2A",
+      "isEssential": false
+    },
+    {
+      "id": "ENSG00000116809",
+      "approvedSymbol": "ZBTB17",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000167967",
+      "approvedSymbol": "E4F1",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000114573",
+      "approvedSymbol": "ATP6V1A",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000166851",
+      "approvedSymbol": "PLK1",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000096401",
+      "approvedSymbol": "CDC5L",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000100410",
+      "approvedSymbol": "PHF5A",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000106459",
+      "approvedSymbol": "NRF1",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000170312",
+      "approvedSymbol": "CDK1",
+      "isEssential": true
+    },
+    {
+      "id": "ENSG00000122641",
+      "approvedSymbol": "INHBA",
+      "isEssential": false
+    }
+  ]
+}

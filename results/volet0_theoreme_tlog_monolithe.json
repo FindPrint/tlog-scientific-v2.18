@@ -1,0 +1,435 @@
+{
+  "version": "2.17.0-universel-propre-theoreme-tlog",
+  "mode_theoreme": "complet",
+  "opt_in_explicite": true,
+  "verdict_regime": null,
+  "prediction": "NON_DEMONTREE",
+  "reference4_universelle_demontree": false,
+  "statut": "THEOREME_VERIFIE",
+  "volets": {
+    "volet_1_axiomatique": {
+      "volet": "1_caracterisation_axiomatique",
+      "statut": "AXIOMES_VERIFIES",
+      "enonce_formel": "Soit F : (0,+inf) x R -> R continue en b, additive par composition d'echelles F(b1*b2, D) = F(b1, D) + F(b2, D), affine en D, nulle en D = R, et normalisee par F(e, R+1) = s. Par l'equation fonctionnelle de Cauchy multiplicative, F(b, D) = s*(D - R)*ln(b) = ln(b^(s*D) / b^(s*R)) est unique.",
+      "parametres": {
+        "R": 4.0,
+        "s": 1.0,
+        "b_grid": [
+          1.5,
+          2.0,
+          3.5,
+          8.0,
+          20.0
+        ],
+        "d_grid": [
+          1.5,
+          2.5,
+          4.0,
+          5.5,
+          7.0
+        ]
+      },
+      "erreurs_maximales": {
+        "A1_additivite": 1.7763568394002505e-15,
+        "A2_annulation_R": 0.0,
+        "A3_antisymetrie": 2.220446049250313e-16,
+        "A4_intensivite": 4.440892098500626e-16,
+        "A5_log_ratio": 8.881784197001252e-16,
+        "normalisation_s": 0.0
+      },
+      "checks": {
+        "A1_additivite_composition_echelles": true,
+        "A2_annulation_reference_R": true,
+        "A3_antisymetrie_inversion_echelle": true,
+        "A4_intensivite_sans_derive_ln_n": true,
+        "A5_log_ratio_capacites": true,
+        "normalisation_pente_s": true
+      },
+      "garde_support_estimateur": {
+        "statut": "AUDIT_CLASSE_C2_PAR_DEFAUT",
+        "R": 4.0,
+        "tous_c2_incompatibles_si_R_ge_2": true,
+        "audit_estimateurs_c2": {
+          "Higuchi": {
+            "plage_theorique": [
+              1.0,
+              2.0
+            ],
+            "R_dans_interieur": false,
+            "statut": "SUPPORT_INCOMPATIBLE_AVEC_REFERENCE",
+            "signe_fige_pour_b_gt_1": "negatif_identique",
+            "borne_tau_log_s1": [
+              -3.0,
+              -2.0
+            ]
+          },
+          "Katz": {
+            "plage_theorique": [
+              1.0,
+              2.0
+            ],
+            "R_dans_interieur": false,
+            "statut": "SUPPORT_INCOMPATIBLE_AVEC_REFERENCE",
+            "signe_fige_pour_b_gt_1": "negatif_identique",
+            "borne_tau_log_s1": [
+              -3.0,
+              -2.0
+            ]
+          },
+          "Petrosian": {
+            "plage_theorique": [
+              1.0,
+              1.5
+            ],
+            "R_dans_interieur": false,
+            "statut": "SUPPORT_INCOMPATIBLE_AVEC_REFERENCE",
+            "signe_fige_pour_b_gt_1": "negatif_identique",
+            "borne_tau_log_s1": [
+              -3.0,
+              -2.5
+            ]
+          },
+          "Sevcik": {
+            "plage_theorique": [
+              1.0,
+              2.0
+            ],
+            "R_dans_interieur": false,
+            "statut": "SUPPORT_INCOMPATIBLE_AVEC_REFERENCE",
+            "signe_fige_pour_b_gt_1": "negatif_identique",
+            "borne_tau_log_s1": [
+              -3.0,
+              -2.0
+            ]
+          },
+          "BoxCounting": {
+            "plage_theorique": [
+              1.0,
+              2.0
+            ],
+            "R_dans_interieur": false,
+            "statut": "SUPPORT_INCOMPATIBLE_AVEC_REFERENCE",
+            "signe_fige_pour_b_gt_1": "negatif_identique",
+            "borne_tau_log_s1": [
+              -3.0,
+              -2.0
+            ]
+          },
+          "DFA_Dim": {
+            "plage_theorique": [
+              1.0,
+              2.0
+            ],
+            "R_dans_interieur": false,
+            "statut": "SUPPORT_INCOMPATIBLE_AVEC_REFERENCE",
+            "signe_fige_pour_b_gt_1": "negatif_identique",
+            "borne_tau_log_s1": [
+              -3.0,
+              -2.0
+            ]
+          },
+          "PermutationEntropy": {
+            "plage_theorique": [
+              0.0,
+              1.0
+            ],
+            "R_dans_interieur": false,
+            "statut": "SUPPORT_INCOMPATIBLE_AVEC_REFERENCE",
+            "signe_fige_pour_b_gt_1": "negatif_identique",
+            "borne_tau_log_s1": [
+              -4.0,
+              -3.0
+            ]
+          }
+        },
+        "consequence_theoreme": "aucun estimateur borne dans [1,2] (C2) ne peut changer de signe autour de R=4 : le signe de (d-R)*ln(b) y est fige par topologie, pas par le systeme physique"
+      },
+      "reference4_universelle_demontree": false,
+      "verdict_regime": null
+    },
+    "volet_2_non_convergence": {
+      "volet": "2_non_convergence_separabilite",
+      "statut": "SEPARATION_NON_CONVERGENTE_DEMONTREE",
+      "enonce_formel": "L'operateur de moyenne scalaire sur k >= 2 classes possede un noyau de dimension k - 1 : des dynamiques opposees sur C1/C2/C4 vs C5/C6 peuvent s'annuler par moyenne tout en restant strictement separables par leur vecteur de tension C1-C8.",
+      "preuve_algebrique": {
+        "dimension_espace_classes": 6,
+        "v_A": [
+          0.0,
+          1.5,
+          2.0,
+          0.5,
+          3.0,
+          1.0
+        ],
+        "v_B": [
+          -2.0,
+          -0.5,
+          4.0,
+          -1.5,
+          5.0,
+          3.0
+        ],
+        "moyenne_A": 1.3333333333333333,
+        "moyenne_B": 1.3333333333333333,
+        "ecart_moyennes_naives": 0.0,
+        "distance_triangulation_rms": 2.0,
+        "ratio_perte_moyennage": 1.0,
+        "non_injectivite_demontree": true
+      },
+      "source_paire": "canonique_ar1_persistant_vs_chaos_logistique",
+      "noms": [
+        "AR1_persistant_phi092",
+        "Logistique_chaotique_r4"
+      ],
+      "composantes_communes": [
+        "C1_confinement",
+        "C2_rugosite_Higuchi",
+        "C3_transition_TwoNN",
+        "C4_ralentissement_lag1",
+        "C5_complexite_LB",
+        "C6_chaos_SampleEn"
+      ],
+      "profil_A": {
+        "C1_confinement": -0.13268142976293867,
+        "C2_rugosite_Higuchi": 1.5734626605135753,
+        "C3_transition_TwoNN": 3.8261892163752473,
+        "C4_ralentissement_lag1": 0.9209263974480641,
+        "C5_complexite_LB": 3.7208451254937867,
+        "C6_chaos_SampleEn": 1.306746776494544
+      },
+      "profil_B": {
+        "C1_confinement": -0.028394870872461713,
+        "C2_rugosite_Higuchi": 2.0114476569341844,
+        "C3_transition_TwoNN": 1.2676327361702124,
+        "C4_ralentissement_lag1": 0.03757180703817763,
+        "C5_complexite_LB": 1.6630436020194772,
+        "C6_chaos_SampleEn": 0.6201719160598363
+      },
+      "ecarts_normalises_par_classe": {
+        "C1_confinement": 0.6474357709923559,
+        "C2_rugosite_Higuchi": 0.12217460344515063,
+        "C3_transition_TwoNN": -0.5022862016067299,
+        "C4_ralentissement_lag1": -0.921602759687346,
+        "C5_complexite_LB": -0.3822147201814063,
+        "C6_chaos_SampleEn": -0.3563071255095687
+      },
+      "comparaison_moyenne_vs_triangulation": {
+        "ecart_moyenne_naive": 0.2321334054245907,
+        "distance_triangulation_rms": 0.5490576239168856,
+        "distance_triangulation_linf": 0.921602759687346,
+        "ratio_perte_information_moyennage": 0.5772148581262024,
+        "n_classes_ecart_positif": 2,
+        "n_classes_ecart_negatif": 4,
+        "signes_opposes_inter_classes": true,
+        "triangulation_domine_moyenne": true
+      },
+      "rangs_c7_c8": null,
+      "aucune_moyenne_en_verdict": true,
+      "verdict_regime": null
+    },
+    "volet_3_flot_local": {
+      "volet": "3_theoreme_local_bifurcation_flot",
+      "statut": "THEOREME_ANALYTIQUE_VERIFIE",
+      "enonce_formel": "Pour le flot de renormalisation du/d(ln b) = s*(R-D)*u - a*u^2 (s>0, a>0, u0>0), le signe de T_log(b/b0, D; R, s) = s*(D-R)*ln(b/b0) est condition necessaire et suffisante du changement de bassin asymptotique entre le point fixe gaussien u*=0 (T_log > 0), la decroissance logarithmique critique (T_log = 0) et le point fixe non trivial de Wilson-Fisher u* = s*(R-D)/a > 0 (T_log < 0).",
+      "verification_analytique": {
+        "statut": "THEOREME_ANALYTIQUE_VERIFIE",
+        "equation_flot": "du/d(ln b) = s*(R - D)*u - a*u^2",
+        "parametres_canoniques": {
+          "R": 4.0,
+          "s": 1.0,
+          "a": 0.5,
+          "u0": 0.2,
+          "b0": 1.0,
+          "b_max_sur_b0": 64.0
+        },
+        "erreur_max_rk4_vs_bernoulli": 2.4724262637221273e-09,
+        "concordance_cns_signe_bassin": true,
+        "reconciliation_signe_physique_dc4": "Dans le flot phi^4 (R=4, s=1), T_log = (D-4)*ln(b) > 0 correspond a D > 4 (dimension critique superieure : u(b)->0, champ moyen exact), T_log = 0 a D = 4 (decroissance logarithmique critique), et T_log < 0 a D < 4 (point fixe non trivial de Wilson-Fisher u*=(4-D)/a > 0, fluctuations dominantes).",
+        "trajectoires": [
+          {
+            "D": 2.0,
+            "T_log_sur_rapport_echelles": -8.317766166719343,
+            "tau_log_intensif": -2.0,
+            "bassin_asymptotique": {
+              "bassin": "BASSIN_NON_TRIVIAL_WILSON_FISHER",
+              "signe_T_log_b_gt_1": -1,
+              "u_star_asymptotique": 4.0,
+              "loi_asymptotique": "u(b) -> s*(R-D)/a > 0 (point fixe non trivial, fluctuations dominantes)"
+            },
+            "u_bernoulli_exact": [
+              0.2,
+              0.6956521739130436,
+              1.8285714285714287,
+              3.08433734939759,
+              3.7236363636363636,
+              3.9815309842041313
+            ],
+            "erreur_max_rk4_vs_bernoulli": 2.4724262637221273e-09,
+            "u_echelle_1e6": 3.9999999999240003,
+            "verification_asymptotique_ok": true
+          },
+          {
+            "D": 3.0,
+            "T_log_sur_rapport_echelles": -4.1588830833596715,
+            "tau_log_intensif": -1.0,
+            "bassin_asymptotique": {
+              "bassin": "BASSIN_NON_TRIVIAL_WILSON_FISHER",
+              "signe_T_log_b_gt_1": -1,
+              "u_star_asymptotique": 2.0,
+              "loi_asymptotique": "u(b) -> s*(R-D)/a > 0 (point fixe non trivial, fluctuations dominantes)"
+            },
+            "u_bernoulli_exact": [
+              0.2,
+              0.36363636363636365,
+              0.6153846153846154,
+              0.9411764705882353,
+              1.28,
+              1.7534246575342465
+            ],
+            "erreur_max_rk4_vs_bernoulli": 3.53239881789591e-10,
+            "u_echelle_1e6": 1.9999820001619986,
+            "verification_asymptotique_ok": true
+          },
+          {
+            "D": 4.0,
+            "T_log_sur_rapport_echelles": 0.0,
+            "tau_log_intensif": 0.0,
+            "bassin_asymptotique": {
+              "bassin": "SEUIL_CRITIQUE_LOGARITHMIQUE",
+              "signe_T_log_b_gt_1": 0,
+              "u_star_asymptotique": 0.0,
+              "loi_asymptotique": "u(b) = u0 / (1 + a*u0*ln(b/b0)) ~ 1 / (a*ln b)"
+            },
+            "u_bernoulli_exact": [
+              0.2,
+              0.18703567492608572,
+              0.1756497712573884,
+              0.16557056823355998,
+              0.15658532843209588,
+              0.14125407973391024
+            ],
+            "erreur_max_rk4_vs_bernoulli": 1.687538997430238e-14,
+            "u_echelle_1e6": 0.08397888406096628,
+            "verification_asymptotique_ok": true
+          },
+          {
+            "D": 5.0,
+            "T_log_sur_rapport_echelles": 4.1588830833596715,
+            "tau_log_intensif": 1.0,
+            "bassin_asymptotique": {
+              "bassin": "BASSIN_GAUSSIEN_U_STAR_0",
+              "signe_T_log_b_gt_1": 1,
+              "u_star_asymptotique": 0.0,
+              "loi_asymptotique": "u(b) ~ C * b^(-s*(D-R)) -> 0 (champ moyen)"
+            },
+            "u_bernoulli_exact": [
+              0.2,
+              0.09523809523809523,
+              0.04651162790697675,
+              0.022988505747126447,
+              0.011428571428571429,
+              0.0028449502133712674
+            ],
+            "erreur_max_rk4_vs_bernoulli": 2.1143494507297467e-11,
+            "u_echelle_1e6": 1.8181819834710902e-07,
+            "verification_asymptotique_ok": true
+          },
+          {
+            "D": 6.0,
+            "T_log_sur_rapport_echelles": 8.317766166719343,
+            "tau_log_intensif": 2.0,
+            "bassin_asymptotique": {
+              "bassin": "BASSIN_GAUSSIEN_U_STAR_0",
+              "signe_T_log_b_gt_1": 1,
+              "u_star_asymptotique": 0.0,
+              "loi_asymptotique": "u(b) ~ C * b^(-s*(D-R)) -> 0 (champ moyen)"
+            },
+            "u_bernoulli_exact": [
+              0.2,
+              0.048192771084337345,
+              0.011940298507462687,
+              0.002978406552494417,
+              0.0007441860465116282,
+              4.650351682846019e-05
+            ],
+            "erreur_max_rk4_vs_bernoulli": 2.176577678942443e-11,
+            "u_echelle_1e6": 1.9047619047619974e-13,
+            "verification_asymptotique_ok": true
+          }
+        ]
+      },
+      "validation_empirique_hors_echantillon": null,
+      "reference4_universelle_demontree": false,
+      "verdict_regime": null,
+      "prediction": "NON_DEMONTREE"
+    }
+  },
+  "note": "chaque volet demontre un resultat exact sous ses hypotheses explicites (unicite axiomatique, non-injectivite de la moyenne sur C1-C8, bifurcation transcritique de l'EDO de flot) ; aucune universalite physique non testee n'est revendiquee",
+  "version_moteur": "2.17.0-universel-propre-theoreme-tlog",
+  "version_monolithe": "2.17.0-universel-propre-theoreme-tlog",
+  "monolithe_sha256": "dab8ea820beacd763d5d1efbf6a36b56b46466c311dc6764c131cb169f614667",
+  "schema_id": "tlog-clean-theoreme-tlog-v1",
+  "schema_classes": {
+    "theoreme_tlog": "verification formelle et empirique des 3 volets du theoreme T_log : (1) axiomatique unicite + garde support estimateur, (2) non-convergence et separabilite C1-C8 sans moyenne, (3) bifurcation transcritique locale du flot de renormalisation du/dlnb = s(R-D)u - a*u^2 ; opt-in explicite, jamais verdict regime universel"
+  },
+  "calibrations_provenance": {
+    "seuil_bruit_aiguillage": {
+      "valeur": 0.04206727548990689,
+      "provenance": "dev20, calibration A TFIM/sigmoide/Ising/sigmoide AR, 2026-12-27",
+      "domaine_validite": "systemes dev20 ; pas universel, recalibrer hors domaine"
+    },
+    "anti_bord": {
+      "valeur": "groupe >= max(15, ceil(0,10 n)), rang (2,98)",
+      "provenance": "choix gele 2026-12-27, non calibre population",
+      "domaine_validite": "garde descriptive, pas un seuil physique"
+    },
+    "cassure_lag1": {
+      "valeur": 0.2,
+      "provenance": "dev7 cassure deux etages",
+      "domaine_validite": "residus de cassure, pas universel"
+    },
+    "traits_rang": {
+      "valeur": "C2 Higuchi, C4 lag1, C6 SampleEn orientes",
+      "provenance": "dev15 transfert, choix sur transfert mesure",
+      "domaine_validite": "domaines dev15 ; rang, pas alarme"
+    },
+    "garde_m": {
+      "valeur": "balayage m + rang C7 exiges avant alerte seuil 4",
+      "provenance": "dev8/dev9 artefact reconstruction",
+      "domaine_validite": "estimateurs delay-embedding"
+    }
+  },
+  "contrat_route_effectif": {
+    "route": "--theoreme-tlog",
+    "schema_id": "tlog-clean-theoreme-tlog-v1",
+    "arguments_effectifs": {
+      "--mode": "complet",
+      "--input": null,
+      "--protocol": null,
+      "--col-a": null,
+      "--col-b": null,
+      "--R": 4.0,
+      "--s": 1.0,
+      "--a": 0.5,
+      "--u0": 0.2,
+      "--est-min": null,
+      "--est-max": null,
+      "--est-nom": null,
+      "--n-null": 0,
+      "--n-boot": 40,
+      "--n-perm": 99,
+      "--seed": 20261231,
+      "--output": "results/volet0_theoreme_tlog_monolithe.json",
+      "--order": "undeclared",
+      "--exchangeability": "undeclared"
+    },
+    "flags": [
+      "--enable-theoreme-tlog"
+    ],
+    "n_null_effectif_max_par_type": 0,
+    "types_nuls_effectifs": [],
+    "ordre_declare": "undeclared",
+    "echangeabilite_declaree": "undeclared",
+    "allow_abbrev": false
+  }
+}

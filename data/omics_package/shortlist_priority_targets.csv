@@ -1,0 +1,10 @@
+gene,reason,LFC,category
+WDR77,"Partenaire PRMT5, dépendance synthétique MTAP (perte fréquente avec CDKN2A en PDAC)",-4.97,synthetic_lethal_context
+ZBTB17,"Top depleted, facteur transcription (MIZ1), biogenèse peroxysomes",-5.07,transcription
+E4F1,"Top depleted, cycle cellulaire / stress transcriptionnel",-4.34,transcription_cycle
+ATP6V1A,"V-ATPase, acidification, potentiellement sélectif en microenvironnement acide PDAC",-4.0,lysosome_metabolism
+PLK1,"Kinase mitotique, déjà littérature PDAC, déplétion forte",-3.56,mitosis
+CDC5L,"Splicing + interaction PLK1, déplétion forte",-3.88,splicing
+PHF5A,"Composant SF3b splicing, déplétion forte",-3.78,splicing
+NRF1,Métabolisme mitochondrial / stress oxydatif,-3.82,metabolism
+CDK1,Overlap CRISPR depleted + |diff expression| > 2 ; cycle cellulaire,-3.21,cycle_overlap

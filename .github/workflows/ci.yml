@@ -1,4 +1,4 @@
-name: CI Reproducible Pipeline (v2.19.0)
+name: CI Reproducible Pipeline (v2.20.0)
 
 on:
   push:
@@ -7,23 +7,29 @@ on:
     branches: [ main ]
 
 jobs:
-  test-and-reproduce:
+  reproduce-test-and-verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
-      - run: python -m pip install --upgrade pip && pip install -r requirements.txt
-      - name: Run tests if data present
+
+      - name: Install dependencies in isolated venv
         run: |
-          if [ -f data/omics_package/shortlist_priority_targets.csv ]; then
-            python reproduce.py
-          else
-            echo "Data not in repo (by design for size). Running code structure checks."
-            python -c "from src.tlog_longitudinal import spectral_entropy; print('longitudinal OK')" || true
-            python -c "from src.tlog_omics_invariant import acf_fft; print('omics invariant OK')" || true
-          fi
-      - name: Note
-        run: echo "Full verified package (data + SHA256) is available as local ZIP. CI checks code integrity."
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Run full deterministic pipeline, tests, and internal SHA-256 check
+        run: .venv/bin/python reproduce.py
+
+      - name: Run pytest verbose suite
+        run: .venv/bin/pytest -v
+
+      - name: Verify SHA256SUMS.txt strictly with coreutils sha256sum
+        run: sha256sum -c SHA256SUMS.txt

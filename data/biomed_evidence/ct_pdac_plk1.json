@@ -1,0 +1,156 @@
+{
+  "totalCount": 4,
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT00710710",
+          "briefTitle": "Open, Randomized Phase II Trial to Investigate the Efficacy and Safety of the PLK-1 Inhibitor BI 2536 in Patients With Advanced, Unresectable Pancreatic Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Boehringer Ingelheim"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BI 2536"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04005690",
+          "briefTitle": "Targeted Pathway Inhibition in Patients With Pancreatic Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "OHSU Knight Cancer Institute"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "EARLY_PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Cobimetinib"
+            },
+            {
+              "name": "Olaparib"
+            },
+            {
+              "name": "Onvansertib"
+            },
+            {
+              "name": "Azenosertib"
+            },
+            {
+              "name": "Saruparib"
+            },
+            {
+              "name": "Tremelimumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT01437007",
+          "briefTitle": "TKM 080301 for Primary or Secondary Liver Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "National Cancer Institute (NCI)"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "TKM-080301"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06398587",
+          "briefTitle": "Onvansertib in Combination With Gemcitabine and Nab-paclitaxel for the Treatment of Patients With Locally-advanced, Unresectable, or Metastatic Pancreatic Ductal Adenocarcinoma"
+        },
+        "statusModule": {
+          "overallStatus": "WITHDRAWN"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "OHSU Knight Cancer Institute"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Onvansertib"
+            },
+            {
+              "name": "Gemcitabine"
+            },
+            {
+              "name": "Nab-paclitaxel"
+            },
+            {
+              "name": "Electrocardiography"
+            },
+            {
+              "name": "Magnetic Resonance Imaging"
+            },
+            {
+              "name": "Positron Emission Tomography"
+            },
+            {
+              "name": "Biospecimen Collection"
+            },
+            {
+              "name": "Biospecimen Collection"
+            },
+            {
+              "name": "Computed Tomography"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

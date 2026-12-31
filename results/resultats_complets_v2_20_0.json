@@ -1,0 +1,1962 @@
+{
+  "version_pipeline": "2.20.0-audited-multidisease-therapeutic",
+  "date_reference": "2026-12-31",
+  "seed": 20261231,
+  "determinism_note": "Bit-deterministic output: wall-clock runtime intentionally excluded from hashed JSON.",
+  "volet_0_monolithe_2_17_0_et_theoreme_tlog": {
+    "monolithe_path": "monolithe/Monolithe_2_17_0_Theoreme_Tlog.py",
+    "monolithe_sha256": "dab8ea820beacd763d5d1efbf6a36b56b46466c311dc6764c131cb169f614667",
+    "monolithe_verify_verdict": "NON_VERIFIE",
+    "monolithe_seal_verified": false,
+    "monolithe_routes_count": 27,
+    "theoreme_tlog_cli_statut": "THEOREME_VERIFIE",
+    "theoreme_tlog_volet1_statut": "AXIOMES_VERIFIES",
+    "theoreme_tlog_volet2_statut": "SEPARATION_NON_CONVERGENTE_DEMONTREE",
+    "theoreme_tlog_volet2_perte_moyennage": 0.577215,
+    "theoreme_tlog_volet3_statut": "THEOREME_ANALYTIQUE_VERIFIE",
+    "theoreme_tlog_volet3_err_rk4": 2.4724262637221273e-09,
+    "ancres_cli_bidmc01_pleth_statut": "OK",
+    "equivalence_exacte_operateurs_partages": {
+      "max_abs_diff_tlog_canonique": 0.0,
+      "max_abs_diff_tau_intensif": 0.0,
+      "max_abs_diff_flot_bernoulli": 4.440892098500626e-16,
+      "max_abs_diff_C1_confinement": 2.220446049250313e-16,
+      "max_abs_diff_C4_lag1": 3.885780586188048e-15,
+      "max_abs_diff_C4_variance": 0.0,
+      "tous_operateurs_partages_identiques_1e_12": true
+    },
+    "n_series_reelles_comparees": 10,
+    "note_transparence_proxies": "Les opérateurs C1 (confinement), C4 (lag-1 et variance), T_log, tau_log et flot de Bernoulli sont vérifiés numériquement à l'identique (< 1e-12) entre le Monolithe 2.17.0 et les modules src/. Pour les ablations LOPO rapides (Volets A1-A4), les 4 autres composantes de tlog_features_6 (C2_roughness, C5_sq, C6_asym, C6_vol) sont des proxies rapides distincts des estimateurs lourds du Monolithe (C2 Higuchi, C3 TwoNN, C5 Levina-Bickel, C6 SampleEn), tous deux exportés côte à côte dans results/volet0_correspondance_monolithe_vs_modules.csv."
+  },
+  "volet_A1_physionet_bidmc_reel": {
+    "manifest_sha256": {
+      "bidmc_01_Signals_12.5Hz.csv": "6f73d69d01def0ecbe5b7e4f293bf519447193de67679af21d407a8964f6ad1d",
+      "bidmc_02_Signals_12.5Hz.csv": "db573051c16fe392ede3851782666e6fd310cac32808424381314cd5417d658b",
+      "bidmc_03_Signals_12.5Hz.csv": "a0ebdeed4d10c1450d7848e364568b3e78dd1aed07436e8c3171158aebf1c8e4",
+      "bidmc_04_Signals_12.5Hz.csv": "8171ebd334488d2d0b4c6e17869317a0f4bcdd2de20709d05e06a54f41cf812b",
+      "bidmc_05_Signals_12.5Hz.csv": "b28e7f809360f9344af1f86bfb1fc39570f2c6e9d2a412d3e3982da634093fa3",
+      "bidmc_06_Signals_12.5Hz.csv": "30024e046b8d218c4ac7838cb34084aa8ed17883a87869acbfc37cf1ecda81a8",
+      "bidmc_01_Numerics.csv": "27d43794cf2e7150db10e8bfe61d2bfdb26873a8f1629ffc5fbee5c9a4eb6ef5",
+      "bidmc_02_Numerics.csv": "99aef20b2846815d45ecde184da753de58c8a85b7dd7af74a2f4c5282013704d",
+      "bidmc_03_Numerics.csv": "6666475c072fe079f35f1fffe0890a97b56d1086985f8a5d76a23b88eb6c6036",
+      "bidmc_04_Numerics.csv": "2d3f34558f11ae5ff4170793942c86fd76ecc9c11a3868fd9dbaabf3249ee121",
+      "bidmc_05_Numerics.csv": "b26e17895c9961bf36c0172e0da2fd58120e30ab6df5c21a3cfc56665630c308",
+      "bidmc_06_Numerics.csv": "d7b221639fe1baa3360544ac6507af78871ec190ac79a44f122ddde119c22d05",
+      "bidmc_07_Numerics.csv": "ea43103b33f9cb4d5b99076d642f79819b971a5b177dae8e30718f32bd240d00",
+      "bidmc_08_Numerics.csv": "a2d66b1e07d2845a3a9e50329bdea1288fa98f7adaca5cd8077cb091104c96f2",
+      "bidmc_09_Numerics.csv": "f73d989891d2eed70868750aa9529c148bd90d771b4c8b199e815c68f00f7932",
+      "bidmc_10_Numerics.csv": "fc697ba7af8bb74eed871ab0eba10f4913ad14633e9e6b6337cdc19d03fb6df0",
+      "bidmc_11_Numerics.csv": "8adf747b0c52ea69cea47a8562149b68cb900b9b99215e6e17a33f88ad62f664",
+      "bidmc_12_Numerics.csv": "9add05d655e275b955bd8462be9c65433eb9c6433d0c567f25b6f984ccdbd8d4"
+    },
+    "n_series_analysees": 42,
+    "synthese_par_canal": {
+      "HR_1Hz": {
+        "n_series": 12,
+        "taux_C7_sig_0_05": 0.8333,
+        "taux_C8_sig_0_05": 0.4167,
+        "taux_non_stat_flag": 0.5833,
+        "dM_C7_moy": 3.2183,
+        "dM_C8_moy": 2.7991,
+        "spectral_entropy_moy": 0.5859,
+        "cusum_max_moy": 3.1961
+      },
+      "II": {
+        "n_series": 6,
+        "taux_C7_sig_0_05": 0.5,
+        "taux_C8_sig_0_05": 0.3333,
+        "taux_non_stat_flag": 0.0,
+        "dM_C7_moy": 2.7448,
+        "dM_C8_moy": 2.4184,
+        "spectral_entropy_moy": 0.7996,
+        "cusum_max_moy": 0.682
+      },
+      "PLETH": {
+        "n_series": 6,
+        "taux_C7_sig_0_05": 0.1667,
+        "taux_C8_sig_0_05": 0.5,
+        "taux_non_stat_flag": 0.0,
+        "dM_C7_moy": 2.5386,
+        "dM_C8_moy": 3.1164,
+        "spectral_entropy_moy": 0.4191,
+        "cusum_max_moy": 0.7037
+      },
+      "RESP": {
+        "n_series": 6,
+        "taux_C7_sig_0_05": 0.6667,
+        "taux_C8_sig_0_05": 0.1667,
+        "taux_non_stat_flag": 0.0,
+        "dM_C7_moy": 2.925,
+        "dM_C8_moy": 2.7541,
+        "spectral_entropy_moy": 0.4118,
+        "cusum_max_moy": 1.3619
+      },
+      "RESP_1Hz": {
+        "n_series": 12,
+        "taux_C7_sig_0_05": 0.6667,
+        "taux_C8_sig_0_05": 0.5833,
+        "taux_non_stat_flag": 0.6667,
+        "dM_C7_moy": 3.1553,
+        "dM_C8_moy": 2.6757,
+        "spectral_entropy_moy": 0.4504,
+        "cusum_max_moy": 3.1019
+      }
+    }
+  },
+  "volet_A2_ablation_lopo_bidmc": {
+    "tache_1_PLETH_vs_ECG_brut": {
+      "tache": "PLETH_vs_ECG_II_12.5Hz",
+      "nature_tache": "DISCRIMINATION_CANAL_NON_MALADIE",
+      "mode_signal": "raw",
+      "n_segments": 24,
+      "n_patients": 6,
+      "n_positifs": 12,
+      "n_controles": 12,
+      "auc_lopo_C7_C8_seul": 0.5486,
+      "auc_lopo_baselines_seules": 0.9097,
+      "auc_lopo_combine": 0.9236,
+      "delta_auc_combine_minus_base": 0.0139,
+      "ci95_delta_auc": [
+        0.0,
+        0.0417
+      ],
+      "p_boot_delta_auc": 0.784,
+      "taux_non_stat_raw": 0.0,
+      "taux_non_stat_apres_preblanchiment": 0.0417,
+      "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+    },
+    "tache_1_PLETH_vs_ECG_preblanchi_AR1": {
+      "tache": "PLETH_vs_ECG_II_12.5Hz",
+      "nature_tache": "DISCRIMINATION_CANAL_NON_MALADIE",
+      "mode_signal": "prewhitened",
+      "n_segments": 24,
+      "n_patients": 6,
+      "n_positifs": 12,
+      "n_controles": 12,
+      "auc_lopo_C7_C8_seul": 0.7222,
+      "auc_lopo_baselines_seules": 0.9097,
+      "auc_lopo_combine": 0.9236,
+      "delta_auc_combine_minus_base": 0.0139,
+      "ci95_delta_auc": [
+        0.0,
+        0.0417
+      ],
+      "p_boot_delta_auc": 0.784,
+      "taux_non_stat_raw": 0.0,
+      "taux_non_stat_apres_preblanchiment": 0.0417,
+      "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+    },
+    "tache_2_HR_vs_RESP_brut": {
+      "tache": "HR_vs_RESP_1Hz_12patients",
+      "nature_tache": "DISCRIMINATION_CANAL_NON_MALADIE",
+      "mode_signal": "raw",
+      "n_segments": 24,
+      "n_patients": 12,
+      "n_positifs": 12,
+      "n_controles": 12,
+      "auc_lopo_C7_C8_seul": 0.4444,
+      "auc_lopo_baselines_seules": 0.5764,
+      "auc_lopo_combine": 0.6042,
+      "delta_auc_combine_minus_base": 0.0278,
+      "ci95_delta_auc": [
+        -0.1319,
+        0.1528
+      ],
+      "p_boot_delta_auc": 0.94,
+      "taux_non_stat_raw": 0.625,
+      "taux_non_stat_apres_preblanchiment": 0.2917,
+      "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+    },
+    "tache_2_HR_vs_RESP_preblanchi_AR1": {
+      "tache": "HR_vs_RESP_1Hz_12patients",
+      "nature_tache": "DISCRIMINATION_CANAL_NON_MALADIE",
+      "mode_signal": "prewhitened",
+      "n_segments": 24,
+      "n_patients": 12,
+      "n_positifs": 12,
+      "n_controles": 12,
+      "auc_lopo_C7_C8_seul": 0.7014,
+      "auc_lopo_baselines_seules": 0.5764,
+      "auc_lopo_combine": 0.6528,
+      "delta_auc_combine_minus_base": 0.0764,
+      "ci95_delta_auc": [
+        -0.0556,
+        0.2745
+      ],
+      "p_boot_delta_auc": 0.304,
+      "taux_non_stat_raw": 0.625,
+      "taux_non_stat_apres_preblanchiment": 0.2917,
+      "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+    }
+  },
+  "volet_A3_physionet_gaitndd_neurodegeneratif_64patients": {
+    "source": "PhysioNet_gaitndd_v1.0.0_REEL",
+    "doi": "10.13026/C27G6C",
+    "licence": "ODC-By 1.0",
+    "n_patients_total": 64,
+    "synthese_par_groupe": {
+      "als": {
+        "n_patients": 13,
+        "mean_stride_sec": 1.3516,
+        "cv_stride_moy": 0.051,
+        "dM_C7_raw_moy": 2.8759,
+        "dM_C8_raw_moy": 2.0421,
+        "dM_C7_pw_moy": 2.2259,
+        "dM_C8_pw_moy": 2.2576,
+        "taux_C7_raw_sig_0_05": 0.6923,
+        "taux_C8_raw_sig_0_05": 0.1538,
+        "taux_C8_pw_sig_0_05": 0.1538,
+        "taux_non_stat_raw": 0.1538,
+        "taux_non_stat_pw": 0.0
+      },
+      "control": {
+        "n_patients": 16,
+        "mean_stride_sec": 1.0926,
+        "cv_stride_moy": 0.0265,
+        "dM_C7_raw_moy": 2.9207,
+        "dM_C8_raw_moy": 2.7614,
+        "dM_C7_pw_moy": 1.7764,
+        "dM_C8_pw_moy": 2.5456,
+        "taux_C7_raw_sig_0_05": 0.5,
+        "taux_C8_raw_sig_0_05": 0.5625,
+        "taux_C8_pw_sig_0_05": 0.375,
+        "taux_non_stat_raw": 0.0,
+        "taux_non_stat_pw": 0.0
+      },
+      "hunt": {
+        "n_patients": 20,
+        "mean_stride_sec": 1.1438,
+        "cv_stride_moy": 0.0885,
+        "dM_C7_raw_moy": 2.5093,
+        "dM_C8_raw_moy": 2.0753,
+        "dM_C7_pw_moy": 1.329,
+        "dM_C8_pw_moy": 2.262,
+        "taux_C7_raw_sig_0_05": 0.5,
+        "taux_C8_raw_sig_0_05": 0.15,
+        "taux_C8_pw_sig_0_05": 0.2,
+        "taux_non_stat_raw": 0.05,
+        "taux_non_stat_pw": 0.0
+      },
+      "park": {
+        "n_patients": 15,
+        "mean_stride_sec": 1.1204,
+        "cv_stride_moy": 0.0517,
+        "dM_C7_raw_moy": 2.7873,
+        "dM_C8_raw_moy": 2.8089,
+        "dM_C7_pw_moy": 1.9381,
+        "dM_C8_pw_moy": 2.5092,
+        "taux_C7_raw_sig_0_05": 0.6,
+        "taux_C8_raw_sig_0_05": 0.6,
+        "taux_C8_pw_sig_0_05": 0.2667,
+        "taux_non_stat_raw": 0.0667,
+        "taux_non_stat_pw": 0.0
+      }
+    },
+    "ablation_lopo_maladies": {
+      "Parkinson_vs_Control_dyn_raw": {
+        "tache": "Parkinson_vs_Control__bases_dynamiques",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "raw",
+        "n_segments": 31,
+        "n_patients": 31,
+        "n_positifs": 15,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.1125,
+        "auc_lopo_baselines_seules": 0.8167,
+        "auc_lopo_combine": 0.7625,
+        "delta_auc_combine_minus_base": -0.0542,
+        "ci95_delta_auc": [
+          -0.1667,
+          0.0
+        ],
+        "p_boot_delta_auc": 0.184,
+        "taux_non_stat_raw": 0.0323,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "Parkinson_vs_Control_full_raw": {
+        "tache": "Parkinson_vs_Control__bases_completes_mean_cv",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "raw",
+        "n_segments": 31,
+        "n_patients": 31,
+        "n_positifs": 15,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.1125,
+        "auc_lopo_baselines_seules": 0.8333,
+        "auc_lopo_combine": 0.8042,
+        "delta_auc_combine_minus_base": -0.0292,
+        "ci95_delta_auc": [
+          -0.0877,
+          0.0
+        ],
+        "p_boot_delta_auc": 0.184,
+        "taux_non_stat_raw": 0.0323,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "Parkinson_vs_Control_dyn_prewhitened": {
+        "tache": "Parkinson_vs_Control__bases_dynamiques",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "prewhitened",
+        "n_segments": 31,
+        "n_patients": 31,
+        "n_positifs": 15,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.1667,
+        "auc_lopo_baselines_seules": 0.8167,
+        "auc_lopo_combine": 0.7833,
+        "delta_auc_combine_minus_base": -0.0333,
+        "ci95_delta_auc": [
+          -0.1387,
+          0.0419
+        ],
+        "p_boot_delta_auc": 0.596,
+        "taux_non_stat_raw": 0.0323,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "Parkinson_vs_Control_full_prewhitened": {
+        "tache": "Parkinson_vs_Control__bases_completes_mean_cv",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "prewhitened",
+        "n_segments": 31,
+        "n_patients": 31,
+        "n_positifs": 15,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.1667,
+        "auc_lopo_baselines_seules": 0.8333,
+        "auc_lopo_combine": 0.8083,
+        "delta_auc_combine_minus_base": -0.025,
+        "ci95_delta_auc": [
+          -0.1167,
+          0.0321
+        ],
+        "p_boot_delta_auc": 0.544,
+        "taux_non_stat_raw": 0.0323,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "Huntington_vs_Control_dyn_raw": {
+        "tache": "Huntington_vs_Control__bases_dynamiques",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "raw",
+        "n_segments": 36,
+        "n_patients": 36,
+        "n_positifs": 20,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.7312,
+        "auc_lopo_baselines_seules": 0.7812,
+        "auc_lopo_combine": 0.8313,
+        "delta_auc_combine_minus_base": 0.05,
+        "ci95_delta_auc": [
+          -0.0531,
+          0.1649
+        ],
+        "p_boot_delta_auc": 0.336,
+        "taux_non_stat_raw": 0.0278,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+      },
+      "Huntington_vs_Control_full_raw": {
+        "tache": "Huntington_vs_Control__bases_completes_mean_cv",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "raw",
+        "n_segments": 36,
+        "n_patients": 36,
+        "n_positifs": 20,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.7312,
+        "auc_lopo_baselines_seules": 0.8719,
+        "auc_lopo_combine": 0.8562,
+        "delta_auc_combine_minus_base": -0.0156,
+        "ci95_delta_auc": [
+          -0.0917,
+          0.061
+        ],
+        "p_boot_delta_auc": 0.756,
+        "taux_non_stat_raw": 0.0278,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "Huntington_vs_Control_dyn_prewhitened": {
+        "tache": "Huntington_vs_Control__bases_dynamiques",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "prewhitened",
+        "n_segments": 36,
+        "n_patients": 36,
+        "n_positifs": 20,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.4969,
+        "auc_lopo_baselines_seules": 0.7812,
+        "auc_lopo_combine": 0.7344,
+        "delta_auc_combine_minus_base": -0.0469,
+        "ci95_delta_auc": [
+          -0.1021,
+          -0.0065
+        ],
+        "p_boot_delta_auc": 0.016,
+        "taux_non_stat_raw": 0.0278,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "Huntington_vs_Control_full_prewhitened": {
+        "tache": "Huntington_vs_Control__bases_completes_mean_cv",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "prewhitened",
+        "n_segments": 36,
+        "n_patients": 36,
+        "n_positifs": 20,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.4969,
+        "auc_lopo_baselines_seules": 0.8719,
+        "auc_lopo_combine": 0.8125,
+        "delta_auc_combine_minus_base": -0.0594,
+        "ci95_delta_auc": [
+          -0.1352,
+          -0.0048
+        ],
+        "p_boot_delta_auc": 0.024,
+        "taux_non_stat_raw": 0.0278,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "ALS_vs_Control_dyn_raw": {
+        "tache": "ALS_vs_Control__bases_dynamiques",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "raw",
+        "n_segments": 29,
+        "n_patients": 29,
+        "n_positifs": 13,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.6779,
+        "auc_lopo_baselines_seules": 0.726,
+        "auc_lopo_combine": 0.8317,
+        "delta_auc_combine_minus_base": 0.1058,
+        "ci95_delta_auc": [
+          -0.0907,
+          0.3213
+        ],
+        "p_boot_delta_auc": 0.356,
+        "taux_non_stat_raw": 0.069,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+      },
+      "ALS_vs_Control_full_raw": {
+        "tache": "ALS_vs_Control__bases_completes_mean_cv",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "raw",
+        "n_segments": 29,
+        "n_patients": 29,
+        "n_positifs": 13,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.6779,
+        "auc_lopo_baselines_seules": 0.8846,
+        "auc_lopo_combine": 0.9327,
+        "delta_auc_combine_minus_base": 0.0481,
+        "ci95_delta_auc": [
+          -0.0515,
+          0.1734
+        ],
+        "p_boot_delta_auc": 0.356,
+        "taux_non_stat_raw": 0.069,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+      },
+      "ALS_vs_Control_dyn_prewhitened": {
+        "tache": "ALS_vs_Control__bases_dynamiques",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "prewhitened",
+        "n_segments": 29,
+        "n_patients": 29,
+        "n_positifs": 13,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.6202,
+        "auc_lopo_baselines_seules": 0.726,
+        "auc_lopo_combine": 0.7115,
+        "delta_auc_combine_minus_base": -0.0144,
+        "ci95_delta_auc": [
+          -0.195,
+          0.1717
+        ],
+        "p_boot_delta_auc": 0.868,
+        "taux_non_stat_raw": 0.069,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "ALS_vs_Control_full_prewhitened": {
+        "tache": "ALS_vs_Control__bases_completes_mean_cv",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "prewhitened",
+        "n_segments": 29,
+        "n_patients": 29,
+        "n_positifs": 13,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.6202,
+        "auc_lopo_baselines_seules": 0.8846,
+        "auc_lopo_combine": 0.8125,
+        "delta_auc_combine_minus_base": -0.0721,
+        "ci95_delta_auc": [
+          -0.185,
+          0.0055
+        ],
+        "p_boot_delta_auc": 0.092,
+        "taux_non_stat_raw": 0.069,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "All_Neurodegenerative_vs_Control_dyn_raw": {
+        "tache": "All_Neurodegenerative_vs_Control__bases_dynamiques",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "raw",
+        "n_segments": 64,
+        "n_patients": 64,
+        "n_positifs": 48,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.6432,
+        "auc_lopo_baselines_seules": 0.7188,
+        "auc_lopo_combine": 0.737,
+        "delta_auc_combine_minus_base": 0.0182,
+        "ci95_delta_auc": [
+          -0.14,
+          0.1602
+        ],
+        "p_boot_delta_auc": 0.764,
+        "taux_non_stat_raw": 0.0625,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+      },
+      "All_Neurodegenerative_vs_Control_full_raw": {
+        "tache": "All_Neurodegenerative_vs_Control__bases_completes_mean_cv",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "raw",
+        "n_segments": 64,
+        "n_patients": 64,
+        "n_positifs": 48,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.6432,
+        "auc_lopo_baselines_seules": 0.8763,
+        "auc_lopo_combine": 0.8854,
+        "delta_auc_combine_minus_base": 0.0091,
+        "ci95_delta_auc": [
+          -0.0557,
+          0.0671
+        ],
+        "p_boot_delta_auc": 0.684,
+        "taux_non_stat_raw": 0.0625,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
+      },
+      "All_Neurodegenerative_vs_Control_dyn_prewhitened": {
+        "tache": "All_Neurodegenerative_vs_Control__bases_dynamiques",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "prewhitened",
+        "n_segments": 64,
+        "n_patients": 64,
+        "n_positifs": 48,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.3424,
+        "auc_lopo_baselines_seules": 0.7188,
+        "auc_lopo_combine": 0.6536,
+        "delta_auc_combine_minus_base": -0.0651,
+        "ci95_delta_auc": [
+          -0.1797,
+          0.0401
+        ],
+        "p_boot_delta_auc": 0.308,
+        "taux_non_stat_raw": 0.0625,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      },
+      "All_Neurodegenerative_vs_Control_full_prewhitened": {
+        "tache": "All_Neurodegenerative_vs_Control__bases_completes_mean_cv",
+        "nature_tache": "CLINIQUE_REEL_MALADIE_VS_SAIN",
+        "mode_signal": "prewhitened",
+        "n_segments": 64,
+        "n_patients": 64,
+        "n_positifs": 48,
+        "n_controles": 16,
+        "auc_lopo_C7_C8_seul": 0.3424,
+        "auc_lopo_baselines_seules": 0.8763,
+        "auc_lopo_combine": 0.8451,
+        "delta_auc_combine_minus_base": -0.0312,
+        "ci95_delta_auc": [
+          -0.0694,
+          0.0013
+        ],
+        "p_boot_delta_auc": 0.084,
+        "taux_non_stat_raw": 0.0625,
+        "taux_non_stat_apres_preblanchiment": 0.0,
+        "verdict": "AUCUN_GAIN_AJOUTE_PAR_C7_C8"
+      }
+    }
+  },
+  "volet_A4_stress_test_synthetique_non_clinique": {
+    "Synthetique_AR1_stationnaire_phi060": {
+      "source": "SYNTHETIQUE_CALIBRE_NON_CLINIQUE",
+      "nature": "nul_lineaire_stationnaire",
+      "n_rep": 30,
+      "rate_C7": 0.3667,
+      "ci95_C7": [
+        0.2187,
+        0.5449
+      ],
+      "rate_C8": 0.0,
+      "ci95_C8": [
+        0.0,
+        0.1135
+      ],
+      "rate_non_stat_flag": 0.0,
+      "mean_dM_total": 3.1631,
+      "auc_signed_ac1": 0.5,
+      "auc_unsigned_ac1": 0.5,
+      "auc_signed_spectral_entropy": 0.5,
+      "auc_signed_cusum": 0.5
+    },
+    "Synthetique_CSD_rampe_continue": {
+      "source": "SYNTHETIQUE_CALIBRE_NON_CLINIQUE",
+      "nature": "ralentissement_critique",
+      "n_rep": 30,
+      "rate_C7": 0.9667,
+      "ci95_C7": [
+        0.8333,
+        0.9941
+      ],
+      "rate_C8": 0.1333,
+      "ci95_C8": [
+        0.0531,
+        0.2968
+      ],
+      "rate_non_stat_flag": 0.6667,
+      "mean_dM_total": 4.0102,
+      "auc_signed_ac1": 1.0,
+      "auc_unsigned_ac1": 1.0,
+      "auc_signed_spectral_entropy": 0.0056,
+      "auc_signed_cusum": 0.94
+    },
+    "Synthetique_GARCH11_bursts": {
+      "source": "SYNTHETIQUE_CALIBRE_NON_CLINIQUE",
+      "nature": "non_lineaire_stochastique",
+      "n_rep": 30,
+      "rate_C7": 0.2667,
+      "ci95_C7": [
+        0.1418,
+        0.4445
+      ],
+      "rate_C8": 0.2333,
+      "ci95_C8": [
+        0.1179,
+        0.4093
+      ],
+      "rate_non_stat_flag": 0.1667,
+      "mean_dM_total": 3.4192,
+      "auc_signed_ac1": 0.0,
+      "auc_unsigned_ac1": 1.0,
+      "auc_signed_spectral_entropy": 0.9989,
+      "auc_signed_cusum": 0.15
+    },
+    "Synthetique_Logistique_r395": {
+      "source": "SYNTHETIQUE_CALIBRE_NON_CLINIQUE",
+      "nature": "non_lineaire_deterministe",
+      "n_rep": 30,
+      "rate_C7": 0.1333,
+      "ci95_C7": [
+        0.0531,
+        0.2968
+      ],
+      "rate_C8": 1.0,
+      "ci95_C8": [
+        0.8865,
+        1.0
+      ],
+      "rate_non_stat_flag": 0.0,
+      "mean_dM_total": 5.0894,
+      "auc_signed_ac1": 0.0,
+      "auc_unsigned_ac1": 1.0,
+      "auc_signed_spectral_entropy": 0.9856,
+      "auc_signed_cusum": 0.0
+    },
+    "Synthetique_Oscillateur_asymetrique": {
+      "source": "SYNTHETIQUE_CALIBRE_NON_CLINIQUE",
+      "nature": "non_lineaire_deterministe",
+      "n_rep": 30,
+      "rate_C7": 0.0333,
+      "ci95_C7": [
+        0.0059,
+        0.1667
+      ],
+      "rate_C8": 0.9,
+      "ci95_C8": [
+        0.7438,
+        0.9654
+      ],
+      "rate_non_stat_flag": 0.0,
+      "mean_dM_total": 4.2785,
+      "auc_signed_ac1": 1.0,
+      "auc_unsigned_ac1": 1.0,
+      "auc_signed_spectral_entropy": 0.0,
+      "auc_signed_cusum": 0.0022
+    },
+    "Synthetique_CSD_rampe_tardive": {
+      "source": "SYNTHETIQUE_CALIBRE_NON_CLINIQUE",
+      "nature": "transition_non_stationnaire",
+      "n_rep": 30,
+      "rate_C7": 0.9667,
+      "ci95_C7": [
+        0.8333,
+        0.9941
+      ],
+      "rate_C8": 0.2667,
+      "ci95_C8": [
+        0.1418,
+        0.4445
+      ],
+      "rate_non_stat_flag": 1.0,
+      "mean_dM_total": 4.272,
+      "auc_signed_ac1": 0.8378,
+      "auc_unsigned_ac1": 0.8378,
+      "auc_signed_spectral_entropy": 0.1989,
+      "auc_signed_cusum": 0.8567
+    },
+    "Synthetique_Marche_aleatoire_non_stat": {
+      "source": "SYNTHETIQUE_CALIBRE_NON_CLINIQUE",
+      "nature": "piege_non_stationnaire_C8",
+      "n_rep": 30,
+      "rate_C7": 0.8333,
+      "ci95_C7": [
+        0.6644,
+        0.9266
+      ],
+      "rate_C8": 0.0667,
+      "ci95_C8": [
+        0.0185,
+        0.2132
+      ],
+      "rate_non_stat_flag": 0.7333,
+      "mean_dM_total": 3.9463,
+      "auc_signed_ac1": 1.0,
+      "auc_unsigned_ac1": 1.0,
+      "auc_signed_spectral_entropy": 0.0,
+      "auc_signed_cusum": 0.9989
+    }
+  },
+  "volet_B_omique_invariant_et_biologie_pdac": {
+    "GSE71989_PDAC_audit_ordre": {
+      "label": "GSE71989_PDAC_diff_54675_sondes",
+      "guard_sort_detection": {
+        "is_sorted": true,
+        "direction": "decroissant",
+        "monotonic_step_fraction": 1.0
+      },
+      "guard_status": "SORTED_ARTIFACT_DETECTED_TIME_OPS_BLOCKED",
+      "ancien_sensible_ordre": {
+        "lag1_original": 0.9999818355975669,
+        "lag1_apres_melange": 0.0002951883822816045,
+        "tau_geyer_original": 883.2422427349865,
+        "tau_geyer_apres_melange": 1.0,
+        "ratio_effondrement_ac1": 0.00029519374429927647
+      },
+      "nouveau_invariant_permutation": {
+        "n": 54675.0,
+        "mean": 0.024488899442509912,
+        "std": 0.7203970442263334,
+        "variance": 0.5189719013300378,
+        "q05": -0.7811315865384615,
+        "q25": -0.41439019230769286,
+        "median": -0.1276535576923105,
+        "q75": 0.3485974999999994,
+        "q95": 1.3377701538461522,
+        "iqr": 0.7629876923076923,
+        "skewness": 0.7683406856024798,
+        "kurtosis_excess": 6.3006599078019665,
+        "entropy_norm": 0.6072454164234813
+      },
+      "verification_invariance": {
+        "invariant": true,
+        "max_abs_diff": 1.7763568394002505e-15,
+        "tol": 1e-10
+      }
+    },
+    "GSE71989_PDAC_biologie_genes": {
+      "n_probes_total": 54675,
+      "n_unique_annotated_genes": 20684,
+      "n_genes_up_gt_2": 657,
+      "n_genes_down_lt_minus_2": 145,
+      "top_15_up_pdac": [
+        {
+          "gene": "INHBA",
+          "probe": "227140_at",
+          "diff": 6.2587
+        },
+        {
+          "gene": "COL1A1",
+          "probe": "202311_s_at",
+          "diff": 5.84
+        },
+        {
+          "gene": "POSTN",
+          "probe": "210809_s_at",
+          "diff": 5.6871
+        },
+        {
+          "gene": "COL1A2",
+          "probe": "202404_s_at",
+          "diff": 5.3372
+        },
+        {
+          "gene": "SULF1",
+          "probe": "212353_at",
+          "diff": 5.3205
+        },
+        {
+          "gene": "CTHRC1",
+          "probe": "225681_at",
+          "diff": 5.1738
+        },
+        {
+          "gene": "S100P",
+          "probe": "204351_at",
+          "diff": 5.1547
+        },
+        {
+          "gene": "COL3A1",
+          "probe": "211161_s_at",
+          "diff": 4.8078
+        },
+        {
+          "gene": "COL5A2",
+          "probe": "221730_at",
+          "diff": 4.8067
+        },
+        {
+          "gene": "COL8A1",
+          "probe": "226237_at",
+          "diff": 4.7845
+        },
+        {
+          "gene": "CXCL5",
+          "probe": "214974_x_at",
+          "diff": 4.5646
+        },
+        {
+          "gene": "COL11A1",
+          "probe": "37892_at",
+          "diff": 4.5358
+        },
+        {
+          "gene": "MIR1245A",
+          "probe": "232458_at",
+          "diff": 4.5276
+        },
+        {
+          "gene": "COL5A1",
+          "probe": "212488_at",
+          "diff": 4.4983
+        },
+        {
+          "gene": "CEACAM6",
+          "probe": "211657_at",
+          "diff": 4.4917
+        }
+      ],
+      "top_15_down_pdac": [
+        {
+          "gene": "ALB",
+          "probe": "211298_s_at",
+          "diff": -6.7173
+        },
+        {
+          "gene": "SYCN",
+          "probe": "229995_at",
+          "diff": -6.1625
+        },
+        {
+          "gene": "PNLIPRP1",
+          "probe": "206694_at",
+          "diff": -6.0604
+        },
+        {
+          "gene": "CTRL",
+          "probe": "214377_s_at",
+          "diff": -6.0584
+        },
+        {
+          "gene": "CPA1",
+          "probe": "205615_at",
+          "diff": -6.0416
+        },
+        {
+          "gene": "CUZD1",
+          "probe": "220275_at",
+          "diff": -5.9912
+        },
+        {
+          "gene": "CELA2B",
+          "probe": "206447_at",
+          "diff": -5.9776
+        },
+        {
+          "gene": "GCG",
+          "probe": "206422_at",
+          "diff": -5.9621
+        },
+        {
+          "gene": "SERPINI2",
+          "probe": "207636_at",
+          "diff": -5.9279
+        },
+        {
+          "gene": "CELP",
+          "probe": "207412_x_at",
+          "diff": -5.6989
+        },
+        {
+          "gene": "CPA2",
+          "probe": "206212_at",
+          "diff": -5.5709
+        },
+        {
+          "gene": "PNLIPRP2",
+          "probe": "211766_s_at",
+          "diff": -5.5334
+        },
+        {
+          "gene": "CLPS",
+          "probe": "206131_at",
+          "diff": -5.4857
+        },
+        {
+          "gene": "GP2",
+          "probe": "214324_at",
+          "diff": -5.468
+        },
+        {
+          "gene": "CTRC",
+          "probe": "206297_at",
+          "diff": -5.396
+        }
+      ],
+      "target_genes_gse71989": [
+        {
+          "gene": "WDR77",
+          "n_probes_gse71989": 2,
+          "best_probe": "201421_s_at",
+          "diff_pdac_vs_normal": 0.3575,
+          "direction": "NEUTRAL"
+        },
+        {
+          "gene": "PRMT5",
+          "n_probes_gse71989": 3,
+          "best_probe": "1564520_s_at",
+          "diff_pdac_vs_normal": 0.629,
+          "direction": "UP_PDAC"
+        },
+        {
+          "gene": "MTAP",
+          "n_probes_gse71989": 4,
+          "best_probe": "231984_at",
+          "diff_pdac_vs_normal": 0.3565,
+          "direction": "NEUTRAL"
+        },
+        {
+          "gene": "MAT2A",
+          "n_probes_gse71989": 2,
+          "best_probe": "200768_s_at",
+          "diff_pdac_vs_normal": 0.6687,
+          "direction": "UP_PDAC"
+        },
+        {
+          "gene": "KRAS",
+          "n_probes_gse71989": 6,
+          "best_probe": "204009_s_at",
+          "diff_pdac_vs_normal": 0.9812,
+          "direction": "UP_PDAC"
+        },
+        {
+          "gene": "CDKN2A",
+          "n_probes_gse71989": 3,
+          "best_probe": "207039_at",
+          "diff_pdac_vs_normal": 1.0734,
+          "direction": "UP_PDAC"
+        },
+        {
+          "gene": "ZBTB17",
+          "n_probes_gse71989": 2,
+          "best_probe": "203601_s_at",
+          "diff_pdac_vs_normal": -0.343,
+          "direction": "NEUTRAL"
+        },
+        {
+          "gene": "E4F1",
+          "n_probes_gse71989": 0,
+          "best_probe": "ABSENT",
+          "diff_pdac_vs_normal": null,
+          "direction": "NOT_MEASURED"
+        },
+        {
+          "gene": "ATP6V1A",
+          "n_probes_gse71989": 2,
+          "best_probe": "201972_at",
+          "diff_pdac_vs_normal": 0.5562,
+          "direction": "UP_PDAC"
+        },
+        {
+          "gene": "PLK1",
+          "n_probes_gse71989": 1,
+          "best_probe": "202240_at",
+          "diff_pdac_vs_normal": -0.1496,
+          "direction": "NEUTRAL"
+        },
+        {
+          "gene": "CDC5L",
+          "n_probes_gse71989": 3,
+          "best_probe": "209056_s_at",
+          "diff_pdac_vs_normal": 0.4366,
+          "direction": "NEUTRAL"
+        },
+        {
+          "gene": "PHF5A",
+          "n_probes_gse71989": 1,
+          "best_probe": "225309_at",
+          "diff_pdac_vs_normal": 0.1338,
+          "direction": "NEUTRAL"
+        },
+        {
+          "gene": "NRF1",
+          "n_probes_gse71989": 4,
+          "best_probe": "204651_at",
+          "diff_pdac_vs_normal": 0.3869,
+          "direction": "NEUTRAL"
+        },
+        {
+          "gene": "CDK1",
+          "n_probes_gse71989": 3,
+          "best_probe": "203213_at",
+          "diff_pdac_vs_normal": 2.2655,
+          "direction": "UP_PDAC"
+        },
+        {
+          "gene": "INHBA",
+          "n_probes_gse71989": 3,
+          "best_probe": "227140_at",
+          "diff_pdac_vs_normal": 6.2587,
+          "direction": "UP_PDAC"
+        }
+      ]
+    },
+    "GSE75741_WDR77": {
+      "gene": "WDR77_KD",
+      "contexte": "GSE75741 (PMID 28977470) — lignée cancer du sein MDA-MB-231 (et NON PDAC)",
+      "n_genes": 27710,
+      "corr_pre_post": 0.9709977980846254,
+      "guard_paired_sort": {
+        "any_sort_artifact_detected": true,
+        "detected_axes": [
+          "|post-pre|:decroissant"
+        ],
+        "check_pre": {
+          "is_sorted": false,
+          "direction": "non_trie",
+          "monotonic_step_fraction": 0.511674907069905
+        },
+        "check_post": {
+          "is_sorted": false,
+          "direction": "non_trie",
+          "monotonic_step_fraction": 0.5117831751416507
+        },
+        "check_signed_diff": {
+          "is_sorted": false,
+          "direction": "non_trie",
+          "monotonic_step_fraction": 0.5555595654841388
+        },
+        "check_abs_diff": {
+          "is_sorted": true,
+          "direction": "decroissant",
+          "monotonic_step_fraction": 1.0
+        }
+      },
+      "ancien_sensible_ordre": {
+        "ac1_pre": 0.13601219627412492,
+        "ac1_post": 0.11783456262259825,
+        "delta_ac1": -0.018177633651526665,
+        "tau_pre_geyer": 58.93023675189421,
+        "tau_post_geyer": 43.96046556719489,
+        "delta_log_tau_geyer": -0.2930635961723991,
+        "perm_ac1_pre_mean": -0.00029491563853243865,
+        "perm_ac1_pre_sd": 0.005564096896445318,
+        "perm_dlogtau_ci95": [
+          -0.02343528490064388,
+          0.0326480936381568
+        ],
+        "diagnostic": "ARTEFACT_TRI_DIFF_ABSOLUE_CONFIRME"
+      },
+      "nouveau_invariant_permutation": {
+        "mean_pre": 10.371952517496787,
+        "mean_post": 10.42645268770747,
+        "delta_mean": 0.05450017021068214,
+        "std_pre": 2.303262717520817,
+        "std_post": 2.2452626276737084,
+        "var_ratio_post_pre": 0.9502707018697737,
+        "var_pct_change": -4.972929813022631,
+        "iqr_ratio_post_pre": 0.9726465332806649,
+        "entropy_pre": 0.8345663234829034,
+        "entropy_post": 0.8564753756233033,
+        "delta_entropy": 0.021909052140399954,
+        "wasserstein_emd": 0.06848112996528334,
+        "frac_abs_diff_gt_0_5": 0.2973294839408156,
+        "frac_abs_diff_gt_1_0": 0.06957776975821003,
+        "frac_abs_diff_gt_2_0": 0.00577408877661494,
+        "paired_ttest_stat": 16.472467090955664,
+        "paired_ttest_p": 1.1249385177889546e-60,
+        "wilcoxon_p": 1.1584551785843045e-51,
+        "ks_stat": 0.015265247203175736,
+        "ks_p": 0.0031058721100492015,
+        "perm_exchange_p_mean": 0.004975124378109453,
+        "perm_exchange_p_var": 0.004975124378109453,
+        "invariant_check_passed": true
+      }
+    },
+    "GSE75741_PRMT5": {
+      "gene": "PRMT5_KD",
+      "contexte": "GSE75741 (PMID 28977470) — lignée cancer du sein MDA-MB-231 (et NON PDAC)",
+      "n_genes": 27710,
+      "corr_pre_post": 0.9800285728131003,
+      "guard_paired_sort": {
+        "any_sort_artifact_detected": true,
+        "detected_axes": [
+          "|post-pre|:decroissant"
+        ],
+        "check_pre": {
+          "is_sorted": false,
+          "direction": "non_trie",
+          "monotonic_step_fraction": 0.5193258508065971
+        },
+        "check_post": {
+          "is_sorted": false,
+          "direction": "non_trie",
+          "monotonic_step_fraction": 0.5183514381608864
+        },
+        "check_signed_diff": {
+          "is_sorted": false,
+          "direction": "non_trie",
+          "monotonic_step_fraction": 0.565267602583998
+        },
+        "check_abs_diff": {
+          "is_sorted": true,
+          "direction": "decroissant",
+          "monotonic_step_fraction": 1.0
+        }
+      },
+      "ancien_sensible_ordre": {
+        "ac1_pre": 0.11001934329551717,
+        "ac1_post": 0.11418154738770316,
+        "delta_ac1": 0.004162204092185984,
+        "tau_pre_geyer": 3.362824427319852,
+        "tau_post_geyer": 14.805196861286644,
+        "delta_log_tau_geyer": 1.4821970341762523,
+        "perm_ac1_pre_mean": 0.0001584153183502309,
+        "perm_ac1_pre_sd": 0.0057414795383083994,
+        "perm_dlogtau_ci95": [
+          -0.01754491882137899,
+          0.010477289569826256
+        ],
+        "diagnostic": "ARTEFACT_TRI_DIFF_ABSOLUE_CONFIRME"
+      },
+      "nouveau_invariant_permutation": {
+        "mean_pre": 11.006692316649259,
+        "mean_post": 10.964329893346482,
+        "delta_mean": -0.04236242330277878,
+        "std_pre": 2.2269342546626034,
+        "std_post": 2.277386590994729,
+        "var_ratio_post_pre": 1.0458242967770468,
+        "var_pct_change": 4.58242967770468,
+        "iqr_ratio_post_pre": 1.053244127823601,
+        "entropy_pre": 0.8525226154382821,
+        "entropy_post": 0.8646269923486775,
+        "delta_entropy": 0.012104376910395342,
+        "wasserstein_emd": 0.061525554218621444,
+        "frac_abs_diff_gt_0_5": 0.21602309635510647,
+        "frac_abs_diff_gt_1_0": 0.039011187297004694,
+        "frac_abs_diff_gt_2_0": 0.0023457235654998194,
+        "paired_ttest_stat": -15.57026027477244,
+        "paired_ttest_p": 1.9727058439503146e-54,
+        "wilcoxon_p": 8.437681551967179e-55,
+        "ks_stat": 0.01872970046914474,
+        "ks_p": 0.00011849294698030728,
+        "perm_exchange_p_mean": 0.004975124378109453,
+        "perm_exchange_p_var": 0.004975124378109453,
+        "invariant_check_passed": true
+      }
+    },
+    "corr_inter_temoins_wdr77_pre_vs_prmt5_pre": 0.030859
+  },
+  "volet_C_audit_therapeutique_pdac_et_9cancers": {
+    "statut_epistemique": "HYPOTHESES_TRANSLATIONNELLES_FONDEES_SUR_PREUVES_PUBLIQUES_NON_REMEDE_CLINIQUE_PROUVE",
+    "sources": [
+      "cBioPortal TCGA PanCancer Atlas 2018 (CC0/Open)",
+      "Open Targets Platform + DepMap CRISPR (https://platform-docs.opentargets.org/licence)",
+      "ChEMBL Database (https://www.ebi.ac.uk/chembl/)",
+      "ClinicalTrials.gov API v2 (https://clinicaltrials.gov/)"
+    ],
+    "tcga_pancancer_summary": {
+      "n_cancers": 9,
+      "n_patients_total": 3993,
+      "pdac_mtap_homdel_pct": 22.47,
+      "pdac_kras_mut_pct": 65.73,
+      "pdac_mtap_plus_kras_pct": 19.1,
+      "pdac_fraction_of_mtap_del_with_kras_pct": 85.0,
+      "cohorts": [
+        {
+          "study_id": "paad_tcga_pan_can_atlas_2018",
+          "cancer_type": "PDAC (Pancreatic)",
+          "n_profiled_complete": 178,
+          "mtap_homdel_n": 40,
+          "mtap_homdel_pct": 22.47,
+          "cdkn2a_homdel_n": 52,
+          "cdkn2a_homdel_pct": 29.21,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+          "kras_mut_n": 117,
+          "kras_mut_pct": 65.73,
+          "tp53_mut_n": 107,
+          "tp53_mut_pct": 60.11,
+          "smad4_alt_n": 58,
+          "smad4_alt_pct": 32.58,
+          "mtap_homdel_and_kras_mut_n": 34,
+          "mtap_homdel_and_kras_mut_pct": 19.1,
+          "top_kras_alleles": [
+            [
+              "G12D",
+              49
+            ],
+            [
+              "G12V",
+              33
+            ],
+            [
+              "G12R",
+              25
+            ],
+            [
+              "Q61H",
+              6
+            ],
+            [
+              "Q61R",
+              2
+            ],
+            [
+              "G12S",
+              1
+            ]
+          ],
+          "mtap_del_kras_alleles": [
+            [
+              "G12R",
+              11
+            ],
+            [
+              "G12D",
+              11
+            ],
+            [
+              "G12V",
+              8
+            ],
+            [
+              "Q61R",
+              2
+            ],
+            [
+              "Q61H",
+              2
+            ]
+          ]
+        },
+        {
+          "study_id": "gbm_tcga_pan_can_atlas_2018",
+          "cancer_type": "GBM (Glioblastoma)",
+          "n_profiled_complete": 380,
+          "mtap_homdel_n": 166,
+          "mtap_homdel_pct": 43.68,
+          "cdkn2a_homdel_n": 213,
+          "cdkn2a_homdel_pct": 56.05,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 98.2,
+          "kras_mut_n": 2,
+          "kras_mut_pct": 0.53,
+          "tp53_mut_n": 120,
+          "tp53_mut_pct": 31.58,
+          "smad4_alt_n": 1,
+          "smad4_alt_pct": 0.26,
+          "mtap_homdel_and_kras_mut_n": 2,
+          "mtap_homdel_and_kras_mut_pct": 0.53,
+          "top_kras_alleles": [
+            [
+              "G12D",
+              2
+            ]
+          ],
+          "mtap_del_kras_alleles": [
+            [
+              "G12D",
+              2
+            ]
+          ]
+        },
+        {
+          "study_id": "meso_tcga_pan_can_atlas_2018",
+          "cancer_type": "MESO (Mesothelioma)",
+          "n_profiled_complete": 86,
+          "mtap_homdel_n": 28,
+          "mtap_homdel_pct": 32.56,
+          "cdkn2a_homdel_n": 39,
+          "cdkn2a_homdel_pct": 45.35,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+          "kras_mut_n": 1,
+          "kras_mut_pct": 1.16,
+          "tp53_mut_n": 14,
+          "tp53_mut_pct": 16.28,
+          "smad4_alt_n": 1,
+          "smad4_alt_pct": 1.16,
+          "mtap_homdel_and_kras_mut_n": 0,
+          "mtap_homdel_and_kras_mut_pct": 0.0,
+          "top_kras_alleles": [
+            [
+              "G12C",
+              1
+            ]
+          ],
+          "mtap_del_kras_alleles": []
+        },
+        {
+          "study_id": "luad_tcga_pan_can_atlas_2018",
+          "cancer_type": "LUAD (Lung Adeno)",
+          "n_profiled_complete": 511,
+          "mtap_homdel_n": 62,
+          "mtap_homdel_pct": 12.13,
+          "cdkn2a_homdel_n": 86,
+          "cdkn2a_homdel_pct": 16.83,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+          "kras_mut_n": 157,
+          "kras_mut_pct": 30.72,
+          "tp53_mut_n": 263,
+          "tp53_mut_pct": 51.47,
+          "smad4_alt_n": 32,
+          "smad4_alt_pct": 6.26,
+          "mtap_homdel_and_kras_mut_n": 17,
+          "mtap_homdel_and_kras_mut_pct": 3.33,
+          "top_kras_alleles": [
+            [
+              "G12C",
+              67
+            ],
+            [
+              "G12V",
+              36
+            ],
+            [
+              "G12D",
+              19
+            ],
+            [
+              "G12A",
+              16
+            ],
+            [
+              "G13C",
+              6
+            ],
+            [
+              "G12S",
+              5
+            ]
+          ],
+          "mtap_del_kras_alleles": [
+            [
+              "G12C",
+              7
+            ],
+            [
+              "G12V",
+              5
+            ],
+            [
+              "G12S",
+              2
+            ],
+            [
+              "G12D",
+              2
+            ],
+            [
+              "Q61L",
+              1
+            ],
+            [
+              "G12A",
+              1
+            ]
+          ]
+        },
+        {
+          "study_id": "lusc_tcga_pan_can_atlas_2018",
+          "cancer_type": "LUSC (Lung Squamous)",
+          "n_profiled_complete": 484,
+          "mtap_homdel_n": 94,
+          "mtap_homdel_pct": 19.42,
+          "cdkn2a_homdel_n": 127,
+          "cdkn2a_homdel_pct": 26.24,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 98.9,
+          "kras_mut_n": 7,
+          "kras_mut_pct": 1.45,
+          "tp53_mut_n": 404,
+          "tp53_mut_pct": 83.47,
+          "smad4_alt_n": 16,
+          "smad4_alt_pct": 3.31,
+          "mtap_homdel_and_kras_mut_n": 1,
+          "mtap_homdel_and_kras_mut_pct": 0.21,
+          "top_kras_alleles": [
+            [
+              "V14I",
+              1
+            ],
+            [
+              "G12V",
+              1
+            ],
+            [
+              "G12A",
+              1
+            ],
+            [
+              "Q61H",
+              1
+            ],
+            [
+              "R123*",
+              1
+            ],
+            [
+              "E3K",
+              1
+            ]
+          ],
+          "mtap_del_kras_alleles": [
+            [
+              "G12A",
+              1
+            ]
+          ]
+        },
+        {
+          "study_id": "blca_tcga_pan_can_atlas_2018",
+          "cancer_type": "BLCA (Bladder)",
+          "n_profiled_complete": 407,
+          "mtap_homdel_n": 106,
+          "mtap_homdel_pct": 26.04,
+          "cdkn2a_homdel_n": 130,
+          "cdkn2a_homdel_pct": 31.94,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+          "kras_mut_n": 15,
+          "kras_mut_pct": 3.69,
+          "tp53_mut_n": 201,
+          "tp53_mut_pct": 49.39,
+          "smad4_alt_n": 12,
+          "smad4_alt_pct": 2.95,
+          "mtap_homdel_and_kras_mut_n": 8,
+          "mtap_homdel_and_kras_mut_pct": 1.97,
+          "top_kras_alleles": [
+            [
+              "G12D",
+              6
+            ],
+            [
+              "G12C",
+              2
+            ],
+            [
+              "G12V",
+              2
+            ],
+            [
+              "L19F",
+              2
+            ],
+            [
+              "G13D",
+              1
+            ],
+            [
+              "Q61H",
+              1
+            ]
+          ],
+          "mtap_del_kras_alleles": [
+            [
+              "G12D",
+              3
+            ],
+            [
+              "G12C",
+              2
+            ],
+            [
+              "Q61H",
+              1
+            ],
+            [
+              "G12R",
+              1
+            ],
+            [
+              "L19F",
+              1
+            ]
+          ]
+        },
+        {
+          "study_id": "coadread_tcga_pan_can_atlas_2018",
+          "cancer_type": "COADREAD (Colorectal)",
+          "n_profiled_complete": 532,
+          "mtap_homdel_n": 6,
+          "mtap_homdel_pct": 1.13,
+          "cdkn2a_homdel_n": 6,
+          "cdkn2a_homdel_pct": 1.13,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+          "kras_mut_n": 217,
+          "kras_mut_pct": 40.79,
+          "tp53_mut_n": 313,
+          "tp53_mut_pct": 58.83,
+          "smad4_alt_n": 87,
+          "smad4_alt_pct": 16.35,
+          "mtap_homdel_and_kras_mut_n": 3,
+          "mtap_homdel_and_kras_mut_pct": 0.56,
+          "top_kras_alleles": [
+            [
+              "G12D",
+              57
+            ],
+            [
+              "G12V",
+              49
+            ],
+            [
+              "G13D",
+              37
+            ],
+            [
+              "A146T",
+              16
+            ],
+            [
+              "G12C",
+              15
+            ],
+            [
+              "G12A",
+              10
+            ]
+          ],
+          "mtap_del_kras_alleles": [
+            [
+              "G13D",
+              2
+            ],
+            [
+              "G12S",
+              1
+            ]
+          ]
+        },
+        {
+          "study_id": "brca_tcga_pan_can_atlas_2018",
+          "cancer_type": "BRCA (Breast)",
+          "n_profiled_complete": 1052,
+          "mtap_homdel_n": 35,
+          "mtap_homdel_pct": 3.33,
+          "cdkn2a_homdel_n": 46,
+          "cdkn2a_homdel_pct": 4.37,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+          "kras_mut_n": 6,
+          "kras_mut_pct": 0.57,
+          "tp53_mut_n": 344,
+          "tp53_mut_pct": 32.7,
+          "smad4_alt_n": 17,
+          "smad4_alt_pct": 1.62,
+          "mtap_homdel_and_kras_mut_n": 0,
+          "mtap_homdel_and_kras_mut_pct": 0.0,
+          "top_kras_alleles": [
+            [
+              "G12V",
+              3
+            ],
+            [
+              "D92Y",
+              1
+            ],
+            [
+              "G12C",
+              1
+            ],
+            [
+              "G12D",
+              1
+            ]
+          ],
+          "mtap_del_kras_alleles": []
+        },
+        {
+          "study_id": "skcm_tcga_pan_can_atlas_2018",
+          "cancer_type": "SKCM (Melanoma)",
+          "n_profiled_complete": 363,
+          "mtap_homdel_n": 72,
+          "mtap_homdel_pct": 19.83,
+          "cdkn2a_homdel_n": 112,
+          "cdkn2a_homdel_pct": 30.85,
+          "mtap_cdkn2a_codeletion_pct_of_mtap": 95.8,
+          "kras_mut_n": 9,
+          "kras_mut_pct": 2.48,
+          "tp53_mut_n": 64,
+          "tp53_mut_pct": 17.63,
+          "smad4_alt_n": 6,
+          "smad4_alt_pct": 1.65,
+          "mtap_homdel_and_kras_mut_n": 0,
+          "mtap_homdel_and_kras_mut_pct": 0.0,
+          "top_kras_alleles": [
+            [
+              "G12D",
+              2
+            ],
+            [
+              "G12R",
+              1
+            ],
+            [
+              "Q61L",
+              1
+            ],
+            [
+              "E62K",
+              1
+            ],
+            [
+              "Q61R",
+              1
+            ],
+            [
+              "K117N",
+              1
+            ]
+          ],
+          "mtap_del_kras_alleles": []
+        }
+      ]
+    },
+    "target_triage_summary": {
+      "n_targets_audited": 15,
+      "n_pan_essential_high_toxicity_risk": 6,
+      "targets": [
+        {
+          "gene": "WDR77",
+          "ensembl_id": "ENSG00000116455",
+          "tier_translationnel": "TIER_1_SYNTHETIC_LETHAL_MTAP_GATED",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -1.328,
+          "depmap_median_pdac": -1.327,
+          "depmap_pdac_selectivity_delta": 0.001,
+          "gnomad_lof_oe": 0.705,
+          "gse71989_diff_pdac": 0.3575,
+          "opentargets_pdac_score": 0.0037,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Structure with Ligand; High-Quality Ligand",
+          "ab_tractability": "",
+          "rationale": "Core-essentiel pan-cancer : inhibition systémique non sélective toxique (échecs 1re gén.). Fenêtre thérapeutique UNIQUEMENT via mécanisme MTA-coopératif/MTAP-null (22.5% TCGA PAAD)."
+        },
+        {
+          "gene": "PRMT5",
+          "ensembl_id": "ENSG00000100462",
+          "tier_translationnel": "TIER_1_SYNTHETIC_LETHAL_MTAP_GATED",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -1.211,
+          "depmap_median_pdac": -1.339,
+          "depmap_pdac_selectivity_delta": -0.128,
+          "gnomad_lof_oe": 0.179,
+          "gse71989_diff_pdac": 0.629,
+          "opentargets_pdac_score": 0.1044,
+          "n_clinical_drugs_ot": 1,
+          "clinical_stages_ot": "PHASE_2",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Advanced Clinical; Structure with Ligand; High-Quality Ligand",
+          "ab_tractability": "",
+          "rationale": "Core-essentiel pan-cancer : inhibition systémique non sélective toxique (échecs 1re gén.). Fenêtre thérapeutique UNIQUEMENT via mécanisme MTA-coopératif/MTAP-null (22.5% TCGA PAAD)."
+        },
+        {
+          "gene": "MTAP",
+          "ensembl_id": "ENSG00000099810",
+          "tier_translationnel": "BIOMARKER_TUMOR_SUPPRESSOR_LOSS",
+          "core_essential_ot": false,
+          "depmap_median_pancancer": 0.019,
+          "depmap_median_pdac": 0.038,
+          "depmap_pdac_selectivity_delta": 0.019,
+          "gnomad_lof_oe": 0.981,
+          "gse71989_diff_pdac": 0.3565,
+          "opentargets_pdac_score": 0.0921,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Structure with Ligand; High-Quality Ligand; High-Quality Pocket",
+          "ab_tractability": "",
+          "rationale": "Gène suppresseur/métabolique co-délété en 9p21 (biomarqueur de sélection patient, non cible d'inhibition directe)."
+        },
+        {
+          "gene": "MAT2A",
+          "ensembl_id": "ENSG00000168906",
+          "tier_translationnel": "TIER_1_SYNTHETIC_LETHAL_MTAP_GATED",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -1.365,
+          "depmap_median_pdac": -1.569,
+          "depmap_pdac_selectivity_delta": -0.204,
+          "gnomad_lof_oe": 0.068,
+          "gse71989_diff_pdac": 0.6687,
+          "opentargets_pdac_score": null,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Structure with Ligand; High-Quality Ligand; High-Quality Pocket",
+          "ab_tractability": "",
+          "rationale": "Core-essentiel pan-cancer : inhibition systémique non sélective toxique (échecs 1re gén.). Fenêtre thérapeutique UNIQUEMENT via mécanisme MTA-coopératif/MTAP-null (22.5% TCGA PAAD)."
+        },
+        {
+          "gene": "KRAS",
+          "ensembl_id": "ENSG00000133703",
+          "tier_translationnel": "TIER_1_SELECTIVE_ONCOGENE_DRIVER",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -0.519,
+          "depmap_median_pdac": -2.084,
+          "depmap_pdac_selectivity_delta": -1.565,
+          "gnomad_lof_oe": 0.048,
+          "gse71989_diff_pdac": 0.9812,
+          "opentargets_pdac_score": 0.406,
+          "n_clinical_drugs_ot": 3,
+          "clinical_stages_ot": "APPROVAL; PHASE_2",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Approved Drug; Structure with Ligand; High-Quality Ligand",
+          "ab_tractability": "UniProt loc high conf; GO CC high conf",
+          "rationale": "Sélectivité PDAC majeure en DepMap (-2.08 vs -0.52 pan-cancer) ; 65.7% muté TCGA PAAD (~90% microdisséqué) ; inhibiteurs RAS(ON) en Phase 3."
+        },
+        {
+          "gene": "CDKN2A",
+          "ensembl_id": "ENSG00000147889",
+          "tier_translationnel": "BIOMARKER_TUMOR_SUPPRESSOR_LOSS",
+          "core_essential_ot": false,
+          "depmap_median_pancancer": 0.15,
+          "depmap_median_pdac": 0.147,
+          "depmap_pdac_selectivity_delta": -0.003,
+          "gnomad_lof_oe": 0.269,
+          "gse71989_diff_pdac": 1.0734,
+          "opentargets_pdac_score": 0.3959,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "",
+          "ab_tractability": "",
+          "rationale": "Gène suppresseur/métabolique co-délété en 9p21 (biomarqueur de sélection patient, non cible d'inhibition directe)."
+        },
+        {
+          "gene": "ZBTB17",
+          "ensembl_id": "ENSG00000116809",
+          "tier_translationnel": "TIER_3_MODEST_SELECTIVITY_UNDERTARGETED",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -0.576,
+          "depmap_median_pdac": -0.64,
+          "depmap_pdac_selectivity_delta": -0.064,
+          "gnomad_lof_oe": 0.282,
+          "gse71989_diff_pdac": -0.343,
+          "opentargets_pdac_score": 0.003,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "High-Quality Pocket",
+          "ab_tractability": "",
+          "rationale": "Dépendance modérée et plate pan-cancer vs PDAC ; aucun candidat clinique validé ; nécessite preuve de fenêtre thérapeutique."
+        },
+        {
+          "gene": "E4F1",
+          "ensembl_id": "ENSG00000167967",
+          "tier_translationnel": "TIER_3_MODEST_SELECTIVITY_UNDERTARGETED",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -0.457,
+          "depmap_median_pdac": -0.496,
+          "depmap_pdac_selectivity_delta": -0.039,
+          "gnomad_lof_oe": 0.411,
+          "gse71989_diff_pdac": null,
+          "opentargets_pdac_score": null,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "",
+          "ab_tractability": "",
+          "rationale": "Dépendance modérée et plate pan-cancer vs PDAC ; aucun candidat clinique validé ; nécessite preuve de fenêtre thérapeutique."
+        },
+        {
+          "gene": "ATP6V1A",
+          "ensembl_id": "ENSG00000114573",
+          "tier_translationnel": "TIER_4_PAN_ESSENTIAL_HIGH_TOXICITY_RISK",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -1.964,
+          "depmap_median_pdac": -2.109,
+          "depmap_pdac_selectivity_delta": -0.145,
+          "gnomad_lof_oe": 0.257,
+          "gse71989_diff_pdac": 0.5562,
+          "opentargets_pdac_score": null,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Structure with Ligand",
+          "ab_tractability": "UniProt loc high conf; GO CC high conf",
+          "rationale": "Gène housekeeping pan-essentiel (DepMap pan-cancer <= -1.0 sans gain sélectif PDAC) : risque majeur de toxicité limitant la dose en clinique."
+        },
+        {
+          "gene": "PLK1",
+          "ensembl_id": "ENSG00000166851",
+          "tier_translationnel": "TIER_4_PAN_ESSENTIAL_HIGH_TOXICITY_RISK",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -2.776,
+          "depmap_median_pdac": -2.804,
+          "depmap_pdac_selectivity_delta": -0.028,
+          "gnomad_lof_oe": 0.106,
+          "gse71989_diff_pdac": -0.1496,
+          "opentargets_pdac_score": 0.1231,
+          "n_clinical_drugs_ot": 8,
+          "clinical_stages_ot": "PHASE_1; PHASE_2; PHASE_3",
+          "safety_liabilities_count": 1,
+          "sm_tractability": "Advanced Clinical; Structure with Ligand; High-Quality Ligand",
+          "ab_tractability": "",
+          "rationale": "Gène housekeeping pan-essentiel (DepMap pan-cancer <= -1.0 sans gain sélectif PDAC) : risque majeur de toxicité limitant la dose en clinique."
+        },
+        {
+          "gene": "CDC5L",
+          "ensembl_id": "ENSG00000096401",
+          "tier_translationnel": "TIER_4_PAN_ESSENTIAL_HIGH_TOXICITY_RISK",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -1.807,
+          "depmap_median_pdac": -1.952,
+          "depmap_pdac_selectivity_delta": -0.145,
+          "gnomad_lof_oe": 0.173,
+          "gse71989_diff_pdac": 0.4366,
+          "opentargets_pdac_score": null,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Structure with Ligand",
+          "ab_tractability": "",
+          "rationale": "Gène housekeeping pan-essentiel (DepMap pan-cancer <= -1.0 sans gain sélectif PDAC) : risque majeur de toxicité limitant la dose en clinique."
+        },
+        {
+          "gene": "PHF5A",
+          "ensembl_id": "ENSG00000100410",
+          "tier_translationnel": "TIER_4_PAN_ESSENTIAL_HIGH_TOXICITY_RISK",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -2.833,
+          "depmap_median_pdac": -2.877,
+          "depmap_pdac_selectivity_delta": -0.044,
+          "gnomad_lof_oe": null,
+          "gse71989_diff_pdac": 0.1338,
+          "opentargets_pdac_score": 0.0081,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Structure with Ligand",
+          "ab_tractability": "",
+          "rationale": "Gène housekeeping pan-essentiel (DepMap pan-cancer <= -1.0 sans gain sélectif PDAC) : risque majeur de toxicité limitant la dose en clinique."
+        },
+        {
+          "gene": "NRF1",
+          "ensembl_id": "ENSG00000106459",
+          "tier_translationnel": "TIER_4_PAN_ESSENTIAL_HIGH_TOXICITY_RISK",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -1.085,
+          "depmap_median_pdac": -1.128,
+          "depmap_pdac_selectivity_delta": -0.043,
+          "gnomad_lof_oe": 0.085,
+          "gse71989_diff_pdac": 0.3869,
+          "opentargets_pdac_score": 0.0139,
+          "n_clinical_drugs_ot": 0,
+          "clinical_stages_ot": "",
+          "safety_liabilities_count": 1,
+          "sm_tractability": "",
+          "ab_tractability": "",
+          "rationale": "Gène housekeeping pan-essentiel (DepMap pan-cancer <= -1.0 sans gain sélectif PDAC) : risque majeur de toxicité limitant la dose en clinique."
+        },
+        {
+          "gene": "CDK1",
+          "ensembl_id": "ENSG00000170312",
+          "tier_translationnel": "TIER_4_PAN_ESSENTIAL_HIGH_TOXICITY_RISK",
+          "core_essential_ot": true,
+          "depmap_median_pancancer": -2.631,
+          "depmap_median_pdac": -2.703,
+          "depmap_pdac_selectivity_delta": -0.072,
+          "gnomad_lof_oe": 0.145,
+          "gse71989_diff_pdac": 2.2655,
+          "opentargets_pdac_score": 0.1094,
+          "n_clinical_drugs_ot": 12,
+          "clinical_stages_ot": "PHASE_1; PHASE_1_2; PHASE_2; PHASE_3",
+          "safety_liabilities_count": 1,
+          "sm_tractability": "Advanced Clinical; Structure with Ligand; High-Quality Ligand",
+          "ab_tractability": "",
+          "rationale": "Gène housekeeping pan-essentiel (DepMap pan-cancer <= -1.0 sans gain sélectif PDAC) : risque majeur de toxicité limitant la dose en clinique."
+        },
+        {
+          "gene": "INHBA",
+          "ensembl_id": "ENSG00000122641",
+          "tier_translationnel": "TIER_2_STROMAL_CACHEXIA_NON_ESSENTIAL",
+          "core_essential_ot": false,
+          "depmap_median_pancancer": 0.028,
+          "depmap_median_pdac": 0.033,
+          "depmap_pdac_selectivity_delta": 0.005,
+          "gnomad_lof_oe": 0.034,
+          "gse71989_diff_pdac": 6.2587,
+          "opentargets_pdac_score": null,
+          "n_clinical_drugs_ot": 2,
+          "clinical_stages_ot": "PHASE_3; PHASE_4",
+          "safety_liabilities_count": 0,
+          "sm_tractability": "Structure with Ligand",
+          "ab_tractability": "Advanced Clinical; UniProt loc high conf",
+          "rationale": "#1 sur-exprimé dans GSE71989 PDAC (+6.26), non essentiel en lignées saines (DepMap +0.03), axe anticorps/piège ligand ActRIIB en Phase 3/4 ; zéro essai combiné avec PRMT5i/KRASi."
+        }
+      ]
+    },
+    "chembl_candidates_count": 10,
+    "clinical_trials_counts": {
+      "PDAC_PRMT5": 12,
+      "MTAP_PRMT5_PanCancer": 30,
+      "PDAC_MAT2A": 2,
+      "PDAC_KRAS_Recruiting": 62,
+      "PDAC_PLK1": 4,
+      "PDAC_Activin_INHBA": 2,
+      "PDAC_Bimagrumab": 1,
+      "WDR77_Direct": 0
+    },
+    "hypotheses_translationnelles_et_techniques": [
+      {
+        "id": "H1_CLINIQUE_VALIDATION_CONVERGENTE",
+        "niveau_preuve": "CLINIQUE_PHASE_1_A_3_ACTIF",
+        "titre": "Ciblage dual MTA-coopératif PRMT5/WDR77 + RAS(ON) ou MAT2A dans le PDAC MTAP-délété/KRAS-muté",
+        "evidence": "TCGA PAAD : 22.5% MTAP homdel dont 85.0% co-mutés KRAS (19.1% de tous les PDAC, 5.8x plus élevé que LUAD 3.3%). Déjà validé comme frontière clinique majeure : NCT07076121 (Phase 2/3 Navlimetostat+GnP), NCT07492680 (Navlimetostat+Daraxonrasib), NCT06922591 (TNG462+RMC-9805/RMC-6236), NCT06188702 & NCT07277413 (PRMT5i+MAT2Ai)."
+      },
+      {
+        "id": "H2_HYPOTHESE_TRI_AXE_SOUS_EXPLOREE",
+        "niveau_preuve": "HYPOTHESE_PRECLINIQUE_TESTABLE_LACUNE_CLINIQUE_VERIFIEE",
+        "titre": "Stratégie tri-axe biomarquée : blocage stromal/cachexie INHBA (Activine A) + axe intrinsèque MTAP-del (PRMT5i) / KRAS(ON)",
+        "evidence": "Dans GSE71989 PDAC, INHBA est le gène #1 sur-exprimé (+6.259) suivi par la signature stromale desmoplastique (COL1A1, POSTN, COL1A2, SULF1, CTHRC1, COL3A1). INHBA est non essentiel dans les cellules saines (DepMap +0.03), ciblable par anticorps/piège ligand (Phase 3/4), mais ClinicalTrials.gov confirme 0 essai actif combinant blocage Activine A/ActRIIB avec les nouveaux inhibiteurs PRMT5 MTA-coopératifs ou RAS(ON) en PDAC."
+      },
+      {
+        "id": "H3_REMEDE_TECHNIQUE_TLOG_V2_20",
+        "niveau_preuve": "DEMONTRE_NUMERIQUEMENT_ET_TESTE_CI",
+        "titre": "Remède technique à l'instrument T_log : garde de tri apparié |post-pre|, pré-blanchiment AR(1), invariance de permutation et LOPO sans fuite",
+        "evidence": "Élimine deux modes d'échec critiques de T_log historique : (1) faux signaux omiques dus au tri monotone (GSE71989 lag-1 0.999982 -> 0.000295 ; GSE75741 tri 100% monotone sur |post-pre|) et (2) biais d'autocorrélation et non-stationnarité sur séries physiologiques réelles."
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+tache,nature_tache,mode_signal,n_segments,n_patients,n_positifs,n_controles,auc_lopo_C7_C8_seul,auc_lopo_baselines_seules,auc_lopo_combine,delta_auc_combine_minus_base,ci95_delta_auc,p_boot_delta_auc,taux_non_stat_raw,taux_non_stat_apres_preblanchiment,verdict
+PLETH_vs_ECG_II_12.5Hz,DISCRIMINATION_CANAL_NON_MALADIE,raw,24,6,12,12,0.5486,0.9097,0.9236,0.0139,"[0.0, 0.0417]",0.784,0.0,0.0417,GAIN_NUMERIQUE_NON_SIGNIFICATIF
+PLETH_vs_ECG_II_12.5Hz,DISCRIMINATION_CANAL_NON_MALADIE,prewhitened,24,6,12,12,0.7222,0.9097,0.9236,0.0139,"[0.0, 0.0417]",0.784,0.0,0.0417,GAIN_NUMERIQUE_NON_SIGNIFICATIF
+HR_vs_RESP_1Hz_12patients,DISCRIMINATION_CANAL_NON_MALADIE,raw,24,12,12,12,0.4444,0.5764,0.6042,0.0278,"[-0.1319, 0.1528]",0.94,0.625,0.2917,GAIN_NUMERIQUE_NON_SIGNIFICATIF
+HR_vs_RESP_1Hz_12patients,DISCRIMINATION_CANAL_NON_MALADIE,prewhitened,24,12,12,12,0.7014,0.5764,0.6528,0.0764,"[-0.0556, 0.2745]",0.304,0.625,0.2917,GAIN_NUMERIQUE_NON_SIGNIFICATIF

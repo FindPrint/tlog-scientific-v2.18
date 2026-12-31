@@ -1,0 +1,336 @@
+{
+  "qualification": {
+    "version": "2.17.0-universel-propre-theoreme-tlog",
+    "lieu_logique": "avant C1-C5, apres la donnee",
+    "qualifie": true,
+    "raisons": [],
+    "avertissements": [
+      "integrite_source"
+    ],
+    "checks": [
+      {
+        "contrat": "support",
+        "ok": true,
+        "bloquant": true,
+        "detail": {
+          "n": 400,
+          "n_finis": 400,
+          "colonne": "value",
+          "n_finis_toutes_colonnes": 400,
+          "n_cellules": 400,
+          "colonnes_non_finies": [],
+          "constant": false,
+          "resolution": {
+            "span": 0.30499000000000004,
+            "resolution_declared": null,
+            "numerical_ulps": 32.0,
+            "representation_floor": 3.552713678800501e-15,
+            "effective_floor": 3.552713678800501e-15,
+            "unresolved": false,
+            "resolution_source": "representation_only"
+          },
+          "resolution_statut": "resolved_or_constant"
+        }
+      },
+      {
+        "contrat": "integrite_source",
+        "ok": false,
+        "bloquant": false,
+        "detail": {
+          "verified": false,
+          "expected": "fac41d0dcbb0271030c357b7f8d936c89a3267a38f843414fe20dda467e3781c",
+          "canonical_sha256": "ac4bba93332f8d4af51129bbf5611d886ace3549918e807026dddae846a542a3",
+          "canonicalization": "only SCEAU_SHA256 digits zeroed",
+          "authenticity": "EXTERNAL_RAW_SHA256_REQUIRED"
+        }
+      },
+      {
+        "contrat": "contrat_nul",
+        "ok": true,
+        "bloquant": true,
+        "detail": {
+          "family": "none",
+          "n_requested": 0,
+          "seed": 20261231,
+          "alpha": 0.05,
+          "exchangeability": "undeclared",
+          "null_kinds": [],
+          "exchangeability_empirically_verified": false,
+          "scope": "Model-relative evidence under stated assumption, not a physical regime test",
+          "p_resolution": null
+        }
+      },
+      {
+        "contrat": "temps_unites",
+        "ok": true,
+        "bloquant": true,
+        "detail": {
+          "order": "undeclared",
+          "dt": null,
+          "clock_provenance": null,
+          "clock_verified": false,
+          "physical_qualification": "NOT_ESTABLISHED"
+        }
+      },
+      {
+        "contrat": "selection_prospective",
+        "ok": true,
+        "bloquant": true,
+        "detail": {
+          "scope": "RETROSPECTIVE_FULL_INPUT",
+          "start_index": 0,
+          "end_index_exclusive": 400,
+          "n_selected_slots": 400,
+          "suffix_numeric_conversion": "NOT_APPLICABLE",
+          "interpretation": "RETROSPECTIVE_NO_FUTURE_EXCLUSION",
+          "causal_qualification": "NOT_ESTABLISHED",
+          "physical_qualification": "NOT_ESTABLISHED"
+        }
+      },
+      {
+        "contrat": "fenetre_theiler",
+        "ok": true,
+        "bloquant": true,
+        "detail": {
+          "mode": "HISTORICAL_DEFAULT_UNCHANGED",
+          "samples": null
+        }
+      },
+      {
+        "contrat": "support_D2",
+        "ok": true,
+        "bloquant": false,
+        "detail": {
+          "status": "AVAILABLE_DESCRIPTIVE",
+          "value": null,
+          "pairs_eligible_directed": 158006
+        }
+      }
+    ],
+    "anciens_contrats_dormants": [
+      "--s55-axis",
+      "--s55-spectrum",
+      "--qualified-battery",
+      "--qualified-growth",
+      "--s57-multiflux",
+      "--prospective"
+    ],
+    "aucun_verdict_regime": true
+  },
+  "source": "C:\\Users\\citys\\Downloads\\GIThub archive\\tlog-scientific-v2.18\\results\\_tmp_bidmc01_pleth_clean.csv",
+  "column": "value",
+  "version": "2.17.0-universel-propre-theoreme-tlog",
+  "n": 400,
+  "theorie_sha256": "60717262c14c64d2602cfdd049115ec6e69c47792263891d4896682a55f03809",
+  "classes": {
+    "C1": {
+      "role": "confinement",
+      "champs": {
+        "ratio_ecart_type_dernier_premier_quart": 0.9709451594012057,
+        "ratio_excursion_mediane_deuxieme_premiere_moitie_invariante_translation": 1.148360254527656,
+        "moins_log_ratio_ecart_type": 0.029485290760337637,
+        "moins_log_ratio_etendue": -0.13833505923329859,
+        "derive_moyenne_normalisee": -0.043810762629976525
+      },
+      "n_numeriques": 5,
+      "note_indice": "médiane de champs hétérogènes, composition variable si un champ est absent ; pas une dimension, ne pas comparer entre classes",
+      "dispersion_iqr": [
+        -0.043810762629976525,
+        0.9709451594012057
+      ],
+      "score_confinement": -0.054424884236480474
+    },
+    "C2": {
+      "role": "saturation-rugosite",
+      "champs": {
+        "Higuchi": 2.0406492509983125,
+        "Katz": 1.0457797626979857,
+        "Petrosian": 1.018814817866948,
+        "Sevcik": 1.6174089906158438,
+        "BoxCounting": 0.9990182739211041,
+        "DFA_Dim": 1.5996490165621102,
+        "PermutationEntropy": 0.7951154457872416
+      },
+      "n_numeriques": 7,
+      "indice_descriptif_non_commensurable": 1.0457797626979857,
+      "note_indice": "médiane de champs hétérogènes, composition variable si un champ est absent ; pas une dimension, ne pas comparer entre classes",
+      "dispersion_iqr": [
+        1.0089165458940261,
+        1.608529003588977
+      ]
+    },
+    "C3": {
+      "role": "criticite-transition",
+      "champs": {
+        "CorrelationD2": 1.2759002678673763,
+        "InformationD1": 1.3584068864666698,
+        "TwoNN": 5.306522090278848,
+        "VisibilityGraph": 2.2238075680835756,
+        "FisherInfo": 0.4247899115599875
+      },
+      "n_numeriques": 5,
+      "indice_descriptif_non_commensurable": 1.3584068864666698,
+      "note_indice": "médiane de champs hétérogènes, composition variable si un champ est absent ; pas une dimension, ne pas comparer entre classes",
+      "dispersion_iqr": [
+        1.2759002678673763,
+        2.2238075680835756
+      ]
+    },
+    "C4": {
+      "role": "criticite-ralentissement",
+      "champs": {
+        "lag1": 0.5541062181045561,
+        "tau_integre": 1.0532209229017435,
+        "log_tau_integre": 0.05185301447169102,
+        "susceptibilite_variance": 0.005033502148349375
+      },
+      "n_numeriques": 4,
+      "note_indice": "médiane de champs hétérogènes, composition variable si un champ est absent ; pas une dimension, ne pas comparer entre classes",
+      "dispersion_iqr": [
+        0.04014813639085561,
+        0.6788848943038529
+      ],
+      "score_ralentissement_log_tau": 0.05185301447169102
+    },
+    "C5": {
+      "role": "dynamique-complexite",
+      "champs": {
+        "LevinaBickel": 4.724199159811019,
+        "PCAIntrinsic95": 6.0,
+        "LocalPCA": 6.0,
+        "GraphDimension": 0.8899726249613849,
+        "MFA_Dim": 4.0,
+        "LZ76_Witness": 0.4105831690142995
+      },
+      "n_numeriques": 6,
+      "indice_descriptif_non_commensurable": 4.362099579905509,
+      "note_indice": "médiane de champs hétérogènes, composition variable si un champ est absent ; pas une dimension, ne pas comparer entre classes",
+      "dispersion_iqr": [
+        1.6674794687210386,
+        5.681049789952755
+      ]
+    },
+    "C6": {
+      "role": "chaos",
+      "champs": {
+        "SpectralBeta": 0.835235271552241,
+        "SpectralR2": 0.11149259668627032,
+        "SpectralDimension": null,
+        "SpectralDimensionBruteInfo": 2.0823823642238795,
+        "SpectralRegime": "stationnaire_ou_bruit_colore_faible",
+        "Hurst": 0.40035098343788966,
+        "HurstRS_Raw": 0.33470115363022573,
+        "SampleEn": 0.8196496175081454,
+        "MaxLyapunov": 0.01574998465699941,
+        "MultifractalDeltaAlpha": 0.09244244882065522,
+        "SingularityFmax": 0.9932618025858699
+      },
+      "n_numeriques": 9,
+      "indice_descriptif_non_commensurable": 0.40035098343788966,
+      "note_indice": "médiane de champs hétérogènes, composition variable si un champ est absent ; pas une dimension, ne pas comparer entre classes",
+      "dispersion_iqr": [
+        0.11149259668627032,
+        0.835235271552241
+      ]
+    },
+    "C7": {
+      "role": "nulls-simples",
+      "n_null_par_nul": 0,
+      "nulls": [],
+      "reference_pour": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "note": "références C1-C4 sans le spectre de la série, aucun verdict"
+    },
+    "C8": {
+      "role": "null-spectral-iaaft",
+      "n_null_par_nul": 0,
+      "nulls": [],
+      "reference_pour": [
+        "C5",
+        "C6"
+      ],
+      "separation_c7_c8": "non démontrée au critère gelé 2026-12-27",
+      "note": "spectre et distribution gardés, dynamique non linéaire cassée, référence C5/C6 seulement, aucun verdict"
+    }
+  },
+  "vecteur_tension_c1_c8": {
+    "C1": -0.054424884236480474,
+    "C2": 1.0457797626979857,
+    "C3": 1.3584068864666698,
+    "C4": 0.05185301447169102,
+    "C5": 4.362099579905509,
+    "C6": 0.40035098343788966,
+    "C7": null,
+    "C8": null
+  },
+  "aucune_moyenne_globale": true,
+  "verdict_regime": null,
+  "note": "réseau non linéaire, C7 référence C1-C4, C8 IAAFT référence C5/C6, séparation C7/C8 non démontrée, référence 4 et T_log non démontrés",
+  "ordre_non_declare": "degradation explicite : ordre undeclared, les lectures temporelles (lag-1, tau, confinement, rang causal) sont descriptives sans declaration --order ordered_time",
+  "version_moteur": "2.17.0-universel-propre-theoreme-tlog",
+  "version_monolithe": "2.17.0-universel-propre-theoreme-tlog",
+  "monolithe_sha256": "dab8ea820beacd763d5d1efbf6a36b56b46466c311dc6764c131cb169f614667",
+  "schema_id": "tlog-clean-ancres-v1",
+  "schema_classes": {
+    "C1": "confinement",
+    "C2": "saturation-rugosite",
+    "C3": "criticite-transition",
+    "C4": "criticite-ralentissement",
+    "C5": "dynamique-complexite",
+    "C6": "chaos",
+    "C7": "nulls simples",
+    "C8": "IAAFT seul"
+  },
+  "calibrations_provenance": {
+    "seuil_bruit_aiguillage": {
+      "valeur": 0.04206727548990689,
+      "provenance": "dev20, calibration A TFIM/sigmoide/Ising/sigmoide AR, 2026-12-27",
+      "domaine_validite": "systemes dev20 ; pas universel, recalibrer hors domaine"
+    },
+    "anti_bord": {
+      "valeur": "groupe >= max(15, ceil(0,10 n)), rang (2,98)",
+      "provenance": "choix gele 2026-12-27, non calibre population",
+      "domaine_validite": "garde descriptive, pas un seuil physique"
+    },
+    "cassure_lag1": {
+      "valeur": 0.2,
+      "provenance": "dev7 cassure deux etages",
+      "domaine_validite": "residus de cassure, pas universel"
+    },
+    "traits_rang": {
+      "valeur": "C2 Higuchi, C4 lag1, C6 SampleEn orientes",
+      "provenance": "dev15 transfert, choix sur transfert mesure",
+      "domaine_validite": "domaines dev15 ; rang, pas alarme"
+    },
+    "garde_m": {
+      "valeur": "balayage m + rang C7 exiges avant alerte seuil 4",
+      "provenance": "dev8/dev9 artefact reconstruction",
+      "domaine_validite": "estimateurs delay-embedding"
+    }
+  },
+  "contrat_route_effectif": {
+    "route": "--ancres",
+    "schema_id": "tlog-clean-ancres-v1",
+    "arguments_effectifs": {
+      "--input": "bidmc_01_PLETH_200_600_clean.csv",
+      "--column": "value",
+      "--n-null": 0,
+      "--seed": 20261231,
+      "--order": "undeclared",
+      "--exchangeability": "undeclared",
+      "--figures": null,
+      "--output": "results/volet0_monolithe_ancres_cli_bidmc01_pleth.json"
+    },
+    "flags": [],
+    "n_null_effectif_max_par_type": 0,
+    "types_nuls_effectifs": [],
+    "ordre_declare": "undeclared",
+    "echangeabilite_declaree": "undeclared",
+    "allow_abbrev": false,
+    "colonne_effective": "value"
+  }
+}

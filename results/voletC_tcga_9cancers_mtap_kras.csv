@@ -1,0 +1,10 @@
+study_id,cancer_type,n_profiled_complete,mtap_homdel_n,mtap_homdel_pct,cdkn2a_homdel_pct,mtap_cdkn2a_codeletion_pct_of_mtap,kras_mut_pct,tp53_mut_pct,smad4_alt_pct,mtap_homdel_and_kras_mut_n,mtap_homdel_and_kras_mut_pct,top_kras_alleles
+paad_tcga_pan_can_atlas_2018,PDAC (Pancreatic),178,40,22.47,29.21,100.0,65.73,60.11,32.58,34,19.1,G12D:49; G12V:33; G12R:25; Q61H:6
+gbm_tcga_pan_can_atlas_2018,GBM (Glioblastoma),380,166,43.68,56.05,98.2,0.53,31.58,0.26,2,0.53,G12D:2
+meso_tcga_pan_can_atlas_2018,MESO (Mesothelioma),86,28,32.56,45.35,100.0,1.16,16.28,1.16,0,0.0,G12C:1
+luad_tcga_pan_can_atlas_2018,LUAD (Lung Adeno),511,62,12.13,16.83,100.0,30.72,51.47,6.26,17,3.33,G12C:67; G12V:36; G12D:19; G12A:16
+lusc_tcga_pan_can_atlas_2018,LUSC (Lung Squamous),484,94,19.42,26.24,98.9,1.45,83.47,3.31,1,0.21,V14I:1; G12V:1; G12A:1; Q61H:1
+blca_tcga_pan_can_atlas_2018,BLCA (Bladder),407,106,26.04,31.94,100.0,3.69,49.39,2.95,8,1.97,G12D:6; G12C:2; G12V:2; L19F:2
+coadread_tcga_pan_can_atlas_2018,COADREAD (Colorectal),532,6,1.13,1.13,100.0,40.79,58.83,16.35,3,0.56,G12D:57; G12V:49; G13D:37; A146T:16
+brca_tcga_pan_can_atlas_2018,BRCA (Breast),1052,35,3.33,4.37,100.0,0.57,32.7,1.62,0,0.0,G12V:3; D92Y:1; G12C:1; G12D:1
+skcm_tcga_pan_can_atlas_2018,SKCM (Melanoma),363,72,19.83,30.85,95.8,2.48,17.63,1.65,0,0.0,G12D:2; G12R:1; Q61L:1; E62K:1

@@ -1,0 +1,272 @@
+{
+  "molecules": [
+    {
+      "atc_classifications": [],
+      "availability_type": null,
+      "biotherapeutic": null,
+      "black_box_warning": 0,
+      "chemical_probe": 0,
+      "chirality": 2,
+      "cross_references": [
+        {
+          "xref_id": "https://searchusan.ama-assn.org/finder/usan/search/ONVANSERTIB%20FUMARATE/relevant/1/",
+          "xref_name": "ONVANSERTIB FUMARATE",
+          "xref_src": "USAN"
+        }
+      ],
+      "dosed_ingredient": false,
+      "first_approval": null,
+      "first_in_class": 0,
+      "helm_notation": null,
+      "inorganic_flag": 0,
+      "max_phase": "1.0",
+      "molecule_chembl_id": "CHEMBL4298158",
+      "molecule_hierarchy": {
+        "active_chembl_id": "CHEMBL1738758",
+        "molecule_chembl_id": "CHEMBL4298158",
+        "parent_chembl_id": "CHEMBL1738758"
+      },
+      "molecule_properties": {
+        "alogp": "1.92",
+        "aromatic_rings": 3,
+        "full_molformula": "C28H31F3N8O7",
+        "full_mwt": "648.60",
+        "hba": 10,
+        "hbd": 3,
+        "heavy_atoms": 38,
+        "mw_freebase": "532.53",
+        "np_likeness_score": "-1.38",
+        "num_ro5_violations": 1,
+        "psa": "134.66",
+        "qed_weighted": "0.42",
+        "ro3_pass": "N",
+        "rtb": 7
+      },
+      "molecule_structures": {
+        "canonical_smiles": "CN1CCN(c2ccc(OC(F)(F)F)c(Nc3ncc4c(n3)-c3c(c(C(N)=O)nn3CCO)CC4)c2)CC1.O=C(O)/C=C/C(=O)O",
+        "molfile": "\n     RDKit          2D\n\n 46 49  0  0  0  0  0  0  0  0999 V2000\n    6.9805   -2.5536    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.5680   -3.2681    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.7430   -3.2681    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.3305   -3.9825    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.8055   -2.5536    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    6.5680   -1.8391    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.7430   -4.6970    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5055   -3.9825    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.4026    2.4224    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6881    1.1849    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6881    2.0099    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9737    2.4224    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9737    0.7724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2592    1.1849    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2592    2.0099    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5447   -0.0526    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5447    0.7724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8303    1.1849    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8303   -0.4651    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1158   -0.0526    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1158    0.7724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5987    1.1849    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5987   -0.4651    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3131   -0.0526    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3131    0.7724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0276   -0.4652    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7421   -0.0527    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7421    0.7723    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0276    1.1848    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4566   -0.4652    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1711   -0.0527    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1711    0.7723    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4566    1.1848    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.6281    1.9917    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.4486    2.0780    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.7841    1.3243    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5987   -1.2901    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0185   -1.6798    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6418   -2.1140    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2678   -1.6538    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0150    2.5438    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2304    2.2888    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6173    2.8409    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.5911    1.1528    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.1103    1.7940    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8868    0.3826    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  2  0\n  3  4  1  0\n  1  5  2  0\n  1  6  1  0\n  4  7  2  0\n  4  8  1  0\n 10 11  1  0\n  9 11  1  0\n 13 14  1  0\n 14 15  1  0\n 12 15  1  0\n 10 13  1  0\n 12 11  1  0\n 16 17  1  0\n 14 17  1  0\n 19 20  1  0\n 20 21  2  0\n 18 21  1  0\n 16 19  2  0\n 18 17  2  0\n 24 25  1  0\n 22 25  1  0\n 20 23  1  0\n 22 21  1  0\n 26 27  1  0\n 27 28  2  0\n 28 29  1  0\n 24 26  2  0\n 25 29  2  0\n 30 31  1  0\n 31 32  1  0\n 32 33  2  0\n 27 30  1  0\n 28 33  1  0\n 34 35  1  0\n 35 36  2  0\n 32 36  1  0\n 33 34  1  0\n 23 37  1  0\n 37 38  1  0\n 37 39  1  0\n 37 40  1  0\n 34 41  1  0\n 41 42  1  0\n 42 43  1  0\n 36 44  1  0\n 44 45  1  0\n 44 46  2  0\nM  END\n> <chembl_id>\nCHEMBL4298158\n\n> <chembl_pref_name>\nONVANSERTIB FUMARATE",
+        "standard_inchi": "InChI=1S/C24H27F3N8O3.C4H4O4/c1-33-6-8-34(9-7-33)15-3-5-18(38-24(25,26)27)17(12-15)30-23-29-13-14-2-4-16-20(22(28)37)32-35(10-11-36)21(16)19(14)31-23;5-3(6)1-2-4(7)8/h3,5,12-13,36H,2,4,6-11H2,1H3,(H2,28,37)(H,29,30,31);1-2H,(H,5,6)(H,7,8)/b;2-1+",
+        "standard_inchi_key": "LUEMEFHVOJNLJG-WLHGVMLRSA-N"
+      },
+      "molecule_synonyms": [
+        {
+          "molecule_synonym": "Nms-p937 fumarate",
+          "syn_type": "OTHER",
+          "synonyms": "NMS-P937 FUMARATE"
+        },
+        {
+          "molecule_synonym": "Nms-p937 fumarate salt",
+          "syn_type": "OTHER",
+          "synonyms": "NMS-P937 FUMARATE SALT"
+        },
+        {
+          "molecule_synonym": "Onvansertib fumarate",
+          "syn_type": "USAN",
+          "synonyms": "ONVANSERTIB FUMARATE"
+        },
+        {
+          "molecule_synonym": "Pcm-075 fumarate",
+          "syn_type": "OTHER",
+          "synonyms": "PCM-075 FUMARATE"
+        },
+        {
+          "molecule_synonym": "PMS-075H",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "PMS-075H"
+        }
+      ],
+      "molecule_type": "Small molecule",
+      "natural_product": 0,
+      "oral": false,
+      "orphan": 0,
+      "parenteral": false,
+      "polymer_flag": 0,
+      "pref_name": "ONVANSERTIB FUMARATE",
+      "prodrug": 0,
+      "score": 32.0,
+      "structure_type": "MOL",
+      "therapeutic_flag": false,
+      "topical": false,
+      "usan_stem": "-sertib",
+      "usan_stem_definition": "serine/threonine kinase inhibitors",
+      "usan_substem": "-sertib",
+      "usan_year": 2018,
+      "veterinary": 0,
+      "withdrawn_flag": false
+    },
+    {
+      "atc_classifications": [],
+      "availability_type": null,
+      "biotherapeutic": null,
+      "black_box_warning": 0,
+      "chemical_probe": 0,
+      "chirality": 2,
+      "cross_references": [
+        {
+          "xref_id": "https://searchusan.ama-assn.org/finder/usan/search/ONVANSERTIB/relevant/1/",
+          "xref_name": "ONVANSERTIB",
+          "xref_src": "USAN"
+        }
+      ],
+      "dosed_ingredient": false,
+      "first_approval": null,
+      "first_in_class": 0,
+      "helm_notation": null,
+      "inorganic_flag": 0,
+      "max_phase": "2.0",
+      "molecule_chembl_id": "CHEMBL1738758",
+      "molecule_hierarchy": {
+        "active_chembl_id": "CHEMBL1738758",
+        "molecule_chembl_id": "CHEMBL1738758",
+        "parent_chembl_id": "CHEMBL1738758"
+      },
+      "molecule_properties": {
+        "alogp": "1.92",
+        "aromatic_rings": 3,
+        "full_molformula": "C24H27F3N8O3",
+        "full_mwt": "532.53",
+        "hba": 10,
+        "hbd": 3,
+        "heavy_atoms": 38,
+        "mw_freebase": "532.53",
+        "np_likeness_score": "-1.38",
+        "num_ro5_violations": 1,
+        "psa": "134.66",
+        "qed_weighted": "0.42",
+        "ro3_pass": "N",
+        "rtb": 7
+      },
+      "molecule_structures": {
+        "canonical_smiles": "CN1CCN(c2ccc(OC(F)(F)F)c(Nc3ncc4c(n3)-c3c(c(C(N)=O)nn3CCO)CC4)c2)CC1",
+        "molfile": "\n     RDKit          2D\n\n 38 42  0  0  0  0  0  0  0  0999 V2000\n   -4.4026    2.4224    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6881    1.1849    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6881    2.0099    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9737    2.4224    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9737    0.7724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2592    1.1849    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2592    2.0099    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5447   -0.0526    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5447    0.7724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8303    1.1849    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8303   -0.4651    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1158   -0.0526    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1158    0.7724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5987    1.1849    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5987   -0.4651    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3131   -0.0526    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3131    0.7724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0276   -0.4652    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7421   -0.0527    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7421    0.7723    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0276    1.1848    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4566   -0.4652    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1711   -0.0527    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1711    0.7723    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4566    1.1848    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.6281    1.9917    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.4486    2.0780    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.7841    1.3243    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5987   -1.2901    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0185   -1.6798    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6418   -2.1140    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2678   -1.6538    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0150    2.5438    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2304    2.2888    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6173    2.8409    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.5911    1.1528    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.1103    1.7940    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8868    0.3826    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  2  3  1  0\n  1  3  1  0\n  5  6  1  0\n  6  7  1  0\n  4  7  1  0\n  2  5  1  0\n  4  3  1  0\n  8  9  1  0\n  6  9  1  0\n 11 12  1  0\n 12 13  2  0\n 10 13  1  0\n  8 11  2  0\n 10  9  2  0\n 16 17  1  0\n 14 17  1  0\n 12 15  1  0\n 14 13  1  0\n 18 19  1  0\n 19 20  2  0\n 20 21  1  0\n 16 18  2  0\n 17 21  2  0\n 22 23  1  0\n 23 24  1  0\n 24 25  2  0\n 19 22  1  0\n 20 25  1  0\n 26 27  1  0\n 27 28  2  0\n 24 28  1  0\n 25 26  1  0\n 15 29  1  0\n 29 30  1  0\n 29 31  1  0\n 29 32  1  0\n 26 33  1  0\n 33 34  1  0\n 34 35  1  0\n 28 36  1  0\n 36 37  1  0\n 36 38  2  0\nM  END\n> <chembl_id>\nCHEMBL1738758\n\n> <chembl_pref_name>\nONVANSERTIB",
+        "standard_inchi": "InChI=1S/C24H27F3N8O3/c1-33-6-8-34(9-7-33)15-3-5-18(38-24(25,26)27)17(12-15)30-23-29-13-14-2-4-16-20(22(28)37)32-35(10-11-36)21(16)19(14)31-23/h3,5,12-13,36H,2,4,6-11H2,1H3,(H2,28,37)(H,29,30,31)",
+        "standard_inchi_key": "QHLVBNKYJGBCQJ-UHFFFAOYSA-N"
+      },
+      "molecule_synonyms": [
+        {
+          "molecule_synonym": "Nms-1286937",
+          "syn_type": "OTHER",
+          "synonyms": "NMS-1286937"
+        },
+        {
+          "molecule_synonym": "NMS-1286937",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "NMS-1286937"
+        },
+        {
+          "molecule_synonym": "NMS-P937",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "NMS-P937"
+        },
+        {
+          "molecule_synonym": "Onvansertib",
+          "syn_type": "INN",
+          "synonyms": "ONVANSERTIB"
+        },
+        {
+          "molecule_synonym": "Onvansertib",
+          "syn_type": "OTHER",
+          "synonyms": "ONVANSERTIB"
+        },
+        {
+          "molecule_synonym": "Onvansertib",
+          "syn_type": "USAN",
+          "synonyms": "ONVANSERTIB"
+        },
+        {
+          "molecule_synonym": "PCM-075",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "PCM-075"
+        }
+      ],
+      "molecule_type": "Small molecule",
+      "natural_product": 0,
+      "oral": false,
+      "orphan": 0,
+      "parenteral": false,
+      "polymer_flag": 0,
+      "pref_name": "ONVANSERTIB",
+      "prodrug": 0,
+      "score": 20.0,
+      "structure_type": "MOL",
+      "therapeutic_flag": false,
+      "topical": false,
+      "usan_stem": "-sertib",
+      "usan_stem_definition": "serine/threonine kinase inhibitors",
+      "usan_substem": "-sertib",
+      "usan_year": 2018,
+      "veterinary": 0,
+      "withdrawn_flag": false
+    },
+    {
+      "atc_classifications": [],
+      "availability_type": -1,
+      "biotherapeutic": null,
+      "black_box_warning": 0,
+      "chemical_probe": 0,
+      "chirality": -1,
+      "cross_references": [],
+      "dosed_ingredient": false,
+      "first_approval": null,
+      "first_in_class": -1,
+      "helm_notation": null,
+      "inorganic_flag": -1,
+      "max_phase": null,
+      "molecule_chembl_id": "CHEMBL1774489",
+      "molecule_hierarchy": {
+        "active_chembl_id": "CHEMBL1738758",
+        "molecule_chembl_id": "CHEMBL1774489",
+        "parent_chembl_id": "CHEMBL1738758"
+      },
+      "molecule_properties": {
+        "alogp": "1.92",
+        "aromatic_rings": 3,
+        "full_molformula": "C24H28ClF3N8O3",
+        "full_mwt": "568.99",
+        "hba": 10,
+        "hbd": 3,
+        "heavy_atoms": 38,
+        "mw_freebase": "532.53",
+        "np_likeness_score": "-1.38",
+        "num_ro5_violations": 1,
+        "psa": "134.66",
+        "qed_weighted": "0.42",
+        "ro3_pass": "N",
+        "rtb": 7
+      },
+      "molecule_structures": {
+        "canonical_smiles": "CN1CCN(c2ccc(OC(F)(F)F)c(Nc3ncc4c(n3)-c3c(c(C(N)=O)nn3CCO)CC4)c2)CC1.Cl",
+        "molfile": "\n     RDKit          2D\n\n 39 42  0  0  0  0  0  0  0  0999 V2000\n    7.1245    2.1041    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n    1.0860    1.0958    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0848    0.2685    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7996   -0.1444    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7978    1.5085    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3634   -0.1437    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.3451    0.2790    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.3318    1.1031    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0393    1.5258    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7606    1.1235    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7699    0.2944    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0617   -0.1245    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3890    1.5045    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4017    2.3293    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1224    2.7307    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.3063    2.7528    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4189    3.1540    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.4887   -0.1103    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1953    0.3115    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.9120   -0.0897    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.9252   -0.9149    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.2155   -1.3373    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.4925   -0.9345    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6456   -1.3169    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5131    1.0994    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5119    0.2664    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9526    1.0973    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2312    1.5172    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9514    0.2644    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2320   -0.1455    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3994   -0.9563    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2224   -1.0477    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5634   -0.2933    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.3713   -0.1264    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.9198   -0.7426    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6307    0.6567    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8438   -1.5662    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0380   -1.3900    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4824   -1.9998    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  8  9  1  0\n  9 10  2  0\n 25  5  2  0\n 18 23  1  0\n 19 20  1  0\n 20 21  1  0\n 21 22  1  0\n 22 23  1  0\n 10 11  1  0\n 21 24  1  0\n 25 26  1  0\n  5  2  1  0\n 11 12  2  0\n 12  7  1  0\n  2  3  2  0\n 25 28  1  0\n 26 30  1  0\n 29 27  1  0\n 27 28  1  0\n 29 30  2  0\n  8 13  1  0\n  3  6  1  0\n 13 14  1  0\n 14 15  1  0\n 30 31  1  0\n 31 32  1  0\n 32 33  2  0\n 33 29  1  0\n  6  7  1  0\n 33 34  1  0\n 14 16  1  0\n 34 35  1  0\n  3  4  1  0\n 34 36  2  0\n 14 17  1  0\n 31 37  1  0\n  7  8  2  0\n 37 38  1  0\n 11 18  1  0\n 38 39  1  0\n 18 19  1  0\n  4 26  2  0\nM  END\n> <chembl_id>\nCHEMBL1774489\n\n> <chembl_pref_name>\nNone",
+        "standard_inchi": "InChI=1S/C24H27F3N8O3.ClH/c1-33-6-8-34(9-7-33)15-3-5-18(38-24(25,26)27)17(12-15)30-23-29-13-14-2-4-16-20(22(28)37)32-35(10-11-36)21(16)19(14)31-23;/h3,5,12-13,36H,2,4,6-11H2,1H3,(H2,28,37)(H,29,30,31);1H",
+        "standard_inchi_key": "ISXACXJMJCXVNJ-UHFFFAOYSA-N"
+      },
+      "molecule_synonyms": [],
+      "molecule_type": "Small molecule",
+      "natural_product": 0,
+      "oral": false,
+      "orphan": -1,
+      "parenteral": false,
+      "polymer_flag": 0,
+      "pref_name": null,
+      "prodrug": -1,
+      "score": 17.0,
+      "structure_type": "MOL",
+      "therapeutic_flag": false,
+      "topical": false,
+      "usan_stem": null,
+      "usan_stem_definition": null,
+      "usan_substem": null,
+      "usan_year": null,
+      "veterinary": -1,
+      "withdrawn_flag": false
+    }
+  ],
+  "page_meta": {
+    "limit": 5,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 3
+  },
+  "_license_notice": "Data from the ChEMBL Database. Please review the licensing terms at https://www.ebi.ac.uk/chembl/"
+}

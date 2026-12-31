@@ -1,0 +1,28 @@
+MIT License
+
+Copyright (c) 2026 FindPrint
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Note on third-party open datasets included in data/:
+- PhysioNet BIDMC v1.0.0 (DOI 10.13026/C2208R) and PhysioNet gaitndd v1.0.0
+  (DOI 10.13026/C27G6C) are redistributed under ODC-By 1.0.
+- Biomedical evidence snapshots in data/biomed_evidence/ originate from
+  cBioPortal/TCGA PanCancer Atlas (CC0/Open), Open Targets Platform, ChEMBL
+  Database, and ClinicalTrials.gov under their respective open-data licenses.

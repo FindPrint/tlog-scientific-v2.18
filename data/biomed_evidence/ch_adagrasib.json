@@ -1,0 +1,188 @@
+{
+  "molecules": [
+    {
+      "atc_classifications": [
+        "L01XX77"
+      ],
+      "availability_type": 1,
+      "biotherapeutic": null,
+      "black_box_warning": 0,
+      "chemical_probe": 1,
+      "chirality": 1,
+      "cross_references": [
+        {
+          "xref_id": "human/EPAR/krazati",
+          "xref_name": "krazati",
+          "xref_src": "EMA"
+        },
+        {
+          "xref_id": "https://searchusan.ama-assn.org/finder/usan/search/ADAGRASIB/relevant/1/",
+          "xref_name": "ADAGRASIB",
+          "xref_src": "USAN"
+        }
+      ],
+      "dosed_ingredient": true,
+      "first_approval": 2022,
+      "first_in_class": 0,
+      "helm_notation": null,
+      "inorganic_flag": 0,
+      "max_phase": "4.0",
+      "molecule_chembl_id": "CHEMBL4594350",
+      "molecule_hierarchy": {
+        "active_chembl_id": "CHEMBL4594350",
+        "molecule_chembl_id": "CHEMBL4594350",
+        "parent_chembl_id": "CHEMBL4594350"
+      },
+      "molecule_properties": {
+        "alogp": "4.73",
+        "aromatic_rings": 3,
+        "full_molformula": "C32H35ClFN7O2",
+        "full_mwt": "604.13",
+        "hba": 8,
+        "hbd": 0,
+        "heavy_atoms": 43,
+        "mw_freebase": "604.13",
+        "np_likeness_score": "-0.81",
+        "num_ro5_violations": 1,
+        "psa": "88.83",
+        "qed_weighted": "0.36",
+        "ro3_pass": "N",
+        "rtb": 7
+      },
+      "molecule_structures": {
+        "canonical_smiles": "C=C(F)C(=O)N1CCN(c2nc(OC[C@@H]3CCCN3C)nc3c2CCN(c2cccc4cccc(Cl)c24)C3)C[C@@H]1CC#N",
+        "molfile": "\n     RDKit          2D\n\n 43 48  0  0  0  0  0  0  0  0999 V2000\n   -3.7623    1.2994    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0478    0.0619    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0478    0.8869    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3333    2.1244    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3333    1.2994    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6189    0.0619    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6189    0.8869    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.9044    1.2994    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.9044   -0.3506    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1899    0.0619    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1899    0.8869    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1899    2.5369    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.9044    2.1244    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5245   -0.3506    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2390    0.0619    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2390    0.8869    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9535    1.2994    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9535   -0.3506    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6679    0.0619    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6679    0.8869    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3824    1.2994    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3824   -0.3506    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n    4.0969    0.0619    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0969    0.8869    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0969    2.5369    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3824    2.1244    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8113    1.2994    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8113    2.1244    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8113   -0.3506    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.5258    0.0619    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.5258    0.8869    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5245   -1.1757    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2390   -1.5882    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9535   -1.1757    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2390   -2.4132    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9535   -2.8257    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6679   -2.4132    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6679   -1.5882    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4525   -2.6681    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9374   -2.0007    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4526   -1.3333    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5245    2.9494    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7074   -3.4528    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  3  2  0\n  1  3  1  0\n  4  5  2  0\n  3  5  1  0\n  6  7  1  0\n  5  7  1  0\n  9 10  1  0\n 10 11  1  0\n  8 11  1  0\n  6  9  1  0\n  8  7  1  0\n 12 13  1  0\n  8 13  1  1\n 14 15  1  0\n 15 16  1  0\n 10 14  1  0\n 18 19  1  0\n 19 20  1  0\n 17 20  1  0\n 15 18  2  0\n 17 16  1  0\n 22 23  1  0\n 23 24  1  0\n 21 24  1  0\n 21 20  1  0\n 25 26  1  0\n 27 28  1  0\n 25 28  2  0\n 26 21  2  0\n 24 27  2  0\n 29 30  1  0\n 30 31  2  0\n 23 29  2  0\n 27 31  1  0\n 32 33  1  0\n 33 34  2  0\n 14 32  2  0\n 34 18  1  0\n 35 36  1  0\n 37 36  1  6\n 37 38  1  0\n 33 35  1  0\n 39 40  1  0\n 40 41  1  0\n 37 39  1  0\n 38 41  1  0\n 12 42  3  0\n 39 43  1  0\nM  END\n> <chembl_id>\nCHEMBL4594350\n\n> <chembl_pref_name>\nADAGRASIB",
+        "standard_inchi": "InChI=1S/C32H35ClFN7O2/c1-21(34)31(42)41-17-16-40(18-23(41)11-13-35)30-25-12-15-39(28-10-4-7-22-6-3-9-26(33)29(22)28)19-27(25)36-32(37-30)43-20-24-8-5-14-38(24)2/h3-4,6-7,9-10,23-24H,1,5,8,11-12,14-20H2,2H3/t23-,24-/m0/s1",
+        "standard_inchi_key": "PEMUGDMSUDYLHU-ZEQRLZLVSA-N"
+      },
+      "molecule_synonyms": [
+        {
+          "molecule_synonym": "ADAGRASIB",
+          "syn_type": "PND",
+          "synonyms": "Adagrasib"
+        },
+        {
+          "molecule_synonym": "Adagrasib",
+          "syn_type": "ATC",
+          "synonyms": "ADAGRASIB"
+        },
+        {
+          "molecule_synonym": "Adagrasib",
+          "syn_type": "EMA",
+          "synonyms": "ADAGRASIB"
+        },
+        {
+          "molecule_synonym": "Adagrasib",
+          "syn_type": "FDA",
+          "synonyms": "ADAGRASIB"
+        },
+        {
+          "molecule_synonym": "Adagrasib",
+          "syn_type": "INN",
+          "synonyms": "ADAGRASIB"
+        },
+        {
+          "molecule_synonym": "Adagrasib",
+          "syn_type": "OTHER",
+          "synonyms": "ADAGRASIB"
+        },
+        {
+          "molecule_synonym": "Adagrasib",
+          "syn_type": "USAN",
+          "synonyms": "ADAGRASIB"
+        },
+        {
+          "molecule_synonym": "ADAGRASIB (MRTX849)",
+          "syn_type": "PND",
+          "synonyms": "Adagrasib (MRTX849)"
+        },
+        {
+          "molecule_synonym": "COMPOUND 20",
+          "syn_type": "PND",
+          "synonyms": "Compound 20"
+        },
+        {
+          "molecule_synonym": "KRAS G12C INHIBITOR MRTX849",
+          "syn_type": "PND",
+          "synonyms": "Kras g12c inhibitor mrtx849"
+        },
+        {
+          "molecule_synonym": "Kras g12c inhibitor mrtx849",
+          "syn_type": "OTHER",
+          "synonyms": "KRAS G12C INHIBITOR MRTX849"
+        },
+        {
+          "molecule_synonym": "KRAZATI",
+          "syn_type": "PND",
+          "synonyms": "Krazati"
+        },
+        {
+          "molecule_synonym": "Krazati",
+          "syn_type": "OTHER",
+          "synonyms": "KRAZATI"
+        },
+        {
+          "molecule_synonym": "Krazati",
+          "syn_type": "TRADE_NAME",
+          "synonyms": "KRAZATI"
+        },
+        {
+          "molecule_synonym": "Mrtx-849",
+          "syn_type": "OTHER",
+          "synonyms": "MRTX-849"
+        },
+        {
+          "molecule_synonym": "MRTX-849",
+          "syn_type": "PND",
+          "synonyms": "MRTX-849"
+        },
+        {
+          "molecule_synonym": "MRTX-849",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MRTX-849"
+        },
+        {
+          "molecule_synonym": "Mrtx849",
+          "syn_type": "OTHER",
+          "synonyms": "MRTX849"
+        },
+        {
+          "molecule_synonym": "MRTX849",
+          "syn_type": "PND",
+          "synonyms": "MRTX849"
+        },
+        {
+          "molecule_synonym": "MRTX849",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MRTX849"
+        }
+      ],
+      "molecule_type": "Small molecule",
+      "natural_product": 0,
+      "oral": true,
+      "orphan": 0,
+      "parenteral": false,
+      "polymer_flag": 0,
+      "pref_name": "ADAGRASIB",
+      "prodrug": 0,
+      "score": 25.0,
+      "structure_type": "MOL",
+      "therapeutic_flag": true,
+      "topical": false,
+      "usan_stem": "-rasib",
+      "usan_stem_definition": "Kirsten rat sarcoma (KRAS) inhibitors",
+      "usan_substem": "-rasib",
+      "usan_year": 2021,
+      "veterinary": 0,
+      "withdrawn_flag": false
+    }
+  ],
+  "page_meta": {
+    "limit": 5,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 1
+  },
+  "_license_notice": "Data from the ChEMBL Database. Please review the licensing terms at https://www.ebi.ac.uk/chembl/"
+}

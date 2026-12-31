@@ -1,0 +1,36 @@
+{
+  "search": {
+    "hits": [
+      {
+        "id": "MONDO_0005184",
+        "name": "pancreatic ductal adenocarcinoma",
+        "description": "An infiltrating adenocarcinoma that arises from the epithelial cells of the pancreas. It affects males more often than females and the patients are usually over 50 years of age. Microscopically it is characterized by the presence of glandular (ductal) differentiation and desmoplastic stroma formation. Signs and symptoms include pain, loss of weight, and jaundice. It grows rapidly and is usually detected after it has metastasized to other anatomic sites. The prognosis is usually poor.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0002666",
+        "name": "pancreatic signet ring cell adenocarcinoma",
+        "description": "A rare pancreatic ductal adenocarcinoma with poor prognosis. It is characterized by the presence of malignant signet ring cells infiltrating the pancreatic parenchyma in an individual cell pattern.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0005614",
+        "name": "pancreatic adenosquamous carcinoma",
+        "description": "A carcinoma that arises from the pancreas showing both ductal and squamous differentiation. The squamous component should represent at least 30% of the malignant cellular infiltrate. The prognosis is usually worse than that of ductal adenocarcinoma.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0006270",
+        "name": "lobular breast carcinoma in situ",
+        "description": "A non-invasive adenocarcinoma of the breast characterized by a proliferation of monomorphic cells completely filling the lumina. The overall lobular architecture is preserved. It is frequently multifocal (90% in some series) and bilateral. It seldom becomes invasive; however there is an increased risk of infiltrating ductal adenocarcinoma.",
+        "entity": "disease"
+      },
+      {
+        "id": "OBA_2050353",
+        "name": "age of onset of pancreatic ductal adenocarcinoma",
+        "description": "The age at which pancreatic ductal adenocarcinoma manifestations first appear.",
+        "entity": "disease"
+      }
+    ]
+  }
+}

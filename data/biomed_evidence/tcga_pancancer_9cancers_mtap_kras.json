@@ -1,0 +1,449 @@
+{
+  "source": "cBioPortal TCGA PanCancer Atlas 2018",
+  "url": "https://www.cbioportal.org/",
+  "cohorts": [
+    {
+      "study_id": "paad_tcga_pan_can_atlas_2018",
+      "cancer_type": "PDAC (Pancreatic)",
+      "n_profiled_complete": 178,
+      "mtap_homdel_n": 40,
+      "mtap_homdel_pct": 22.47,
+      "cdkn2a_homdel_n": 52,
+      "cdkn2a_homdel_pct": 29.21,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+      "kras_mut_n": 117,
+      "kras_mut_pct": 65.73,
+      "tp53_mut_n": 107,
+      "tp53_mut_pct": 60.11,
+      "smad4_alt_n": 58,
+      "smad4_alt_pct": 32.58,
+      "mtap_homdel_and_kras_mut_n": 34,
+      "mtap_homdel_and_kras_mut_pct": 19.1,
+      "top_kras_alleles": [
+        [
+          "G12D",
+          49
+        ],
+        [
+          "G12V",
+          33
+        ],
+        [
+          "G12R",
+          25
+        ],
+        [
+          "Q61H",
+          6
+        ],
+        [
+          "Q61R",
+          2
+        ],
+        [
+          "G12S",
+          1
+        ]
+      ],
+      "mtap_del_kras_alleles": [
+        [
+          "G12R",
+          11
+        ],
+        [
+          "G12D",
+          11
+        ],
+        [
+          "G12V",
+          8
+        ],
+        [
+          "Q61R",
+          2
+        ],
+        [
+          "Q61H",
+          2
+        ]
+      ]
+    },
+    {
+      "study_id": "gbm_tcga_pan_can_atlas_2018",
+      "cancer_type": "GBM (Glioblastoma)",
+      "n_profiled_complete": 380,
+      "mtap_homdel_n": 166,
+      "mtap_homdel_pct": 43.68,
+      "cdkn2a_homdel_n": 213,
+      "cdkn2a_homdel_pct": 56.05,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 98.2,
+      "kras_mut_n": 2,
+      "kras_mut_pct": 0.53,
+      "tp53_mut_n": 120,
+      "tp53_mut_pct": 31.58,
+      "smad4_alt_n": 1,
+      "smad4_alt_pct": 0.26,
+      "mtap_homdel_and_kras_mut_n": 2,
+      "mtap_homdel_and_kras_mut_pct": 0.53,
+      "top_kras_alleles": [
+        [
+          "G12D",
+          2
+        ]
+      ],
+      "mtap_del_kras_alleles": [
+        [
+          "G12D",
+          2
+        ]
+      ]
+    },
+    {
+      "study_id": "meso_tcga_pan_can_atlas_2018",
+      "cancer_type": "MESO (Mesothelioma)",
+      "n_profiled_complete": 86,
+      "mtap_homdel_n": 28,
+      "mtap_homdel_pct": 32.56,
+      "cdkn2a_homdel_n": 39,
+      "cdkn2a_homdel_pct": 45.35,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+      "kras_mut_n": 1,
+      "kras_mut_pct": 1.16,
+      "tp53_mut_n": 14,
+      "tp53_mut_pct": 16.28,
+      "smad4_alt_n": 1,
+      "smad4_alt_pct": 1.16,
+      "mtap_homdel_and_kras_mut_n": 0,
+      "mtap_homdel_and_kras_mut_pct": 0.0,
+      "top_kras_alleles": [
+        [
+          "G12C",
+          1
+        ]
+      ],
+      "mtap_del_kras_alleles": []
+    },
+    {
+      "study_id": "luad_tcga_pan_can_atlas_2018",
+      "cancer_type": "LUAD (Lung Adeno)",
+      "n_profiled_complete": 511,
+      "mtap_homdel_n": 62,
+      "mtap_homdel_pct": 12.13,
+      "cdkn2a_homdel_n": 86,
+      "cdkn2a_homdel_pct": 16.83,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+      "kras_mut_n": 157,
+      "kras_mut_pct": 30.72,
+      "tp53_mut_n": 263,
+      "tp53_mut_pct": 51.47,
+      "smad4_alt_n": 32,
+      "smad4_alt_pct": 6.26,
+      "mtap_homdel_and_kras_mut_n": 17,
+      "mtap_homdel_and_kras_mut_pct": 3.33,
+      "top_kras_alleles": [
+        [
+          "G12C",
+          67
+        ],
+        [
+          "G12V",
+          36
+        ],
+        [
+          "G12D",
+          19
+        ],
+        [
+          "G12A",
+          16
+        ],
+        [
+          "G13C",
+          6
+        ],
+        [
+          "G12S",
+          5
+        ]
+      ],
+      "mtap_del_kras_alleles": [
+        [
+          "G12C",
+          7
+        ],
+        [
+          "G12V",
+          5
+        ],
+        [
+          "G12S",
+          2
+        ],
+        [
+          "G12D",
+          2
+        ],
+        [
+          "Q61L",
+          1
+        ],
+        [
+          "G12A",
+          1
+        ]
+      ]
+    },
+    {
+      "study_id": "lusc_tcga_pan_can_atlas_2018",
+      "cancer_type": "LUSC (Lung Squamous)",
+      "n_profiled_complete": 484,
+      "mtap_homdel_n": 94,
+      "mtap_homdel_pct": 19.42,
+      "cdkn2a_homdel_n": 127,
+      "cdkn2a_homdel_pct": 26.24,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 98.9,
+      "kras_mut_n": 7,
+      "kras_mut_pct": 1.45,
+      "tp53_mut_n": 404,
+      "tp53_mut_pct": 83.47,
+      "smad4_alt_n": 16,
+      "smad4_alt_pct": 3.31,
+      "mtap_homdel_and_kras_mut_n": 1,
+      "mtap_homdel_and_kras_mut_pct": 0.21,
+      "top_kras_alleles": [
+        [
+          "V14I",
+          1
+        ],
+        [
+          "G12V",
+          1
+        ],
+        [
+          "G12A",
+          1
+        ],
+        [
+          "Q61H",
+          1
+        ],
+        [
+          "R123*",
+          1
+        ],
+        [
+          "E3K",
+          1
+        ]
+      ],
+      "mtap_del_kras_alleles": [
+        [
+          "G12A",
+          1
+        ]
+      ]
+    },
+    {
+      "study_id": "blca_tcga_pan_can_atlas_2018",
+      "cancer_type": "BLCA (Bladder)",
+      "n_profiled_complete": 407,
+      "mtap_homdel_n": 106,
+      "mtap_homdel_pct": 26.04,
+      "cdkn2a_homdel_n": 130,
+      "cdkn2a_homdel_pct": 31.94,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+      "kras_mut_n": 15,
+      "kras_mut_pct": 3.69,
+      "tp53_mut_n": 201,
+      "tp53_mut_pct": 49.39,
+      "smad4_alt_n": 12,
+      "smad4_alt_pct": 2.95,
+      "mtap_homdel_and_kras_mut_n": 8,
+      "mtap_homdel_and_kras_mut_pct": 1.97,
+      "top_kras_alleles": [
+        [
+          "G12D",
+          6
+        ],
+        [
+          "G12C",
+          2
+        ],
+        [
+          "G12V",
+          2
+        ],
+        [
+          "L19F",
+          2
+        ],
+        [
+          "G13D",
+          1
+        ],
+        [
+          "Q61H",
+          1
+        ]
+      ],
+      "mtap_del_kras_alleles": [
+        [
+          "G12D",
+          3
+        ],
+        [
+          "G12C",
+          2
+        ],
+        [
+          "Q61H",
+          1
+        ],
+        [
+          "G12R",
+          1
+        ],
+        [
+          "L19F",
+          1
+        ]
+      ]
+    },
+    {
+      "study_id": "coadread_tcga_pan_can_atlas_2018",
+      "cancer_type": "COADREAD (Colorectal)",
+      "n_profiled_complete": 532,
+      "mtap_homdel_n": 6,
+      "mtap_homdel_pct": 1.13,
+      "cdkn2a_homdel_n": 6,
+      "cdkn2a_homdel_pct": 1.13,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+      "kras_mut_n": 217,
+      "kras_mut_pct": 40.79,
+      "tp53_mut_n": 313,
+      "tp53_mut_pct": 58.83,
+      "smad4_alt_n": 87,
+      "smad4_alt_pct": 16.35,
+      "mtap_homdel_and_kras_mut_n": 3,
+      "mtap_homdel_and_kras_mut_pct": 0.56,
+      "top_kras_alleles": [
+        [
+          "G12D",
+          57
+        ],
+        [
+          "G12V",
+          49
+        ],
+        [
+          "G13D",
+          37
+        ],
+        [
+          "A146T",
+          16
+        ],
+        [
+          "G12C",
+          15
+        ],
+        [
+          "G12A",
+          10
+        ]
+      ],
+      "mtap_del_kras_alleles": [
+        [
+          "G13D",
+          2
+        ],
+        [
+          "G12S",
+          1
+        ]
+      ]
+    },
+    {
+      "study_id": "brca_tcga_pan_can_atlas_2018",
+      "cancer_type": "BRCA (Breast)",
+      "n_profiled_complete": 1052,
+      "mtap_homdel_n": 35,
+      "mtap_homdel_pct": 3.33,
+      "cdkn2a_homdel_n": 46,
+      "cdkn2a_homdel_pct": 4.37,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 100.0,
+      "kras_mut_n": 6,
+      "kras_mut_pct": 0.57,
+      "tp53_mut_n": 344,
+      "tp53_mut_pct": 32.7,
+      "smad4_alt_n": 17,
+      "smad4_alt_pct": 1.62,
+      "mtap_homdel_and_kras_mut_n": 0,
+      "mtap_homdel_and_kras_mut_pct": 0.0,
+      "top_kras_alleles": [
+        [
+          "G12V",
+          3
+        ],
+        [
+          "D92Y",
+          1
+        ],
+        [
+          "G12C",
+          1
+        ],
+        [
+          "G12D",
+          1
+        ]
+      ],
+      "mtap_del_kras_alleles": []
+    },
+    {
+      "study_id": "skcm_tcga_pan_can_atlas_2018",
+      "cancer_type": "SKCM (Melanoma)",
+      "n_profiled_complete": 363,
+      "mtap_homdel_n": 72,
+      "mtap_homdel_pct": 19.83,
+      "cdkn2a_homdel_n": 112,
+      "cdkn2a_homdel_pct": 30.85,
+      "mtap_cdkn2a_codeletion_pct_of_mtap": 95.8,
+      "kras_mut_n": 9,
+      "kras_mut_pct": 2.48,
+      "tp53_mut_n": 64,
+      "tp53_mut_pct": 17.63,
+      "smad4_alt_n": 6,
+      "smad4_alt_pct": 1.65,
+      "mtap_homdel_and_kras_mut_n": 0,
+      "mtap_homdel_and_kras_mut_pct": 0.0,
+      "top_kras_alleles": [
+        [
+          "G12D",
+          2
+        ],
+        [
+          "G12R",
+          1
+        ],
+        [
+          "Q61L",
+          1
+        ],
+        [
+          "E62K",
+          1
+        ],
+        [
+          "Q61R",
+          1
+        ],
+        [
+          "K117N",
+          1
+        ]
+      ],
+      "mtap_del_kras_alleles": []
+    }
+  ]
+}

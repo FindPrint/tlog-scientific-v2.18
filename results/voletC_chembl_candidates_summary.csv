@@ -1,0 +1,11 @@
+candidate,mechanism_class,chembl_id,pref_name,chembl_max_phase,mw_da,alogp,tpsa_a2,hbd,hba,ro5_violations,qed_weighted,canonical_smiles
+MRTX1719 / Navlimetostat (BMS-986504),"PRMT5 (MTA-cooperative, 2nd-gen)",CHEMBL5075255,,,464.89,3.65,122.61,2,7,0,0.46,Cn1ncc(-c2ccc3c(=O)[nH]nc(CN)c3c2)c1-c1c(F)c(Cl)cc(OC2CC2)c1C#N
+TNG462 / Vopimetostat,"PRMT5 (MTA-cooperative, 2nd-gen)",CHEMBL6160758,,,520.7,4.58,104.45,2,7,1,0.49,CCc1cc(NC(=O)C(=O)N2C[C@@H](C)CC[C@@H]2c2ccc3sc(C4CCN(C)CC4)nc3c2)cnc1N
+"TNG908 (terminated, replaced by TNG462)","PRMT5 (MTA-cooperative, 2nd-gen)",CHEMBL5573027,,,409.52,3.52,101.21,2,6,0,0.63,Cc1cc(NC(=O)C(=O)N2C[C@@H](C)CC[C@@H]2c2ccc3scnc3c2)cnc1N
+GSK3326595 / Pemrametostat (1st-gen control),"PRMT5 (SAM-uncompetitive, non-selective)",CHEMBL4466233,PEMRAMETOSTAT,2.0,452.56,1.05,110.69,3,7,0,0.58,CC(=O)N1CCC(Nc2cc(C(=O)NC[C@H](O)CN3CCc4ccccc4C3)ncn2)CC1
+JNJ-64619178 / Onametostat (1st-gen control),"PRMT5 (SAM-competitive, non-selective)",CHEMBL4249337,ONAMETOSTAT,1.0,483.37,2.82,136.1,4,8,0,0.35,Nc1nc2cc(CC[C@H]3C[C@@H](n4ccc5c(N)ncnc54)[C@H](O)[C@@H]3O)ccc2cc1Br
+IDE397,"MAT2A (allosteric, MTAP-del)",CHEMBL6058362,,,340.69,3.04,73.8,1,5,0,0.74,Nc1nc(=O)n(-c2ccccc2Cl)c2nc(C(F)(F)F)ccc12
+RMC-6236 / Daraxonrasib,RAS(ON) multi-selective tricomplex,CHEMBL6168538,,,811.07,5.61,134.16,2,12,3,0.23,CCn1c(-c2cc(N3CCN(C)CC3)cnc2[C@H](C)OC)c2c3cc(ccc31)-c1csc(n1)C[C@H](NC(=O)[C@H]1C[C@@H]1C)C(=O)N1CCC[C@H](N1)C(=O)OCC(C)(C)C2
+MRTX1133,KRAS G12D non-covalent,CHEMBL5081048,,,600.65,4.71,86.64,2,8,1,0.32,C#Cc1c(F)ccc2cc(O)cc(-c3ncc4c(N5C[C@H]6CC[C@@H](C5)N6)nc(OC[C@@]56CCCN5C[C@H](F)C6)nc4c3F)c12
+Adagrasib (FDA-approved KRAS G12C),KRAS G12C covalent,CHEMBL4594350,ADAGRASIB,4.0,604.13,4.73,88.83,0,8,1,0.36,C=C(F)C(=O)N1CCN(c2nc(OC[C@@H]3CCCN3C)nc3c2CCN(c2cccc4cccc(Cl)c24)C3)C[C@@H]1CC#N
+Onvansertib (PDAC Ph2 withdrawn),PLK1 ATP-competitive,CHEMBL1738758,ONVANSERTIB,2.0,532.53,1.92,134.66,3,10,1,0.42,CN1CCN(c2ccc(OC(F)(F)F)c(Nc3ncc4c(n3)-c3c(c(C(N)=O)nn3CCO)CC4)c2)CC1

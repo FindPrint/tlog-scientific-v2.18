@@ -1,4 +1,247 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Unit tests for invariance and pipeline (v2.19.0)."""
-print("Full tests in local package")
+"""
+Suite de tests automatisés v2.20.0 :
+- Invariance exacte par permutation des lignes omiques (<= 1e-10)
+- Garde de tri monotone simple (GSE71989) et apparié |post - pre| (GSE75741)
+- Biologie GSE71989 PDAC (INHBA #1 sur-exprimé)
+- Garde de stationnarité, pré-blanchiment AR(1), AUC signée sans pliage optimiste, LOPO CV
+- Intégrité et zéro NaN sur tous les résultats exportés (Volets A1–A4, B, C)
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from tlog_omics_invariant import (
+    detect_monotonic_sort,
+    detect_paired_diff_sort,
+    verify_permutation_invariance,
+    analyze_unpaired_omics,
+    analyze_gse71989_biology,
+)
+from tlog_longitudinal import (
+    evaluate_c7_c8_loo,
+    spectral_entropy,
+    cusum_max_stat,
+    stationarity_guard,
+    tlog_features_6,
+    auc_mann_whitney_signed,
+)
+from tlog_ablation_lopo import ar1_prewhiten, lopo_cv_auc, roc_auc_score_exact
+
+
+class TestOmicsGuardsAndInvariance(unittest.TestCase):
+    def test_permutation_invariance_exact(self):
+        rng = np.random.default_rng(123)
+        x = rng.normal(10.0, 2.5, size=5000)
+        res = verify_permutation_invariance(x, seed=99, tol=1e-10)
+        self.assertTrue(res["invariant"], f"Invariance rompue: max_diff={res['max_abs_diff']}")
+
+    def test_sort_detection_catches_descending(self):
+        x = np.linspace(6.0, -6.0, 1000)
+        info = detect_monotonic_sort(x)
+        self.assertTrue(info["is_sorted"])
+        self.assertEqual(info["direction"], "decroissant")
+
+    def test_sort_detection_catches_gse71989(self):
+        p = ROOT / "data" / "omics_package" / "gene_diff_ranked_with_symbols.csv"
+        df = pd.read_csv(p)
+        res = analyze_unpaired_omics(df["diff"].to_numpy(dtype=float), label="GSE71989")
+        self.assertTrue(res["guard_sort_detection"]["is_sorted"])
+        self.assertEqual(res["guard_status"], "SORTED_ARTIFACT_DETECTED_TIME_OPS_BLOCKED")
+        self.assertGreater(res["ancien_sensible_ordre"]["lag1_original"], 0.999)
+        self.assertLess(abs(res["ancien_sensible_ordre"]["lag1_apres_melange"]), 0.02)
+        self.assertTrue(res["verification_invariance"]["invariant"])
+
+    def test_paired_diff_sort_guard_catches_gse75741(self):
+        omics = ROOT / "data" / "omics_package"
+        for prefix in ("wdr77", "prmt5"):
+            pre = pd.read_csv(omics / f"{prefix}_pre_control.csv")["value"].to_numpy(dtype=float)
+            post = pd.read_csv(omics / f"{prefix}_post_kd.csv")["value"].to_numpy(dtype=float)
+            guard = detect_paired_diff_sort(pre, post)
+            self.assertTrue(guard["any_sort_artifact_detected"], f"Should catch |post-pre| sort in {prefix}")
+            self.assertIn("|post-pre|:decroissant", guard["detected_axes"])
+            self.assertGreaterEqual(guard["check_abs_diff"]["monotonic_step_fraction"], 0.999)
+
+    def test_unsorted_random_not_flagged(self):
+        rng = np.random.default_rng(7)
+        pre = rng.normal(0, 1, 500)
+        post = pre + rng.normal(0, 0.5, 500)
+        self.assertFalse(detect_monotonic_sort(pre)["is_sorted"])
+        self.assertFalse(detect_paired_diff_sort(pre, post)["any_sort_artifact_detected"])
+
+    def test_gse71989_biology_identifies_inhba_top_up(self):
+        p = ROOT / "data" / "omics_package" / "gene_diff_ranked_with_symbols.csv"
+        df = pd.read_csv(p)
+        bio = analyze_gse71989_biology(df, ["INHBA", "WDR77", "PRMT5", "KRAS"])
+        self.assertEqual(bio["top_15_up_pdac"][0]["gene"], "INHBA")
+        self.assertGreater(bio["top_15_up_pdac"][0]["diff"], 6.0)
+
+
+class TestLongitudinalAndLOPO(unittest.TestCase):
+    def test_constant_series_zero_nan(self):
+        x = np.full(200, 18.0)
+        feats = tlog_features_6(x)
+        self.assertTrue(np.all(np.isfinite(feats)))
+        st = stationarity_guard(x)
+        self.assertFalse(st["non_stationary_flag"])
+
+    def test_stationarity_guard_flags_random_walk(self):
+        rng = np.random.default_rng(2026)
+        rw = np.cumsum(rng.normal(0, 1, 400))
+        st = stationarity_guard(rw)
+        self.assertTrue(st["non_stationary_flag"])
+
+    def test_ar1_prewhiten_reduces_lag1(self):
+        rng = np.random.default_rng(11)
+        x = np.zeros(500)
+        for t in range(1, 500):
+            x[t] = 0.85 * x[t - 1] + rng.normal(0, 1)
+        resid, phi = ar1_prewhiten(x)
+        ac_raw = abs(np.corrcoef(x[:-1], x[1:])[0, 1])
+        ac_res = abs(np.corrcoef(resid[:-1], resid[1:])[0, 1])
+        self.assertGreater(phi, 0.7)
+        self.assertLess(ac_res, 0.2 * ac_raw)
+
+    def test_signed_auc_does_not_fold_below_half(self):
+        pos = np.array([1.0, 2.0, 3.0])
+        neg = np.array([10.0, 11.0, 12.0])
+        self.assertAlmostEqual(auc_mann_whitney_signed(pos, neg), 0.0, places=6)
+        y_true = np.array([1, 1, 1, 0, 0, 0])
+        y_score = np.array([0.2, 0.5, 0.5, 0.1, 0.5, 0.9])
+        expected = auc_mann_whitney_signed(y_score[y_true == 1], y_score[y_true == 0])
+        self.assertAlmostEqual(roc_auc_score_exact(y_true, y_score), expected, places=12)
+
+    def test_lopo_cv_separates_clean_groups(self):
+        rng = np.random.default_rng(5)
+        groups = np.repeat(np.arange(6), 2)
+        y = np.tile([0, 1], 6)
+        X = np.column_stack([y * 3.0 + rng.normal(0, 0.3, 12), rng.normal(0, 1, 12)])
+        auc, _ = lopo_cv_auc(X, y, groups, l2=0.5)
+        self.assertGreater(auc, 0.9)
+
+    def test_baselines_bounded_and_finite(self):
+        rng = np.random.default_rng(42)
+        x = rng.normal(0, 1, 300)
+        self.assertTrue(0.0 <= spectral_entropy(x) <= 1.0)
+        self.assertGreater(cusum_max_stat(x), 0.0)
+
+    def test_c7_c8_runs_on_white_noise(self):
+        rng = np.random.default_rng(99)
+        x = rng.normal(0, 1, 200)
+        res = evaluate_c7_c8_loo(x, rng, n_null=19, shrink=0.20, n_iaaft_iter=8)
+        self.assertTrue(0.0 < res["p_C7"] <= 1.0)
+        self.assertTrue(0.0 < res["p_C8"] <= 1.0)
+
+
+class TestCompleteOutputsAndTherapeuticAudit(unittest.TestCase):
+    def test_all_results_artifacts_present_and_nonempty(self):
+        expected_files = [
+            "resultats_complets_v2_20_0.json",
+            "volet0_theoreme_tlog_monolithe.json",
+            "volet0_correspondance_monolithe_vs_modules.csv",
+            "volet0_monolithe_ancres_cli_bidmc01_pleth.json",
+            "voletA1_physionet_bidmc_reel.csv",
+            "voletA2_ablation_lopo_bidmc.csv",
+            "voletA2_ablation_segments_bidmc_12patients.csv",
+            "voletA3_physionet_gaitndd_64patients.csv",
+            "voletA3_ablation_lopo_neurodegeneratif.csv",
+            "voletA4_synthetique_multimaladies.csv",
+            "voletB_omique_comparatif_ancien_vs_invariant.csv",
+            "voletB_gse71989_pdac_top_genes_et_cibles.csv",
+            "voletC_tcga_9cancers_mtap_kras.csv",
+            "voletC_pdac_target_safety_druggability_triage.csv",
+            "voletC_chembl_candidates_summary.csv",
+            "voletC_clinical_trials_pdac_mtap.csv",
+        ]
+        for fname in expected_files:
+            p = ROOT / "results" / fname
+            self.assertTrue(p.exists(), f"Manquant: {p}")
+            self.assertGreater(p.stat().st_size, 100, f"Vide: {p}")
+
+    def test_zero_nan_in_numeric_longitudinal_outputs(self):
+        for fname in [
+            "voletA1_physionet_bidmc_reel.csv",
+            "voletA2_ablation_lopo_bidmc.csv",
+            "voletA2_ablation_segments_bidmc_12patients.csv",
+            "voletA3_physionet_gaitndd_64patients.csv",
+            "voletA3_ablation_lopo_neurodegeneratif.csv",
+            "voletA4_synthetique_multimaladies.csv",
+        ]:
+            df = pd.read_csv(ROOT / "results" / fname)
+            num_df = df.select_dtypes(include=[np.number])
+            self.assertFalse(num_df.isna().any().any(), f"NaN détecté dans {fname}")
+
+    def test_gaitndd_all_64_patients_processed(self):
+        df = pd.read_csv(ROOT / "results" / "voletA3_physionet_gaitndd_64patients.csv")
+        self.assertEqual(len(df), 64)
+        counts = df["group"].value_counts().to_dict()
+        self.assertEqual(counts.get("control"), 16)
+        self.assertEqual(counts.get("park"), 15)
+        self.assertEqual(counts.get("hunt"), 20)
+        self.assertEqual(counts.get("als"), 13)
+
+    def test_tcga_9cancers_and_pdac_convergence_verified(self):
+        df = pd.read_csv(ROOT / "results" / "voletC_tcga_9cancers_mtap_kras.csv")
+        self.assertEqual(len(df), 9)
+        self.assertGreater(df["n_profiled_complete"].sum(), 3900)
+        paad = df[df["study_id"] == "paad_tcga_pan_can_atlas_2018"].iloc[0]
+        self.assertGreater(paad["mtap_homdel_pct"], 20.0)
+        self.assertGreater(paad["mtap_homdel_and_kras_mut_pct"], 15.0)
+
+    def test_master_json_has_no_wallclock_runtime(self):
+        d = json.loads((ROOT / "results" / "resultats_complets_v2_20_0.json").read_text(encoding="utf-8"))
+        self.assertNotIn("elapsed_seconds", d)
+        self.assertEqual(d["version_pipeline"], "2.20.0-audited-multidisease-therapeutic")
+
+
+class TestMonolitheBridgeNonRegression(unittest.TestCase):
+    def test_monolithe_file_present_and_sha256_intact(self):
+        from tlog_monolithe_bridge import sha256_file, EXPECTED_MONOLITHE_SHA256
+        mono = ROOT / "monolithe" / "Monolithe_2_17_0_Theoreme_Tlog.py"
+        self.assertTrue(mono.exists())
+        self.assertEqual(sha256_file(mono), EXPECTED_MONOLITHE_SHA256)
+
+    def test_monolithe_theoreme_cli_verified(self):
+        d = json.loads((ROOT / "results" / "volet0_theoreme_tlog_monolithe.json").read_text(encoding="utf-8"))
+        self.assertEqual(d["statut"], "THEOREME_VERIFIE")
+        self.assertEqual(d["volets"]["volet_1_axiomatique"]["statut"], "AXIOMES_VERIFIES")
+        self.assertEqual(d["volets"]["volet_2_non_convergence"]["statut"], "SEPARATION_NON_CONVERGENTE_DEMONTREE")
+        self.assertEqual(d["volets"]["volet_3_flot_local"]["statut"], "THEOREME_ANALYTIQUE_VERIFIE")
+        self.assertFalse(d["reference4_universelle_demontree"])
+
+    def test_monolithe_bridge_exact_equivalence(self):
+        master = json.loads((ROOT / "results" / "resultats_complets_v2_20_0.json").read_text(encoding="utf-8"))
+        eq = master["volet_0_monolithe_2_17_0_et_theoreme_tlog"]["equivalence_exacte_operateurs_partages"]
+        self.assertTrue(eq["tous_operateurs_partages_identiques_1e_12"], f"Écart détecté: {eq}")
+        self.assertLess(eq["max_abs_diff_tlog_canonique"], 1e-12)
+        self.assertLess(eq["max_abs_diff_tau_intensif"], 1e-12)
+        self.assertLess(eq["max_abs_diff_flot_bernoulli"], 1e-12)
+        self.assertLess(eq["max_abs_diff_C1_confinement"], 1e-12)
+        self.assertLess(eq["max_abs_diff_C4_lag1"], 1e-12)
+        self.assertLess(eq["max_abs_diff_C4_variance"], 1e-12)
+
+    def test_monolithe_catches_gse71989_sort_collapse_and_ancres_cli(self):
+        df = pd.read_csv(ROOT / "results" / "volet0_correspondance_monolithe_vs_modules.csv")
+        self.assertEqual(len(df), 10)
+        sorted_row = df[df["serie"] == "GSE71989_PDAC_top500_TRIE"].iloc[0]
+        shuf_row = df[df["serie"] == "GSE71989_PDAC_top500_MELANGE"].iloc[0]
+        self.assertGreater(sorted_row["mono_C4_lag1"], 0.99)
+        self.assertLess(abs(shuf_row["mono_C4_lag1"]), 0.15)
+        anc = json.loads((ROOT / "results" / "volet0_monolithe_ancres_cli_bidmc01_pleth.json").read_text(encoding="utf-8"))
+        self.assertIn("classes", anc)
+        self.assertIn("C1", anc["classes"])
+        self.assertIn("C4", anc["classes"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

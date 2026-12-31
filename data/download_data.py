@@ -1,42 +1,73 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script de téléchargement reproductible des données publiques PhysioNet BIDMC v1.0.0
-(ODC-By 1.0, DOI: 10.13026/C2208R) + instructions pour GEO (GSE71989, GSE75741).
+Script de téléchargement autonome et vérification SHA-256 des sources ouvertes (v2.20.0) :
+  1) PhysioNet BIDMC v1.0.0 (DOI 10.13026/C2208R, ODC-By 1.0)
+  2) PhysioNet Gait in Neurodegenerative Disease Database gaitndd v1.0.0 (DOI 10.13026/C27G6C, ODC-By 1.0)
+  3) Références de provenance NCBI GEO (GSE71989, GSE75741, GSE161365),
+     cBioPortal TCGA PanCancer Atlas, Open Targets, ChEMBL et ClinicalTrials.gov.
 """
 
-import json
+from __future__ import annotations
+
+import hashlib
 import urllib.request
 from pathlib import Path
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_BIDMC = ROOT / "data" / "raw_physionet_bidmc"
+OUT_GAIT = ROOT / "data" / "raw_physionet_gaitndd"
 OUT_BIDMC.mkdir(parents=True, exist_ok=True)
-BASE_URL = "https://physionet.org/files/bidmc/1.0.0/bidmc_csv"
-UA = "Mozilla/5.0 (compatible; Tlog-Scientific-Repro/2.19)"
+OUT_GAIT.mkdir(parents=True, exist_ok=True)
+
+UA = "Tlog-Scientific-Repro/2.20"
+BIDMC_URL = "https://physionet.org/files/bidmc/1.0.0/bidmc_csv"
+GAIT_URL = "https://physionet.org/files/gaitndd/1.0.0"
 
 
-def download_file(url: str, dest: Path) -> None:
+def download_file(url: str, dest: Path) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        dest.write_bytes(resp.read())
+        data = resp.read()
+    dest.write_bytes(data)
+    return data
 
 
-def main():
-    print("Téléchargement des fichiers Numerics/Fix BIDMC 01..12...")
+def main() -> None:
+    print("[1/2] PhysioNet BIDMC v1.0.0 (12 patients ICU, Numerics + Fix)...")
     for i in range(1, 13):
         sid = f"{i:02d}"
         for suffix in ["Numerics.csv", "Fix.txt"]:
             dest = OUT_BIDMC / f"bidmc_{sid}_{suffix}"
             if not dest.exists():
-                download_file(f"{BASE_URL}/bidmc_{sid}_{suffix}", dest)
+                download_file(f"{BIDMC_URL}/bidmc_{sid}_{suffix}", dest)
                 print("  OK:", dest.name)
 
-    print("Pour les signaux 125 Hz (sous-échantillonnés à 12,5 Hz), voir data/DATA_MANIFEST.json.")
-    print("Pour les données omiques GEO (GSE71989 PDAC, GSE75741 MDA-MB-231) :")
-    print("  - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71989")
-    print("  - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75741")
+    print("[2/2] PhysioNet gaitndd v1.0.0 (64 patients neurodégénératifs + SHA-256 officiel)...")
+    sums_path = OUT_GAIT / "SHA256SUMS.txt"
+    if not sums_path.exists():
+        download_file(f"{GAIT_URL}/SHA256SUMS.txt", sums_path)
+    expected = {}
+    for line in sums_path.read_text(encoding="utf-8").splitlines():
+        parts = line.strip().split()
+        if len(parts) == 2:
+            expected[parts[1]] = parts[0]
+
+    for fname in sorted(k for k in expected if k.endswith(".ts") or k == "subject-description.txt"):
+        dest = OUT_GAIT / fname
+        if not dest.exists():
+            data = download_file(f"{GAIT_URL}/{fname}", dest)
+            actual = hashlib.sha256(data).hexdigest()
+            if actual != expected[fname]:
+                raise RuntimeError(f"SHA-256 mismatch on {fname}: {actual} != {expected[fname]}")
+            print("  OK + SHA256:", fname)
+
+    print("\nSources omiques et biomédicales vérifiées (voir data/DATA_MANIFEST.json) :")
+    print("  - NCBI GEO : GSE71989 (PDAC), GSE75741 (MDA-MB-231), GSE161365 (PDAC CRISPR)")
+    print("  - cBioPortal TCGA PanCancer Atlas 2018 : https://www.cbioportal.org/")
+    print("  - Open Targets Platform : https://platform.opentargets.org/")
+    print("  - ChEMBL Database : https://www.ebi.ac.uk/chembl/")
+    print("  - ClinicalTrials.gov API v2 : https://clinicaltrials.gov/")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,74 @@
+{
+  "molecules": [
+    {
+      "atc_classifications": [],
+      "availability_type": -1,
+      "biotherapeutic": null,
+      "black_box_warning": 0,
+      "chemical_probe": 0,
+      "chirality": -1,
+      "cross_references": [],
+      "dosed_ingredient": false,
+      "first_approval": null,
+      "first_in_class": -1,
+      "helm_notation": null,
+      "inorganic_flag": -1,
+      "max_phase": null,
+      "molecule_chembl_id": "CHEMBL6160758",
+      "molecule_hierarchy": {
+        "active_chembl_id": "CHEMBL6160758",
+        "molecule_chembl_id": "CHEMBL6160758",
+        "parent_chembl_id": "CHEMBL6160758"
+      },
+      "molecule_properties": {
+        "alogp": "4.58",
+        "aromatic_rings": 3,
+        "full_molformula": "C28H36N6O2S",
+        "full_mwt": "520.70",
+        "hba": 7,
+        "hbd": 2,
+        "heavy_atoms": 37,
+        "mw_freebase": "520.70",
+        "np_likeness_score": "-1.20",
+        "num_ro5_violations": 1,
+        "psa": "104.45",
+        "qed_weighted": "0.49",
+        "ro3_pass": "N",
+        "rtb": 4
+      },
+      "molecule_structures": {
+        "canonical_smiles": "CCc1cc(NC(=O)C(=O)N2C[C@@H](C)CC[C@@H]2c2ccc3sc(C4CCN(C)CC4)nc3c2)cnc1N",
+        "molfile": " \n     RDKit          2D\n\n 37 41  0  0  0  0  0  0  0  0999 V2000\n    0.1085    0.8450    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1085    1.6700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8234    2.0825    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5384    1.6700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5384    0.8450    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2535    0.4325    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2535   -0.3924    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5384   -0.8049    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8234   -0.3924    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8234    0.4325    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7097   -1.6122    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5306   -1.6988    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8667   -0.9448    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9433   -2.4137    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7687   -2.4137    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1814   -3.1285    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7687   -3.8434    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9433   -3.8434    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5306   -3.1286    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1814   -4.5583    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2535    2.0825    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2535    2.9075    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5384    3.3200    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5384    4.1450    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8234    2.9075    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6065    2.0825    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3215    1.6700    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0364    2.0825    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.7515    1.6700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.4665    2.0825    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.4665    2.9075    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.1814    3.3200    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.7515    3.3200    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0364    2.9075    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.7515    4.1455    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6065    2.9075    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.4663    4.5583    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  2  3  1  0\n  3  4  1  0\n  4  5  1  6\n  5  6  2  0\n  6  7  1  0\n  7  8  2  0\n  8  9  1  0\n  9 10  2  0\n  5 10  1  0\n  8 11  1  0\n 12 11  1  0\n 13 12  2  0\n  7 13  1  0\n 14 12  1  0\n 14 15  1  0\n 16 15  1  0\n 17 16  1  0\n 18 17  1  0\n 19 18  1  0\n 14 19  1  0\n 17 20  1  0\n  4 21  1  0\n 21 22  1  0\n 22 23  1  0\n 23 24  1  1\n 23 25  1  0\n  3 25  1  0\n  2 26  1  0\n 26 27  1  0\n 27 28  1  0\n 28 29  2  0\n 29 30  1  0\n 30 31  2  0\n 31 32  1  0\n 31 33  1  0\n 33 34  2  0\n 28 34  1  0\n 35 33  1  0\n 26 36  2  0\n 35 37  1  0\nM  END\n> <chembl_id>\nCHEMBL6160758\n\n> <chembl_pref_name>\nNone",
+        "standard_inchi": "InChI=1S/C28H36N6O2S/c1-4-18-13-21(15-30-25(18)29)31-26(35)28(36)34-16-17(2)5-7-23(34)20-6-8-24-22(14-20)32-27(37-24)19-9-11-33(3)12-10-19/h6,8,13-15,17,19,23H,4-5,7,9-12,16H2,1-3H3,(H2,29,30)(H,31,35)/t17-,23+/m0/s1",
+        "standard_inchi_key": "DHAGMIPSRSPWSH-GAJHUEQPSA-N"
+      },
+      "molecule_synonyms": [],
+      "molecule_type": null,
+      "natural_product": 0,
+      "oral": false,
+      "orphan": -1,
+      "parenteral": false,
+      "polymer_flag": 0,
+      "pref_name": null,
+      "prodrug": -1,
+      "score": 24.0,
+      "structure_type": "MOL",
+      "therapeutic_flag": false,
+      "topical": false,
+      "usan_stem": null,
+      "usan_stem_definition": null,
+      "usan_substem": null,
+      "usan_year": null,
+      "veterinary": -1,
+      "withdrawn_flag": false
+    }
+  ],
+  "page_meta": {
+    "limit": 5,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 1
+  },
+  "_license_notice": "Data from the ChEMBL Database. Please review the licensing terms at https://www.ebi.ac.uk/chembl/"
+}

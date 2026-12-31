@@ -1,0 +1,36 @@
+{
+  "totalCount": 1,
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT01433263",
+          "briefTitle": "Clinical Study of BYM338 for the Treatment of Unintentional Weight Loss in Patients With Cancer of the Lung or the Pancreas"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED"
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Novartis Pharmaceuticals"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "BYM338 active drug"
+            },
+            {
+              "name": "Placebo"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
