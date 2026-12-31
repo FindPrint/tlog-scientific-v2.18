@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Point d'entrée unique de reproduction complète et vérification d'intégrité (v2.20.0) :
+Point d'entrée unique de reproduction complète et vérification d'intégrité (v2.21.0 — Livre Blanc) :
   python reproduce.py
 
 Exécute dans l'ordre :
-  1. Pipeline déterministe complet (`src/run_all.py`) — Volets A1, A2, A3, A4, B et C.
+  1. Pipeline déterministe complet (`src/run_all.py`) — Volets 0, A1–A5, B, C et C2 (Monolithe 2.17.0).
   2. Suite de tests automatisés (`tests/test_invariance_and_pipeline.py`).
   3. Vérification cryptographique complète `SHA256SUMS.txt` (multi-plateforme, zéro tolérance).
 """
@@ -46,7 +46,7 @@ def verify_sha256sums(sums_path: Path) -> int:
 
 
 def main() -> int:
-    print("=== 1/3 Exécution du pipeline complet (Volets A1–A4, B, C) ===")
+    print("=== 1/3 Exécution du pipeline complet (Volets 0, A1–A5, B, C, C2) ===")
     subprocess.check_call([sys.executable, str(ROOT / "src" / "run_all.py")])
 
     print("\n=== 2/3 Exécution de la suite de tests automatisés ===")

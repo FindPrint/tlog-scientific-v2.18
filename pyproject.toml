@@ -1,7 +1,7 @@
 [project]
 name = "tlog-scientific-pipeline"
-version = "2.20.0"
-description = "Reproducible scientific audit of T_log across real clinical multi-disease time series, permutation-invariant omics, and PDAC/pan-cancer therapeutic evidence."
+version = "2.21.0"
+description = "Reproducible scientific whitepaper and audit of T_log (Monolithe 2.17.0) across real clinical time series, 4-arm nonlinear benchmarks, permutation-invariant omics, TCGA survival (--survie), and 3D PRMT5:WDR77 structural evidence."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

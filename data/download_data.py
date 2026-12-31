@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script de téléchargement autonome et vérification SHA-256 des sources ouvertes (v2.20.0) :
+Script de téléchargement autonome et vérification SHA-256 des sources ouvertes (v2.21.0) :
   1) PhysioNet BIDMC v1.0.0 (DOI 10.13026/C2208R, ODC-By 1.0)
   2) PhysioNet Gait in Neurodegenerative Disease Database gaitndd v1.0.0 (DOI 10.13026/C27G6C, ODC-By 1.0)
-  3) Références de provenance NCBI GEO (GSE71989, GSE75741, GSE161365),
-     cBioPortal TCGA PanCancer Atlas, Open Targets, ChEMBL et ClinicalTrials.gov.
+  3) PhysioNet Is the Normal Heart Rate Chaotic? chaos-heart-rate v1.0.0 (DOI 10.13026/C23S3T, ODbL v1.0)
+  4) Références de provenance NCBI GEO (GSE71989, GSE75741, GSE161365),
+     cBioPortal TCGA PanCancer Atlas (9 cancers + survie 4 cohortes N=755),
+     Open Targets, ChEMBL, ClinicalTrials.gov et RCSB PDB (9ZL4, 8VEY).
 """
 
 from __future__ import annotations
@@ -62,12 +64,14 @@ def main() -> None:
                 raise RuntimeError(f"SHA-256 mismatch on {fname}: {actual} != {expected[fname]}")
             print("  OK + SHA256:", fname)
 
-    print("\nSources omiques et biomédicales vérifiées (voir data/DATA_MANIFEST.json) :")
+    print("\nSources cardiologiques, omiques, cliniques et structurales archivées (voir data/DATA_MANIFEST.json) :")
+    print("  - PhysioNet chaos-heart-rate v1.0.0 (15 patients NSR/CHF/AF) : https://physionet.org/content/chaos-heart-rate/1.0.0/")
     print("  - NCBI GEO : GSE71989 (PDAC), GSE75741 (MDA-MB-231), GSE161365 (PDAC CRISPR)")
-    print("  - cBioPortal TCGA PanCancer Atlas 2018 : https://www.cbioportal.org/")
+    print("  - cBioPortal TCGA PanCancer Atlas 2018 (9 cancers + survie PAAD/GBM/MESO/BLCA) : https://www.cbioportal.org/")
     print("  - Open Targets Platform : https://platform.opentargets.org/")
     print("  - ChEMBL Database : https://www.ebi.ac.uk/chembl/")
     print("  - ClinicalTrials.gov API v2 : https://clinicaltrials.gov/")
+    print("  - RCSB PDB (9ZL4 1.95 Å, 8VEY 2.44 Å) : https://www.rcsb.org/pages/usage-policy")
 
 
 if __name__ == "__main__":

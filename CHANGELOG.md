@@ -1,5 +1,16 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.21.0] — 2026-12-31 (Livre Blanc « Rien Caché » : Option 1 Banc non linéaire 4 bras + Option 2 Survie Monolithe `--survie` & Structure 3D PDB)
+### Ajouté
+- **Livre Blanc transparent complet (`LIVRE_BLANC_TLOG_v2.21.0.md`)** : synthèse intégrale sans omission de toute la trajectoire v2.15 → v2.21.0, résultats positifs, négatifs, limites statistiques (biais d'anti-corrélation LOO sur petit N) et séparation épistémique en 3 niveaux.
+- **Option 1 — Volet A5 (`src/tlog_nonlinear_benchmark.py`)** : banc non linéaire pré-enregistré à **4 bras** utilisant **directement les 7 fonctions canoniques du Monolithe 2.17.0** (`c1_confinement`, `higuchi_fd`, `permutation_entropy`, `two_nn_series`, `c4_ralentissement`, `levina_bickel_series`, `sample_entropy`) + pré-blanchiment AR(1) **conditionnel** à la garde de stationnarité, sur :
+  - `A5a` : contrôle positif iso-spectral (`27` paires réelles vs IAAFT : `BIDMC` linéaires `0.583` → `Lin + Monolithe = 0.889`, `Δ = +0.306`, $p = 0.002$) ;
+  - `A5b` : nouvelle cohorte cardiologique réelle **PhysioNet `chaos-heart-rate` v1.0.0** (`15` patients : NSR, CHF, AF ; `45` segments, SHA-256 vérifié) où les vraies ancres du Monolithe atteignent `0.738` sur `CHF vs NSR` (`Lin + Monolithe +0.102`, $p = 0.016$) et `0.804` sur `CHF+AF vs NSR` (surclassant les 6 proxies `C7/C8`) ;
+  - `A5c` : réévaluation des `64` patients `gaitndd` avec les vraies ancres du Monolithe (confirmant honnêtement l'absence de gain au-dessus de `CV = 0.936` et la guérison de la dégradation Huntington par AR(1) conditionnel).
+- **Option 2 — Volet C2 (`src/tlog_survival_monolithe.py`)** : exécution **directe de `Monolithe 2.17.0 --survie`** (L. 13666) sur **4 cohortes TCGA PanCancer Atlas 2018 complètes sans biais de sélection (`N = 755` patients : PAAD 170, GBM 100, MESO 84, BLCA 401)** × 3 stratifications (12 runs qualifiés). Établit `inhba_z` comme facteur pronostique péjoratif indépendant en Cox multivarié dans **PDAC** (`HR = 1.353`, $p = 0.0137$), **MESO** (`HR = 1.650`, $p = 0.00024$) et **BLCA** (`HR = 1.267`, $p = 0.00491$), un double signal massif `MTAP + INHBA` dans **MESO** (`10.9 m` vs `20.7 m`, $p = 0.00128$), et un contrôle négatif propre dans **GBM** ($p = 0.524$).
+- **Audit structural expérimental 3D RCSB PDB (`data/biomed_evidence/pdb_prmt5_wdr77_structural_audit.json`)** : analyse atomique des complexes humains `PRMT5:WDR77 + MTA + TNG456` (**`9ZL4`**, `1.95 Å`) et `+ TNG908` (**`8VEY`**, `2.44 Å`), mesurant le contact coopératif direct `MTA ↔ inhibiteur` à `3.50–3.52 Å` et la séparation de `43.5–44.6 Å` avec l'interface `PRMT5–WDR77` (`308` contacts atomiques).
+- **Suite de 26 tests automatisés** (dont équivalence `< 1e-12` entre les appels directs du Volet A5 et `mono.ancres_classes_base`, assertions Volet A5, Volet C2 `--survie` et PDB 3D).
+
 ## [2.20.0] — 2026-12-31 (Unification Monolithe 2.17.0, multi-maladies réel & Volet C thérapeutique)
 ### Ajouté
 - **Volet 0 — Intégration directe du Monolithe 2.17.0 & Théorème $T_{\log}$ (`monolithe/Monolithe_2_17_0_Theoreme_Tlog.py`, `src/tlog_monolithe_bridge.py`, `TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md`)** :

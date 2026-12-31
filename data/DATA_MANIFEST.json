@@ -1,12 +1,12 @@
 {
-  "manifest_version": "2.20.0",
+  "manifest_version": "2.21.0",
   "generated_date": "2026-12-31",
   "monolithe_reference": {
     "path": "monolithe/Monolithe_2_17_0_Theoreme_Tlog.py",
     "bytes": 853599,
     "sha256": "dab8ea820beacd763d5d1efbf6a36b56b46466c311dc6764c131cb169f614667",
     "archive_repo": "https://github.com/FindPrint/theoreme-tlog-archive",
-    "note": "Byte-for-byte intact from ThéorèmeTlog.zip (verified in Volet 0)."
+    "note": "Byte-for-byte intact from ThéorèmeTlog.zip (executed directly in Volet 0, Volet A5, and Volet C2 --survie)."
   },
   "sources": [
     {
@@ -621,6 +621,132 @@
       "n_files": 67
     },
     {
+      "name": "PhysioNet Is the Normal Heart Rate Chaotic? (chaos-heart-rate)",
+      "version": "1.0.0",
+      "doi": "10.13026/C23S3T",
+      "license": "ODbL v1.0",
+      "url": "https://physionet.org/content/chaos-heart-rate/1.0.0/",
+      "citation": "Poon C.-S. & Merrill C. K. (1997), Nature 389, 492-495.",
+      "note": "15 real human cardiac RR series (5 NSR, 5 CHF, 5 AF), raw PhysioNet files verified against official SHA256SUMS.txt and deterministically sliced [10000:12000] beats.",
+      "files": [
+        {
+          "filename": "a1rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/a1rr_2000beats.csv",
+          "bytes": 11772,
+          "sha256": "41baad8cb274d99c319af13cce629e57fe6d3b5345c5b9495f183e1882ab4e16"
+        },
+        {
+          "filename": "a2rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/a2rr_2000beats.csv",
+          "bytes": 11803,
+          "sha256": "a741c4d037b7d010b4c18c955f51a2a2538811925a4ee36228e16aefc1b96c7e"
+        },
+        {
+          "filename": "a3rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/a3rr_2000beats.csv",
+          "bytes": 11791,
+          "sha256": "d209f66e47e5d1594ecafcc20adc1e157fdfc31b796f2bf28796bf3b7d45ce8d"
+        },
+        {
+          "filename": "a4rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/a4rr_2000beats.csv",
+          "bytes": 11744,
+          "sha256": "e736e85062c4d56b03dbd28177d82c57ccc43770ce83f8c26c61eb613e5a0b11"
+        },
+        {
+          "filename": "a5rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/a5rr_2000beats.csv",
+          "bytes": 11754,
+          "sha256": "3d3ee2e2e8e91b53dd3ef9454753d41fe51e025043120899856442dd1cd90230"
+        },
+        {
+          "filename": "c1rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/c1rr_2000beats.csv",
+          "bytes": 11515,
+          "sha256": "cdd57a085ae2918ec26cec173078309044b801fcccd4f9c96933ecf5d7dd6a2c"
+        },
+        {
+          "filename": "c2rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/c2rr_2000beats.csv",
+          "bytes": 11530,
+          "sha256": "d5349c8e10046b49f3a3cc9b294de444fa0b1dbd584e33e074d523aa601fc22d"
+        },
+        {
+          "filename": "c3rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/c3rr_2000beats.csv",
+          "bytes": 11540,
+          "sha256": "904efbd071fe0ab8fa025b1c04756947ef285f13980a2dfd90f1d8ecebd2a620"
+        },
+        {
+          "filename": "c4rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/c4rr_2000beats.csv",
+          "bytes": 11465,
+          "sha256": "257aea248933de6b36bc53bb9aad0a10b3b3e363eef5b2930125b3b1661ec203"
+        },
+        {
+          "filename": "c5rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/c5rr_2000beats.csv",
+          "bytes": 11543,
+          "sha256": "fa15d237451357da466115a8ba942b921894ba16efcee9a96900997063bb92ca"
+        },
+        {
+          "filename": "MANIFEST_SLICES.csv",
+          "path": "data/raw_physionet_chaos_hr/MANIFEST_SLICES.csv",
+          "bytes": 1941,
+          "sha256": "ba33713527ee36568fcde46bb1e38f8a10d75c208142075343af5db7c1e1c1c1"
+        },
+        {
+          "filename": "n1rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/n1rr_2000beats.csv",
+          "bytes": 11831,
+          "sha256": "dfeadac58ca6bb909e9689867a1fc5bfa52ef039b54498719b70c7727ec08af0"
+        },
+        {
+          "filename": "n2rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/n2rr_2000beats.csv",
+          "bytes": 11693,
+          "sha256": "7acdaccb00f17ae9a0dc6cef7d758a2c0e7f83a8c57c60f240a841ac711ccbe5"
+        },
+        {
+          "filename": "n3rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/n3rr_2000beats.csv",
+          "bytes": 11864,
+          "sha256": "ce2217582a2b8f888f8a1234335bfe04893a3dd95d390012c4e7a59786985849"
+        },
+        {
+          "filename": "n4rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/n4rr_2000beats.csv",
+          "bytes": 11795,
+          "sha256": "d047a26b2b3dc2d57e511e2884c6e81e50ff6e266d0e9af227c73c896afc3aa7"
+        },
+        {
+          "filename": "n5rr_2000beats.csv",
+          "path": "data/raw_physionet_chaos_hr/n5rr_2000beats.csv",
+          "bytes": 11801,
+          "sha256": "cbc6da2c2d47e7b8ce68a61667f1e1382d49fe1f819e35c843811bd7a70767cd"
+        },
+        {
+          "filename": "RECORDS.txt",
+          "path": "data/raw_physionet_chaos_hr/RECORDS.txt",
+          "bytes": 545,
+          "sha256": "4ba07b6cb0819150f96852d75e57aed01728a7629044f9c2e540a0ab09ee1917"
+        },
+        {
+          "filename": "SHA256SUMS_PHYSIONET_RAW.txt",
+          "path": "data/raw_physionet_chaos_hr/SHA256SUMS_PHYSIONET_RAW.txt",
+          "bytes": 4917,
+          "sha256": "926da138a11a351df203976ea05a549418d3d0edd2e1d2a1deec48632afaa8ff"
+        },
+        {
+          "filename": "SOURCE_ET_LICENCE.md",
+          "path": "data/raw_physionet_chaos_hr/SOURCE_ET_LICENCE.md",
+          "bytes": 714,
+          "sha256": "3fbcceb638887cde1a7e79324d61d104efb64317069a8fed45857da9f314cd12"
+        }
+      ],
+      "n_files": 19
+    },
+    {
       "name": "NCBI GEO Omics Extracts (PDAC + Breast PRMT5/WDR77 + PDAC CRISPR)",
       "accessions": [
         "GSE71989 (PDAC vs Normal microarray, PMID 27363020)",
@@ -673,14 +799,15 @@
       "n_files": 6
     },
     {
-      "name": "Biomedical Evidence Snapshots (TCGA PanCancer Atlas, Open Targets, ChEMBL, ClinicalTrials.gov)",
+      "name": "Biomedical, Survival & 3D Structural Evidence (TCGA PanCancer Atlas, Open Targets, ChEMBL, ClinicalTrials.gov, RCSB PDB)",
       "urls": [
         "https://www.cbioportal.org/",
         "https://platform-docs.opentargets.org/licence",
         "https://www.ebi.ac.uk/chembl/",
-        "https://clinicaltrials.gov/"
+        "https://clinicaltrials.gov/",
+        "https://www.rcsb.org/pages/usage-policy"
       ],
-      "note": "Deterministic API snapshots archived with SHA-256 checksums for full offline auditability.",
+      "note": "Deterministic snapshots (TCGA 9-cancer N=3993, TCGA 4-cancer survival N=755, Open Targets/DepMap, ChEMBL, ClinicalTrials.gov, RCSB PDB 9ZL4 1.95A & 8VEY 2.44A) archived with SHA-256.",
       "files": [
         {
           "filename": "ch_adagrasib.json",
@@ -833,19 +960,49 @@
           "sha256": "637dcbb9261014249786bfbb9a03ad67ed94345d2eb5b2874c043028c1032b9e"
         },
         {
+          "filename": "pdb_prmt5_wdr77_structural_audit.json",
+          "path": "data/biomed_evidence/pdb_prmt5_wdr77_structural_audit.json",
+          "bytes": 7671,
+          "sha256": "a3e21944bdc9d7a624d60cf80ae646c79ee187b01cf48c4bde6919ad9d4b7eb1"
+        },
+        {
           "filename": "SOURCE_ET_LICENCE.md",
           "path": "data/biomed_evidence/SOURCE_ET_LICENCE.md",
-          "bytes": 2012,
-          "sha256": "54e5c37892e4e397524bb5f9c7dcdba13950070975dd172a8dc5a5b0300d0ed3"
+          "bytes": 3055,
+          "sha256": "613bd07831c2ac15665f91fd0f6dc3afe436b2ad36bc638620c46798f8ddefa8"
+        },
+        {
+          "filename": "tcga_blca_survival.csv",
+          "path": "data/biomed_evidence/tcga_blca_survival.csv",
+          "bytes": 64252,
+          "sha256": "da8e003d503d94005ec9247d9136c868bff918b7587df434cffba2b975567d6a"
+        },
+        {
+          "filename": "tcga_gbm_survival.csv",
+          "path": "data/biomed_evidence/tcga_gbm_survival.csv",
+          "bytes": 16510,
+          "sha256": "e820786c23782f6c1a6213d86e91988b2485b934cc2d12e5298a1f14bc66981c"
+        },
+        {
+          "filename": "tcga_meso_survival.csv",
+          "path": "data/biomed_evidence/tcga_meso_survival.csv",
+          "bytes": 13952,
+          "sha256": "24ed34ef3954402645c62f274a1bdff2aed7174c895a58674db97157fc2662e1"
+        },
+        {
+          "filename": "tcga_paad_pdac_survival.csv",
+          "path": "data/biomed_evidence/tcga_paad_pdac_survival.csv",
+          "bytes": 27346,
+          "sha256": "7dae3f7a21a7711534007e0854bfb4b077c43c514a2d8e12c6590bedfd401d3d"
         },
         {
           "filename": "tcga_pancancer_9cancers_mtap_kras.json",
           "path": "data/biomed_evidence/tcga_pancancer_9cancers_mtap_kras.json",
-          "bytes": 9398,
-          "sha256": "025323bf62181b392f9563f4b1d3cc6f96252bb3fbf8e4a3c7b66be1bd090f1a"
+          "bytes": 8950,
+          "sha256": "671c03b9712e6f712c4c45905732dc335aab82cbc250c0a12ac88053fe13dd1c"
         }
       ],
-      "n_files": 27
+      "n_files": 32
     }
   ]
 }

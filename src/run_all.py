@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Orchestrateur reproductible et bit-déterministe du dépôt tlog-scientific-v2.18 (v2.20.0).
+Orchestrateur reproductible et bit-déterministe du dépôt tlog-scientific-v2.18 (v2.21.0 — Livre Blanc).
 
 Exécute :
+  - Volet 0  : Exécution directe du Monolithe 2.17.0 (--theoreme-tlog, --ancres) & non-régression < 1e-12
   - Volet A1 : PhysioNet BIDMC v1.0.0 (12 patients ICU réels, 42 séries physiologiques)
   - Volet A2 : Ablation LOPO + pré-blanchiment AR(1) sur BIDMC (discrimination de canaux)
   - Volet A3 : PhysioNet gaitndd v1.0.0 (64 patients humains réels : Parkinson, Huntington, SLA/ALS vs Contrôles)
   - Volet A4 : Benchmark synthétique calibré (strictement étiqueté SYNTHETIQUE_CALIBRE_NON_CLINIQUE)
+  - Volet A5 : Banc non linéaire pré-enregistré à 4 bras (A5a iso-spectral IAAFT, A5b PhysioNet chaos-heart-rate
+               15 patients NSR/CHF/AF, A5c gaitndd 64 patients) avec VRAIES ancres canoniques du Monolithe 2.17.0
   - Volet B  : Audit omique invariant par permutation + garde de tri apparié |post-pre| + biologie GSE71989 PDAC
-  - Volet C  : Audit thérapeutique & sécurité PDAC / 9 cancers (TCGA + Open Targets/DepMap + ChEMBL + ClinicalTrials.gov)
+  - Volet C  : Audit thérapeutique & sécurité PDAC / 9 cancers (TCGA N=3 993 + Open Targets/DepMap + ChEMBL + ClinicalTrials.gov)
+  - Volet C2 : Survie clinique réelle DIRECTEMENT via `Monolithe 2.17.0 --survie` sur 4 cohortes TCGA PanCancer
+               Atlas (N = 755 : PDAC, GBM, MESO, BLCA) + audit structural 3D RCSB PDB (9ZL4 1.95 Å & 8VEY 2.44 Å)
 
 NOTE DE REPRODUCTIBILITÉ STRICTE :
 Aucun horodatage d'exécution ni temps de calcul (`elapsed_seconds`) n'est écrit dans les JSON/CSV
@@ -50,10 +55,12 @@ from tlog_longitudinal import (
     cusum_max_stat,
 )
 from tlog_ablation_lopo import run_ablation_bidmc, run_ablation_gaitndd
+from tlog_nonlinear_benchmark import run_volet_a5_nonlinear_4arms
 from tlog_therapeutic_audit import run_volet_c_therapeutic_audit
+from tlog_survival_monolithe import run_volet_c2_monolithe_survival
 
 SEED = 20261231
-PIPELINE_VERSION = "2.20.0-audited-multidisease-therapeutic"
+PIPELINE_VERSION = "2.21.0-whitepaper-nonlinear-survival"
 
 
 def sha256_file(path: Path) -> str:
@@ -350,33 +357,59 @@ def run_volet_b_omics() -> dict:
 
 def main():
     t0 = time.time()
-    print("[1/7] Volet 0  : Exécution directe Monolithe 2.17.0 (--theoreme-tlog, --ancres) & preuve de non-régression...")
+    print("[1/9] Volet 0  : Exécution directe Monolithe 2.17.0 (--theoreme-tlog, --ancres) & preuve de non-régression...")
     v0 = run_volet_0_monolithe_bridge(ROOT, DATA, RESULTS, seed=SEED)
     print(f"      -> Théorème={v0['theoreme_tlog_cli_statut']} | Équivalence exacte (<1e-12)={v0['equivalence_exacte_operateurs_partages']['tous_operateurs_partages_identiques_1e_12']}")
 
-    print("[2/7] Volet A1 : PhysioNet BIDMC v1.0.0 (12 patients ICU, 42 séries réelles)...")
+    print("[2/9] Volet A1 : PhysioNet BIDMC v1.0.0 (12 patients ICU, 42 séries réelles)...")
     va1 = run_volet_a1_real_bidmc()
     print(f"      -> {va1['n_series_analysees']} séries physiologiques réelles analysées.")
 
-    print("[3/7] Volet A2 : Ablation LOPO + pré-blanchiment AR(1) sur BIDMC (canaux)...")
+    print("[3/9] Volet A2 : Ablation LOPO + pré-blanchiment AR(1) sur BIDMC (canaux)...")
     va2 = run_ablation_bidmc(DATA / "raw_physionet_bidmc", RESULTS, seed=SEED)
 
-    print("[4/7] Volet A3 : PhysioNet gaitndd v1.0.0 (64 patients réels : Parkinson, Huntington, SLA vs Contrôles)...")
+    print("[4/9] Volet A3 : PhysioNet gaitndd v1.0.0 (64 patients réels : Parkinson, Huntington, SLA vs Contrôles)...")
     va3 = run_ablation_gaitndd(DATA / "raw_physionet_gaitndd", RESULTS, seed=SEED)
     print(f"      -> {va3['n_patients_total']} patients cliniques réels évalués en LOPO strict.")
 
-    print("[5/7] Volet A4 : Stress-test mathématique synthétique (NON CLINIQUE)...")
+    print("[5/9] Volet A4 : Stress-test mathématique synthétique (NON CLINIQUE)...")
     va4 = run_volet_a4_synthetic_stress_test(n_rep=30, n_pts=250, n_null=49)
 
-    print("[6/7] Volet B  : Omique invariant par permutation + garde de tri apparié + biologie GSE71989...")
+    print("[6/9] Volet A5 : Banc non linéaire 4 bras (iso-spectral IAAFT + chaos-heart-rate + gaitndd) via VRAIES ancres Monolithe 2.17.0...")
+    va5 = run_volet_a5_nonlinear_4arms(ROOT, DATA, RESULTS, seed=SEED)
+    print(f"      -> {va5['n_taches_evaluees']} tâches pré-enregistrées évaluées en LOPO strict.")
+
+    print("[7/9] Volet B  : Omique invariant par permutation + garde de tri apparié + biologie GSE71989...")
     vb = run_volet_b_omics()
 
-    print("[7/7] Volet C  : Audit thérapeutique & sécurité PDAC / 9 cancers (TCGA + Open Targets + ChEMBL + ClinicalTrials)...")
+    print("[8/9] Volet C  : Audit thérapeutique & sécurité PDAC / 9 cancers (TCGA + Open Targets + ChEMBL + ClinicalTrials)...")
     vc = run_volet_c_therapeutic_audit(
         DATA / "biomed_evidence",
         RESULTS,
         gse71989_targets=vb["GSE71989_PDAC_biologie_genes"]["target_genes_gse71989"],
     )
+
+    print("[9/9] Volet C2 : Survie clinique réelle via Monolithe 2.17.0 --survie (4 cohortes TCGA, N=755) + audit 3D PDB (9ZL4/8VEY)...")
+    vc2 = run_volet_c2_monolithe_survival(ROOT, DATA / "biomed_evidence", RESULTS, seed=SEED)
+    pdb_audit_path = DATA / "biomed_evidence" / "pdb_prmt5_wdr77_structural_audit.json"
+    pdb_audit = json.loads(pdb_audit_path.read_text(encoding="utf-8")) if pdb_audit_path.exists() else {}
+    vc2["audit_structural_3d_pdb"] = {
+        "source": pdb_audit.get("source"),
+        "structures_resume": [
+            {
+                "pdb_id": s["pdb_id"],
+                "resolution_angstrom": s["resolution_angstrom"],
+                "inhibitor_name": s["inhibitor_name"],
+                "mta_to_inhibitor_min_A": s["distances_angstrom"]["mta_to_inhibitor_min"],
+                "prmt5_to_wdr77_atom_contacts_le_4A": s["distances_angstrom"]["prmt5_to_wdr77_atom_contacts_le_4A"],
+                "inhibitor_to_wdr77_min_A": s["distances_angstrom"]["inhibitor_to_wdr77_min"],
+                "mta_to_wdr77_min_A": s["distances_angstrom"]["mta_to_wdr77_min"],
+            }
+            for s in pdb_audit.get("structures", [])
+        ],
+        "interpretation": pdb_audit.get("structural_interpretation"),
+    }
+    print(f"      -> {vc2['n_analyses_monolithe_survie']} exécutions Monolithe --survie qualifiées sur {vc2['n_patients_total']} patients.")
 
     summary = {
         "version_pipeline": PIPELINE_VERSION,
@@ -388,10 +421,12 @@ def main():
         "volet_A2_ablation_lopo_bidmc": va2,
         "volet_A3_physionet_gaitndd_neurodegeneratif_64patients": va3,
         "volet_A4_stress_test_synthetique_non_clinique": va4,
+        "volet_A5_banc_nonlineaire_4bras_monolithe": va5,
         "volet_B_omique_invariant_et_biologie_pdac": vb,
         "volet_C_audit_therapeutique_pdac_et_9cancers": vc,
+        "volet_C2_survie_monolithe_et_structure_3d_pdb": vc2,
     }
-    out_json = RESULTS / "resultats_complets_v2_20_0.json"
+    out_json = RESULTS / "resultats_complets_v2_21_0.json"
     out_json.write_bytes((json.dumps(summary, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     # Normalize CSV line endings to LF for cross-platform bit-for-bit SHA256 determinism
     for csv_p in sorted(RESULTS.glob("*.csv")):

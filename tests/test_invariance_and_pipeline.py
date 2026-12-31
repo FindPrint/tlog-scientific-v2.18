@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Suite de tests automatisés v2.20.0 :
+Suite de tests automatisés v2.21.0 (Livre Blanc — Option 1 + Option 2 + Monolithe 2.17.0) :
 - Invariance exacte par permutation des lignes omiques (<= 1e-10)
 - Garde de tri monotone simple (GSE71989) et apparié |post - pre| (GSE75741)
 - Biologie GSE71989 PDAC (INHBA #1 sur-exprimé)
 - Garde de stationnarité, pré-blanchiment AR(1), AUC signée sans pliage optimiste, LOPO CV
-- Intégrité et zéro NaN sur tous les résultats exportés (Volets A1–A4, B, C)
+- Pont direct Monolithe 2.17.0 (--theoreme-tlog, --ancres, équivalence exacte < 1e-12)
+- Volet A5 : Banc non linéaire 4 bras (A5a iso-spectral, A5b chaos-heart-rate, A5c gaitndd Monolithe)
+- Volet C2 : Survie clinique réelle via `Monolithe 2.17.0 --survie` (4 cohortes TCGA, N=755) + audit 3D PDB (9ZL4/8VEY)
+- Intégrité et zéro NaN sur tous les résultats exportés (Volets 0, A1–A5, B, C, C2)
 """
 
 from __future__ import annotations
@@ -146,7 +149,7 @@ class TestLongitudinalAndLOPO(unittest.TestCase):
 class TestCompleteOutputsAndTherapeuticAudit(unittest.TestCase):
     def test_all_results_artifacts_present_and_nonempty(self):
         expected_files = [
-            "resultats_complets_v2_20_0.json",
+            "resultats_complets_v2_21_0.json",
             "volet0_theoreme_tlog_monolithe.json",
             "volet0_correspondance_monolithe_vs_modules.csv",
             "volet0_monolithe_ancres_cli_bidmc01_pleth.json",
@@ -156,12 +159,20 @@ class TestCompleteOutputsAndTherapeuticAudit(unittest.TestCase):
             "voletA3_physionet_gaitndd_64patients.csv",
             "voletA3_ablation_lopo_neurodegeneratif.csv",
             "voletA4_synthetique_multimaladies.csv",
+            "voletA5a_controle_isospectral_segments.csv",
+            "voletA5b_physionet_chaos_hr_45segments.csv",
+            "voletA5c_gaitndd_64patients_monolithe_ancres.csv",
+            "voletA5_banc_nonlineaire_4bras_complet.csv",
             "voletB_omique_comparatif_ancien_vs_invariant.csv",
             "voletB_gse71989_pdac_top_genes_et_cibles.csv",
             "voletC_tcga_9cancers_mtap_kras.csv",
             "voletC_pdac_target_safety_druggability_triage.csv",
             "voletC_chembl_candidates_summary.csv",
             "voletC_clinical_trials_pdac_mtap.csv",
+            "voletC2_monolithe_survie_4cancers_tcga.csv",
+            "voletC2_monolithe_survie_paad_pdac_mtap_homdel_vs_wt.json",
+            "voletC2_monolithe_survie_paad_pdac_inhba_high_vs_low.json",
+            "voletC2_monolithe_survie_paad_pdac_mtap_del_and_inhba_high_vs_other.json",
         ]
         for fname in expected_files:
             p = ROOT / "results" / fname
@@ -176,6 +187,10 @@ class TestCompleteOutputsAndTherapeuticAudit(unittest.TestCase):
             "voletA3_physionet_gaitndd_64patients.csv",
             "voletA3_ablation_lopo_neurodegeneratif.csv",
             "voletA4_synthetique_multimaladies.csv",
+            "voletA5a_controle_isospectral_segments.csv",
+            "voletA5b_physionet_chaos_hr_45segments.csv",
+            "voletA5c_gaitndd_64patients_monolithe_ancres.csv",
+            "voletA5_banc_nonlineaire_4bras_complet.csv",
         ]:
             df = pd.read_csv(ROOT / "results" / fname)
             num_df = df.select_dtypes(include=[np.number])
@@ -199,9 +214,9 @@ class TestCompleteOutputsAndTherapeuticAudit(unittest.TestCase):
         self.assertGreater(paad["mtap_homdel_and_kras_mut_pct"], 15.0)
 
     def test_master_json_has_no_wallclock_runtime(self):
-        d = json.loads((ROOT / "results" / "resultats_complets_v2_20_0.json").read_text(encoding="utf-8"))
+        d = json.loads((ROOT / "results" / "resultats_complets_v2_21_0.json").read_text(encoding="utf-8"))
         self.assertNotIn("elapsed_seconds", d)
-        self.assertEqual(d["version_pipeline"], "2.20.0-audited-multidisease-therapeutic")
+        self.assertEqual(d["version_pipeline"], "2.21.0-whitepaper-nonlinear-survival")
 
 
 class TestMonolitheBridgeNonRegression(unittest.TestCase):
@@ -220,7 +235,7 @@ class TestMonolitheBridgeNonRegression(unittest.TestCase):
         self.assertFalse(d["reference4_universelle_demontree"])
 
     def test_monolithe_bridge_exact_equivalence(self):
-        master = json.loads((ROOT / "results" / "resultats_complets_v2_20_0.json").read_text(encoding="utf-8"))
+        master = json.loads((ROOT / "results" / "resultats_complets_v2_21_0.json").read_text(encoding="utf-8"))
         eq = master["volet_0_monolithe_2_17_0_et_theoreme_tlog"]["equivalence_exacte_operateurs_partages"]
         self.assertTrue(eq["tous_operateurs_partages_identiques_1e_12"], f"Écart détecté: {eq}")
         self.assertLess(eq["max_abs_diff_tlog_canonique"], 1e-12)
@@ -241,6 +256,69 @@ class TestMonolitheBridgeNonRegression(unittest.TestCase):
         self.assertIn("classes", anc)
         self.assertIn("C1", anc["classes"])
         self.assertIn("C4", anc["classes"])
+
+
+class TestOption1NonlinearBenchmarkAndOption2Survival3D(unittest.TestCase):
+    def test_voletA5_all_10_tasks_and_isospectral_positive_control(self):
+        df = pd.read_csv(ROOT / "results" / "voletA5_banc_nonlineaire_4bras_complet.csv")
+        self.assertEqual(len(df), 10)
+        bidmc = df[df["tache"] == "A5a_IsoSpectral_BIDMC_12paires_vs_IAAFT"].iloc[0]
+        self.assertLess(bidmc["auc_arm1_lineaires"], 0.65)
+        self.assertGreater(bidmc["auc_comb_Lin_plus_Monolithe"], 0.85)
+        self.assertLess(bidmc["p_LinMono_vs_Lin"], 0.01)
+        chf = df[df["tache"] == "A5b_Cardiac_CHF_vs_NSR"].iloc[0]
+        self.assertGreater(chf["auc_arm4_Monolithe_canonique"], 0.70)
+        self.assertGreater(chf["delta_LinMono_minus_Lin"], 0.05)
+
+    def test_voletA5_direct_monolithe_anchors_match_ancres_classes_base(self):
+        from tlog_monolithe_bridge import load_monolithe_module
+        mono = load_monolithe_module(ROOT / "monolithe" / "Monolithe_2_17_0_Theoreme_Tlog.py")
+        df_s = pd.read_csv(ROOT / "data" / "raw_physionet_bidmc" / "bidmc_01_Signals_12.5Hz.csv")
+        df_s.columns = [c.strip() for c in df_s.columns]
+        seg = df_s["PLETH"].dropna().to_numpy(float)[200:450]
+        anc = mono.ancres_classes_base(seg)["classes"]
+        self.assertAlmostEqual(float(mono.c1_confinement(seg)["moins_log_ratio_ecart_type"]), float(anc["C1"]["champs"]["moins_log_ratio_ecart_type"]), places=12)
+        self.assertAlmostEqual(float(mono.higuchi_fd(seg)), float(anc["C2"]["champs"]["Higuchi"]), places=12)
+        self.assertAlmostEqual(float(mono.permutation_entropy(seg)), float(anc["C2"]["champs"]["PermutationEntropy"]), places=12)
+        self.assertAlmostEqual(float(mono.two_nn_series(seg)), float(anc["C3"]["champs"]["TwoNN"]), places=12)
+        self.assertAlmostEqual(float(mono.c4_ralentissement(seg)["lag1"]), float(anc["C4"]["champs"]["lag1"]), places=12)
+        self.assertAlmostEqual(float(mono.levina_bickel_series(seg)), float(anc["C5"]["champs"]["LevinaBickel"]), places=12)
+        self.assertAlmostEqual(float(mono.sample_entropy(seg)), float(anc["C6"]["champs"]["SampleEn"]), places=12)
+
+    def test_voletC2_monolithe_survie_4cancers_tcga_complete(self):
+        df = pd.read_csv(ROOT / "results" / "voletC2_monolithe_survie_4cancers_tcga.csv")
+        self.assertEqual(len(df), 12)
+        self.assertTrue(df["monolithe_qualifie"].all())
+        self.assertTrue((df["cox_statut"] == "CALCULE").all())
+        total_n = int(df.drop_duplicates("cohort")["n_patients"].sum())
+        self.assertEqual(total_n, 755)
+
+        paad = df[(df["cohort"] == "PAAD_PDAC") & (df["stratification"] == "INHBA_high_vs_low")].iloc[0]
+        self.assertLess(paad["cox_p_inhba_z"], 0.05)
+        self.assertGreater(paad["cox_hr_inhba_z"], 1.2)
+
+        meso_mtap = df[(df["cohort"] == "MESO") & (df["stratification"] == "MTAP_homdel_vs_WT")].iloc[0]
+        self.assertLess(meso_mtap["logrank_p_asymp"], 0.001)
+        self.assertLess(meso_mtap["cox_p_inhba_z"], 0.001)
+        self.assertLess(meso_mtap["cox_p_mtap_homdel"], 0.01)
+
+        blca = df[(df["cohort"] == "BLCA") & (df["stratification"] == "INHBA_high_vs_low")].iloc[0]
+        self.assertLess(blca["cox_p_inhba_z"], 0.01)
+
+        gbm = df[(df["cohort"] == "GBM") & (df["stratification"] == "MTAP_homdel_vs_WT")].iloc[0]
+        self.assertGreater(gbm["cox_p_inhba_z"], 0.2)
+        self.assertGreater(gbm["cox_p_mtap_homdel"], 0.2)
+
+    def test_pdb_3d_structural_audit_prmt5_wdr77(self):
+        d = json.loads((ROOT / "data" / "biomed_evidence" / "pdb_prmt5_wdr77_structural_audit.json").read_text(encoding="utf-8"))
+        ids = {s["pdb_id"]: s for s in d["structures"]}
+        self.assertIn("9ZL4", ids)
+        self.assertIn("8VEY", ids)
+        for pid in ("9ZL4", "8VEY"):
+            dist = ids[pid]["distances_angstrom"]
+            self.assertLess(dist["mta_to_inhibitor_min"], 4.0)
+            self.assertGreater(dist["inhibitor_to_wdr77_min"], 40.0)
+            self.assertGreater(dist["prmt5_to_wdr77_atom_contacts_le_4A"], 250)
 
 
 if __name__ == "__main__":
