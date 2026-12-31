@@ -48,4 +48,25 @@ def cusum_max_stat(x: np.ndarray) -> float:
     cs = np.cumsum(z) / math.sqrt(len(x))
     return float(np.max(np.abs(cs)))
 
-# ... remaining functions in full local package
+
+def stationarity_guard(x: np.ndarray) -> Dict[str, Any]:
+    """Garde de stationnarité simple (dérive linéaire R² et ratio de variance 2e/1re moitié)."""
+    x = np.asarray(x, dtype=float)
+    n = len(x)
+    t = np.arange(n, dtype=float)
+    slope, intercept, r_val, _, _ = stats.linregress(t, x)
+    r2_trend = float(r_val ** 2)
+    mid = n // 2
+    v1 = float(np.var(x[:mid]) + 1e-12)
+    v2 = float(np.var(x[mid:]) + 1e-12)
+    var_ratio = float(v2 / v1)
+    is_nonstat = bool(r2_trend > 0.25 or var_ratio > 2.5 or var_ratio < 0.4)
+    return {
+        "trend_r2": r2_trend,
+        "half_var_ratio": var_ratio,
+        "non_stationary_flag": is_nonstat,
+    }
+
+# Full module (IAAFT, tlog_features_6, evaluate_c7_c8_loo, auc_mann_whitney)
+# is available in the local verified ZIP package.
+print("tlog_longitudinal core + stationarity guard loaded")
