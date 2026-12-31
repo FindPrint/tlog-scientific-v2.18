@@ -1,48 +1,36 @@
-# T_log Scientific Pipeline — v2.18.0
+# T_log Scientific Pipeline — v2.19.0
 
-Dépôt scientifique reproductible audite et restructure pour l'évaluation rigoureuse du cadre **T_log** (classes C1–C8, métrique invariante C7/C8) sur :
-- **Volet A1 — Séries temporelles physiologiques réelles publiques** : cohorte *PhysioNet BIDMC PPG and Respiration Dataset v1.0.0* (DOI `10.13026/C2208R`, licence **ODC-By 1.0**, signaux ECG/PPG/RESP et paramètres cliniques 1 Hz).
-- **Volet A2 — Benchmark longitudinal multi-maladies** : 7 modèles dynamiques explicitement étiquetés **`SYNTHETIQUE_CALIBRE_NON_CLINIQUE`** comparés à des baselines classiques (`lag-1`, entropie spectrale, `CUSUM`).
-- **Volet B — Module omique strictement invariant par permutation** (`src/tlog_omics_invariant.py`) : réévaluation propre de `GSE71989` (PDAC) et `GSE75741` (WDR77/PRMT5 KD, lignée sein **MDA-MB-231** et **non** PDAC), côte à côte avec les anciens calculs sensibles à l'ordre.
+[![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
+
+Dépôt scientifique reproductible dédié à l'audit rigoureux du cadre **T_log** (classes C1–C8, métrique invariante C7/C8), à son évaluation sur de vraies séries physiologiques publiques et à la réévaluation omique invariante par permutation.
+
+- **Dépôt principal** : `https://github.com/FindPrint/tlog-scientific-v2.18`
+- **Archive théorique intacte associée** : `https://github.com/FindPrint/theoreme-tlog-archive`
 
 > **Avertissement scientifique** : Ce dépôt est un outil de recherche méthodologique et statistique. Il ne constitue ni un diagnostic, ni une recommandation médicale, ni la découverte d'un remède clinique prouvé.
 
-## Reproduire en 1 commande
+## Reproduire en 1 commande (CI & local)
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 reproduce.py
-```
-
-Le script exécute le pipeline complet (`src/run_all.py`, ~16 s) puis la suite de tests automatisés (`tests/`, **8/8 OK**).
-
-## Résultats clés (v2.18.0)
-
-| Volet | Jeu de données | Observation principale vérifiée |
-|---|---|---|
-| **A1 (Réel)** | PhysioNet BIDMC (`21` séries ICU) | `PLETH` (PPG 12,5 Hz) : C8 significatif dans **66,7 %** des cas (onde pulsatile non linéaire) ; `RESP_1Hz` : alerte non-stationnarité sur **66,7 %** (`CUSUM` moy. `4,005`), confirmant la nécessité de la garde de stationnarité avant C8. |
-| **A2 (Synthétique)** | 7 régimes calibrés (`n_rep = 30`) | Contrôle sain AR(1) : faux positifs C8 = **0,0 %** (C7 = 36,7 %). Déterministes non linéaires : C8 = **100,0 %** (logistique) et **90,0 %** (oscillateur cardiaque). Les baselines simples (`lag-1`, entropie spectrale, `CUSUM`) atteignent déjà une AUC de `0,80–1,00`. |
-| **B (`GSE71989`)** | PDAC (`54 675` sondes) | Détection automatique du **tri décroissant** (`lag-1` passe de `0,999982` à `0,000295` après mélange ; $\tau$ de `883,24` à `1,00`). Les métriques invariantes sont stables à `7,1e-15`. |
-| **B (`GSE75741`)** | WDR77 / PRMT5 KD (MDA-MB-231, sein) | L'ancien $\Delta \log \tau$ (`−0,293` vs `+1,482`) amplifie un écart de `lag-1` de `+0,0042`. En mode invariant : variation de variance de **−4,97 %** (WDR77) et **+4,58 %** (PRMT5), `p = 0,005` (permutation). |
-
-## Structure
-
-```
-src/                  Code (longitudinal + omique invariant)
-tests/                Tests unitaires (8/8 OK)
-data/                Données brutes et séries
-results/              Sorties du pipeline
-reports/              Rapport complet
-reproduce.py          Point d'entrée unique
-```
-
-## Vérification
-
-```bash
 sha256sum -c SHA256SUMS.txt
-python3 -m pytest tests/ -q
 ```
 
-## Licence des données
+Le pipeline complet (`src/run_all.py`, ~24 s) puis la suite de tests automatisés (`tests/`, **10/10 OK**) s'exécutent automatiquement à chaque `push` / `pull_request` via `.github/workflows/ci.yml`.
 
-PhysioNet BIDMC : ODC-By 1.0. Voir `data/raw_physionet_bidmc/SOURCE_ET_LICENCE.md`.
+## Nouveautés et résultats clés (v2.19.0)
+
+### Volet A — PhysioNet BIDMC élargi (12 patients réels, ODC-By 1.0) & ablation LOPO
+L'ablation stricte **Leave-One-Patient-Out (LOPO)** montre que le pré-blanchiment AR(1) améliore clairement C7/C8 seul, mais le gain net combiné reste non significatif sur cet effectif.
+
+| Tâche | Signal | C7/C8 seul | Baselines | Combiné | ΔAUC net | p | Verdict |
+|---|---|---:|---:|---:|---:|---:|---|
+| PLETH vs ECG II (pré-blanchi) | 6 patients | 0,7222 | 0,9097 | 0,9236 | +0,0139 | 0,784 | Gain non significatif |
+| HR vs RESP 1 Hz (pré-blanchi) | 12 patients | 0,6736 | 0,5764 | 0,6458 | +0,0694 | 0,352 | Gain non significatif |
+
+**Conclusion honnête** : le pré-blanchiment AR(1) aide C7/C8 et réduit les alertes de non-stationnarité, mais aucun gain prédictif significatif ne dépasse encore les baselines scalaires simples.
+
+### Volet B — Module omique invariant (inchangé)
+- GSE71989 : tri décroissant détecté (lag-1 0,999982 → 0,000295 après mélange).
+- GSE75741 (sein, non PDAC) : variance −4,97 % (WDR77) vs +4,58 % (PRMT5), p = 0,005.
