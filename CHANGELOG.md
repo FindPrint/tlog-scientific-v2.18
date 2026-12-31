@@ -1,5 +1,15 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.22.0] — 2026-12-31 (Release publiable : FDR Benjamini-Hochberg, réplications externes N=83 + CPTAC-3 N=134, refonte README & Zenodo)
+### Ajouté
+- **Correction de tests multiples Benjamini-Hochberg (FDR / $q_{\text{BH}}$)** :
+  - `Volet A5` (`m = 10` tâches découverte) : `A5a BIDMC vs IAAFT` survit à FDR < 0,05 ($q_{\text{BH}} = 0.0200$) ; `A5b CHF vs NSR` ($N = 10$) se place à la frontière ($p = 0.0160$, $q_{\text{BH}} = 0.0533$).
+  - `Volet C2` (`m = 12` log-ranks TCGA + `m = 4` modèles Cox indépendants) : `inhba_z` survit à FDR < 0,02 dans **MESO** ($q = 0.00096$), **BLCA** ($q = 0.00982$) et **PAAD/PDAC** ($q = 0.01832$), contrôle négatif **GBM** ($q = 0.524$) ; dans **MESO**, les 3 log-ranks tiennent à $q \le 0.0051$ et Cox `mtap_homdel` à $q = 0.0278$.
+- **Réplication cardiologique externe `Volet A5d` (`PhysioNet chf2db` 29 CHF + `nsr2db` 54 NSR = `83` patients réels)** : le Monolithe seul généralise (`0.7378 → 0.7433`) et bat nettement `SampleEn+PermEn` (`0.4138`, $p = 0.0020$), mais ne bat pas les baselines HRV linéaires sur `N = 83` (`0.7765`, $p = 0.256$). Total des sujets humains en séries temporelles : **`174`**.
+- **Réplication PDAC externe `CPTAC-3 Cell 2021` (`paad_cptac_2021`, `N = 134`, `76` décès, `43.3 %` censurés)** via `Monolithe 2.17.0 --survie` + **méta-analyse PDAC combinée (`N = 304`)** : direction concordante (`HR = 1.134`, non significatif isolément $p = 0.2794$), et méta-analyse à effets fixes significative (**`HR = 1.233 [1.045; 1.455]`, $p = 0.0131$**, $p_{\text{het}} = 0.297$). Total survie clinique : **`889` patients**.
+- **Refonte complète du `README.md`** pour lisibilité humaine en 10 secondes (accroche courte, Livre Blanc mis en avant, guide « Pour commencer », tableau synthétique visuel avec $p$ et $q_{\text{BH}}$, diagramme Mermaid, mise en garde LOO AUC < 0,5) + **`.zenodo.json`** pour archivage DOI.
+- **Suite étendue à 29 tests automatisés** vérifiant FDR BH, réplications externes `A5d` (`N = 83`) et `CPTAC-3` (`N = 134`) et méta-analyse PDAC.
+
 ## [2.21.0] — 2026-12-31 (Livre Blanc « Rien Caché » : Option 1 Banc non linéaire 4 bras + Option 2 Survie Monolithe `--survie` & Structure 3D PDB)
 ### Ajouté
 - **Livre Blanc transparent complet (`LIVRE_BLANC_TLOG_v2.21.0.md`)** : synthèse intégrale sans omission de toute la trajectoire v2.15 → v2.21.0, résultats positifs, négatifs, limites statistiques (biais d'anti-corrélation LOO sur petit N) et séparation épistémique en 3 niveaux.

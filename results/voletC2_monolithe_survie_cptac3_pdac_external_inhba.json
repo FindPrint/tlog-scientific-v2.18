@@ -1,0 +1,2131 @@
+{
+  "version": "2.17.0-universel-propre-theoreme-tlog",
+  "route": "--survie",
+  "statut": "SURVIE_DESCRIPTIVE_NON_CERTIFIEE",
+  "certification": "NON_CERTIFIE",
+  "diagnostic": null,
+  "verdict_regime": null,
+  "prediction": "NON_DEMONTREE",
+  "prediction_raison": "aucune porte hors echantillon a domaine nomme dans cette route",
+  "qualification": {
+    "qualifie": true,
+    "n": 134,
+    "evenements": 76,
+    "censures_droite": 58,
+    "taux_censure": 0.43283582089552236,
+    "durees_zero": 0,
+    "doublons_lignes_exactes_declares": 0,
+    "doublons_individus": "verifies_par_id_aucun",
+    "modalites_groupe": [
+      "INHBA_high",
+      "INHBA_low"
+    ],
+    "censure": "a_droite_explicite_evenement_0",
+    "hypothese_censure_independante": "declaree_non_verifiable_par_la_route",
+    "hors_perimetre": [
+      "censure_gauche_intervalle",
+      "risques_concurrents",
+      "entree_tardive",
+      "evenements_recurrents"
+    ]
+  },
+  "alpha_intervalles": 0.05,
+  "kaplan_meier_global": {
+    "table": [
+      {
+        "temps": 0.0329,
+        "a_risque": 134,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9925373134328358,
+        "ic_bas": 0.9482121100354673,
+        "ic_haut": 0.9989453991249124,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 0.2628,
+        "a_risque": 131,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9849606927196081,
+        "ic_bas": 0.9412032835649801,
+        "ic_haut": 0.9962176569142708,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 0.3614,
+        "a_risque": 130,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9773840720063803,
+        "ic_bas": 0.9315231879870438,
+        "ic_haut": 0.9926499882339027,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 0.6571,
+        "a_risque": 129,
+        "evenements": 2,
+        "censures": 0,
+        "survie": 0.9622308305799248,
+        "ic_bas": 0.911640296544126,
+        "ic_haut": 0.9841043048294273,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 1.2813,
+        "a_risque": 126,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9545940779562746,
+        "ic_bas": 0.9017210854667134,
+        "ic_haut": 0.979342738214944,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 1.9055,
+        "a_risque": 125,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9469573253326244,
+        "ic_bas": 0.8919522488813841,
+        "ic_haut": 0.9743565927206786,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 2.2341,
+        "a_risque": 124,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9393205727089743,
+        "ic_bas": 0.8823219855681889,
+        "ic_haut": 0.9691858368287876,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 2.2998,
+        "a_risque": 123,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.931683820085324,
+        "ic_bas": 0.8728169794656688,
+        "ic_haut": 0.9638593481289541,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 2.9569,
+        "a_risque": 121,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9239839538036272,
+        "ic_bas": 0.863312155971579,
+        "ic_haut": 0.9583645842870131,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 3.5483,
+        "a_risque": 120,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9162840875219304,
+        "ic_bas": 0.8539166552022932,
+        "ic_haut": 0.9527502590479032,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 3.8768,
+        "a_risque": 119,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.9085842212402335,
+        "ic_bas": 0.844619433328259,
+        "ic_haut": 0.947030026623677,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 4.0082,
+        "a_risque": 118,
+        "evenements": 3,
+        "censures": 0,
+        "survie": 0.8854846223951428,
+        "ic_bas": 0.8172321206630679,
+        "ic_haut": 0.9293349929039938,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 4.6653,
+        "a_risque": 115,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.877784756113446,
+        "ic_bas": 0.808248840545313,
+        "ic_haut": 0.9232841422589051,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 6.1109,
+        "a_risque": 114,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.870084889831749,
+        "ic_bas": 0.7993296095919524,
+        "ic_haut": 0.9171669807673211,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 6.2423,
+        "a_risque": 113,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.8623850235500521,
+        "ic_bas": 0.7904701428750441,
+        "ic_haut": 0.9109882283244934,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 6.2752,
+        "a_risque": 112,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.8546851572683553,
+        "ic_bas": 0.7816666819293929,
+        "ic_haut": 0.9047519884815446,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 6.4394,
+        "a_risque": 111,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.8469852909866583,
+        "ic_bas": 0.7729159102817988,
+        "ic_haut": 0.8984618552558526,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 6.9322,
+        "a_risque": 110,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.8392854247049615,
+        "ic_bas": 0.7642148854752484,
+        "ic_haut": 0.8921209971094551,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 7.3922,
+        "a_risque": 109,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.8315855584232646,
+        "ic_bas": 0.7555609838838565,
+        "ic_haut": 0.8857322238020682,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 7.885,
+        "a_risque": 108,
+        "evenements": 1,
+        "censures": 1,
+        "survie": 0.8238856921415677,
+        "ic_bas": 0.7469518555376615,
+        "ic_haut": 0.8792980402103174,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 7.9836,
+        "a_risque": 106,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.8161131856119302,
+        "ic_bas": 0.7382829424941982,
+        "ic_haut": 0.8727709563903325,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 8.0821,
+        "a_risque": 105,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.8083406790822928,
+        "ic_bas": 0.7296570771599101,
+        "ic_haut": 0.8662016034797418,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 8.1807,
+        "a_risque": 104,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.8005681725526553,
+        "ic_bas": 0.7210723242607002,
+        "ic_haut": 0.8595918727662721,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.0678,
+        "a_risque": 99,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7924816253551538,
+        "ic_bas": 0.7120916141048117,
+        "ic_haut": 0.8527251293526154,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.1663,
+        "a_risque": 98,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7843950781576522,
+        "ic_bas": 0.703157822843351,
+        "ic_haut": 0.8458166537169809,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.3634,
+        "a_risque": 97,
+        "evenements": 2,
+        "censures": 0,
+        "survie": 0.768221983762649,
+        "ic_bas": 0.6854224410309278,
+        "ic_haut": 0.8318810637893043,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.4292,
+        "a_risque": 95,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7601354365651475,
+        "ic_bas": 0.6766171067220036,
+        "ic_haut": 0.8248568693035634,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.462,
+        "a_risque": 94,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7520488893676459,
+        "ic_bas": 0.6678511485323068,
+        "ic_haut": 0.8177968142439984,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.5277,
+        "a_risque": 93,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7439623421701443,
+        "ic_bas": 0.6591231124071933,
+        "ic_haut": 0.8107020673928536,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.6591,
+        "a_risque": 92,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7358757949726428,
+        "ic_bas": 0.6504316761473297,
+        "ic_haut": 0.803573702527897,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.8563,
+        "a_risque": 91,
+        "evenements": 1,
+        "censures": 1,
+        "survie": 0.7277892477751412,
+        "ic_bas": 0.6417756344281691,
+        "ic_haut": 0.7964127078648877,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 9.9548,
+        "a_risque": 89,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7196118404967689,
+        "ic_bas": 0.6330350592690868,
+        "ic_haut": 0.7891532975204039,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 10.0205,
+        "a_risque": 88,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7114344332183965,
+        "ic_bas": 0.624329716167703,
+        "ic_haut": 0.7818619122491258,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 10.2177,
+        "a_risque": 87,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.7032570259400241,
+        "ic_bas": 0.6156585669213517,
+        "ic_haut": 0.7745393716290381,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 10.6119,
+        "a_risque": 84,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6948849184883572,
+        "ic_bas": 0.6067690937521485,
+        "ic_haut": 0.7670420717540947,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 11.0062,
+        "a_risque": 82,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6864107121653285,
+        "ic_bas": 0.5977840588364782,
+        "ic_haut": 0.7594371857434952,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 11.3018,
+        "a_risque": 81,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6779365058422997,
+        "ic_bas": 0.5888365292444315,
+        "ic_haut": 0.7517997780522211,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 11.4333,
+        "a_risque": 80,
+        "evenements": 2,
+        "censures": 0,
+        "survie": 0.6609880931962422,
+        "ic_bas": 0.5710498955556541,
+        "ic_haut": 0.7364302195903678,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 11.7618,
+        "a_risque": 77,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6524038322456417,
+        "ic_bas": 0.5620694120236228,
+        "ic_haut": 0.7286165261858176,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 12.1889,
+        "a_risque": 72,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6433426679088967,
+        "ic_bas": 0.5525165819115747,
+        "ic_haut": 0.720415909198322,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 12.3532,
+        "a_risque": 71,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6342815035721517,
+        "ic_bas": 0.5430090007928601,
+        "ic_haut": 0.7121785600081086,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 13.076,
+        "a_risque": 69,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6250890180131351,
+        "ic_bas": 0.5333780473025163,
+        "ic_haut": 0.7038075417613209,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 13.1417,
+        "a_risque": 67,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6157593311771181,
+        "ic_bas": 0.5236182157949488,
+        "ic_haut": 0.6952974359176173,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 13.2402,
+        "a_risque": 66,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.6064296443411011,
+        "ic_bas": 0.5139060646161215,
+        "ic_haut": 0.6867489804134481,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 13.8645,
+        "a_risque": 65,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.5970999575050843,
+        "ic_bas": 0.5042403759478138,
+        "ic_haut": 0.678162833024244,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 13.963,
+        "a_risque": 64,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.5877702706690673,
+        "ic_bas": 0.49462004909276314,
+        "ic_haut": 0.6695395888683916,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 14.1273,
+        "a_risque": 62,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.5782901050131146,
+        "ic_bas": 0.4848561787493644,
+        "ic_haut": 0.6607661955387009,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 14.2916,
+        "a_risque": 61,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.568809939357162,
+        "ic_bas": 0.47513902835406235,
+        "ic_haut": 0.6519546929407691,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 14.9158,
+        "a_risque": 60,
+        "evenements": 1,
+        "censures": 1,
+        "survie": 0.5593297737012092,
+        "ic_bas": 0.4654676560417428,
+        "ic_haut": 0.6431055682525325,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 15.0144,
+        "a_risque": 58,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.5496861569132573,
+        "ic_bas": 0.45563951798566404,
+        "ic_haut": 0.6340948474213943,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 15.0472,
+        "a_risque": 57,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.5400425401253054,
+        "ic_bas": 0.4458590670181502,
+        "ic_haut": 0.6250450810986445,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 15.1129,
+        "a_risque": 56,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.5303989233373535,
+        "ic_bas": 0.4361255005960314,
+        "ic_haut": 0.6159566542557906,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 15.4086,
+        "a_risque": 54,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.5205767210533284,
+        "ic_bas": 0.42622019142846057,
+        "ic_haut": 0.6066930163093944,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 19.5154,
+        "a_risque": 50,
+        "evenements": 1,
+        "censures": 1,
+        "survie": 0.5101651866322618,
+        "ic_bas": 0.41563990883798546,
+        "ic_haut": 0.5969428945034124,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 19.6797,
+        "a_risque": 48,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.4995367452440897,
+        "ic_bas": 0.4048540932829282,
+        "ic_haut": 0.586981305451479,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 19.7782,
+        "a_risque": 47,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.48890830385591755,
+        "ic_bas": 0.3941357630393331,
+        "ic_haut": 0.5769669865500002,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 20.0411,
+        "a_risque": 45,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.4780436748813416,
+        "ic_bas": 0.38319347636028506,
+        "ic_haut": 0.5667236526901969,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 20.7639,
+        "a_risque": 43,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.4669263801166592,
+        "ic_bas": 0.3720122642792385,
+        "ic_haut": 0.5562360596869811,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 23.0308,
+        "a_risque": 33,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.45277709587069986,
+        "ic_bas": 0.3570197949167569,
+        "ic_haut": 0.5435888915381619,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 23.4908,
+        "a_risque": 31,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.4381713831006773,
+        "ic_bas": 0.34162801009017824,
+        "ic_haut": 0.5305013872053147,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 23.7536,
+        "a_risque": 29,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.42306202506272295,
+        "ic_bas": 0.32579512818644285,
+        "ic_haut": 0.5169316753724051,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 24.115,
+        "a_risque": 26,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.40679040871415667,
+        "ic_bas": 0.3086664926647612,
+        "ic_haut": 0.5024590553200907,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 24.4107,
+        "a_risque": 24,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.3898408083510668,
+        "ic_bas": 0.29095504016649765,
+        "ic_haut": 0.4873466289492675,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 25.0021,
+        "a_risque": 22,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.3721207716078365,
+        "ic_bas": 0.27258285344838323,
+        "ic_haut": 0.4715149209315336,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 26.1191,
+        "a_risque": 18,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.35144739540740116,
+        "ic_bas": 0.25064535418639095,
+        "ic_haut": 0.4537324157322827,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 26.6119,
+        "a_risque": 17,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.3307740192069658,
+        "ic_bas": 0.22942482010406162,
+        "ic_haut": 0.43544714986870847,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 29.6016,
+        "a_risque": 12,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.3032095176063853,
+        "ic_bas": 0.19940419287683459,
+        "ic_haut": 0.41347084095121717,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 29.963,
+        "a_risque": 11,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.2756450160058048,
+        "ic_bas": 0.1712977244336151,
+        "ic_haut": 0.3901619182120685,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 32.8871,
+        "a_risque": 10,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.24808051440522436,
+        "ic_bas": 0.14494282030374617,
+        "ic_haut": 0.36563391749117186,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "temps": 33.0513,
+        "a_risque": 9,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.22051601280464386,
+        "ic_bas": 0.12025082568614791,
+        "ic_haut": 0.3399381130125371,
+        "queue_fragile_moins_10_a_risque": true
+      },
+      {
+        "temps": 34.0041,
+        "a_risque": 8,
+        "evenements": 1,
+        "censures": 0,
+        "survie": 0.19295151120406337,
+        "ic_bas": 0.09719349428074076,
+        "ic_haut": 0.3130767898478858,
+        "queue_fragile_moins_10_a_risque": true
+      }
+    ],
+    "mediane": 19.6797,
+    "mediane_statut": "atteinte",
+    "jalons_quantiles_evenement": [
+      {
+        "quantile_durees_evenement": 0.25,
+        "temps": 6.39835,
+        "survie": 0.8546851572683553,
+        "a_risque": 111,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "quantile_durees_evenement": 0.5,
+        "temps": 10.4148,
+        "survie": 0.7032570259400241,
+        "a_risque": 84,
+        "queue_fragile_moins_10_a_risque": false
+      },
+      {
+        "quantile_durees_evenement": 0.75,
+        "temps": 15.186824999999999,
+        "survie": 0.5303989233373535,
+        "a_risque": 55,
+        "queue_fragile_moins_10_a_risque": false
+      }
+    ],
+    "n": 134,
+    "evenements": 76,
+    "censures": 58,
+    "suivi_max": 44.8131
+  },
+  "rmst": {
+    "tau": 34.0041,
+    "tau_source": "plus_grand_temps_evenement_observe",
+    "valeur": 19.583208387214555
+  },
+  "baseline_exponentielle_constante": {
+    "hazard": 0.03679710271233381,
+    "lecture": "evenements_par_personne_temps, baseline simple, pas un modele retenu"
+  },
+  "par_groupe": {
+    "INHBA_high": {
+      "n": 67,
+      "evenements": 41,
+      "petit_groupe_anti_bord": false,
+      "seuil_anti_bord_n": 10,
+      "kaplan_meier": {
+        "table": [
+          {
+            "temps": 0.0329,
+            "a_risque": 67,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9850746268656716,
+            "ic_bas": 0.8987440984128595,
+            "ic_haut": 0.9978839930758833,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 0.3614,
+            "a_risque": 65,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9699196326061997,
+            "ic_bas": 0.8850227507102735,
+            "ic_haut": 0.9923919271714396,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 0.6571,
+            "a_risque": 64,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9547646383467279,
+            "ic_bas": 0.8662706400229162,
+            "ic_haut": 0.9851844437832298,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 1.2813,
+            "a_risque": 63,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.939609644087256,
+            "ic_bas": 0.8470361023409798,
+            "ic_haut": 0.9768983771897348,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 1.9055,
+            "a_risque": 62,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9244546498277841,
+            "ic_bas": 0.8279663755484169,
+            "ic_haut": 0.9678436878374196,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 2.2341,
+            "a_risque": 61,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9092996555683123,
+            "ic_bas": 0.8091906731931062,
+            "ic_haut": 0.958199513640235,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 2.2998,
+            "a_risque": 60,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8941446613088404,
+            "ic_bas": 0.7907236774633051,
+            "ic_haut": 0.9480807599451251,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 2.9569,
+            "a_risque": 59,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8789896670493685,
+            "ic_bas": 0.7725503126440852,
+            "ic_haut": 0.9375664819457673,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 3.8768,
+            "a_risque": 58,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8638346727898967,
+            "ic_bas": 0.7546486183171468,
+            "ic_haut": 0.926713880908624,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 4.0082,
+            "a_risque": 57,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8486796785304248,
+            "ic_bas": 0.7369966284634656,
+            "ic_haut": 0.9155659457402542,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 4.6653,
+            "a_risque": 56,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8335246842709529,
+            "ic_bas": 0.7195743982944157,
+            "ic_haut": 0.9041559519292146,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 6.1109,
+            "a_risque": 55,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8183696900114811,
+            "ic_bas": 0.7023644311733197,
+            "ic_haut": 0.8925102692386511,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 6.4394,
+            "a_risque": 54,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8032146957520092,
+            "ic_bas": 0.6853515728510352,
+            "ic_haut": 0.880650197242019,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 7.9836,
+            "a_risque": 52,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.7877682592952397,
+            "ic_bas": 0.6680776039364218,
+            "ic_haut": 0.8684155688378393,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 8.1807,
+            "a_risque": 51,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.7723218228384703,
+            "ic_bas": 0.6509993593807466,
+            "ic_haut": 0.855989245941147,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.4292,
+            "a_risque": 48,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.7562317848626688,
+            "ic_bas": 0.6331467776948628,
+            "ic_haut": 0.84298311467316,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.462,
+            "a_risque": 47,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.7401417468868674,
+            "ic_bas": 0.6155121946226151,
+            "ic_haut": 0.8297894399015391,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.6591,
+            "a_risque": 46,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.724051708911066,
+            "ic_bas": 0.5980799161789143,
+            "ic_haut": 0.816419149617843,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.8563,
+            "a_risque": 45,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.7079616709352645,
+            "ic_bas": 0.5808369895728086,
+            "ic_haut": 0.8028815546829415,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 10.0205,
+            "a_risque": 44,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6918716329594631,
+            "ic_bas": 0.5637726239947782,
+            "ic_haut": 0.7891846267582674,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 10.2177,
+            "a_risque": 43,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6757815949836616,
+            "ic_bas": 0.5468777666908732,
+            "ic_haut": 0.7753352136457066,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 11.4333,
+            "a_risque": 41,
+            "evenements": 2,
+            "censures": 0,
+            "survie": 0.6428166391308001,
+            "ic_bas": 0.5125197856401618,
+            "ic_haut": 0.7466630758507908,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 11.7618,
+            "a_risque": 39,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6263341612043694,
+            "ic_bas": 0.4955980899165175,
+            "ic_haut": 0.7321039245228693,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 12.3532,
+            "a_risque": 37,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6094062109015486,
+            "ic_bas": 0.47825151498661267,
+            "ic_haut": 0.7170951870598176,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 13.2402,
+            "a_risque": 35,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.59199460487579,
+            "ic_bas": 0.4604485783102871,
+            "ic_haut": 0.7016034780092673,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 13.8645,
+            "a_risque": 34,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.5745829988500315,
+            "ic_bas": 0.4428456140808864,
+            "ic_haut": 0.6859503092113959,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 13.963,
+            "a_risque": 33,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.557171392824273,
+            "ic_bas": 0.42543577321337095,
+            "ic_haut": 0.6701389822252944,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 15.4086,
+            "a_risque": 30,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.5385990130634639,
+            "ic_bas": 0.40671911294648033,
+            "ic_haut": 0.6533703976919402,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 19.5154,
+            "a_risque": 27,
+            "evenements": 1,
+            "censures": 1,
+            "survie": 0.5186509014685209,
+            "ic_bas": 0.38645624492947683,
+            "ic_haut": 0.6354905555547774,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 19.7782,
+            "a_risque": 25,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.49790486540978,
+            "ic_bas": 0.3654783898811445,
+            "ic_haut": 0.6168507301948141,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 20.0411,
+            "a_risque": 23,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.47625682778326783,
+            "ic_bas": 0.3436994813303057,
+            "ic_haut": 0.5973603643599575,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 20.7639,
+            "a_risque": 22,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.4546087901567557,
+            "ic_bas": 0.3223551679343893,
+            "ic_haut": 0.5775670009968876,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 23.0308,
+            "a_risque": 17,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.427867096618123,
+            "ic_bas": 0.2947054947489077,
+            "ic_haut": 0.5543934525317388,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 23.4908,
+            "a_risque": 16,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.4011254030794903,
+            "ic_bas": 0.2680264508429525,
+            "ic_haut": 0.5305948990840752,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 24.115,
+            "a_risque": 13,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.37026960284260646,
+            "ic_bas": 0.23683845955949348,
+            "ic_haut": 0.5039392478737578,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 25.0021,
+            "a_risque": 12,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.33941380260572257,
+            "ic_bas": 0.20719519015427584,
+            "ic_haut": 0.4762880972903529,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 26.1191,
+            "a_risque": 10,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.3054724223451503,
+            "ic_bas": 0.175172484453765,
+            "ic_haut": 0.44604929018168965,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 26.6119,
+            "a_risque": 9,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.27153104208457807,
+            "ic_bas": 0.14521264809124373,
+            "ic_haut": 0.4144457510392026,
+            "queue_fragile_moins_10_a_risque": true
+          },
+          {
+            "temps": 29.963,
+            "a_risque": 5,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.21722483366766246,
+            "ic_bas": 0.093193407384206,
+            "ic_haut": 0.37443124815108003,
+            "queue_fragile_moins_10_a_risque": true
+          },
+          {
+            "temps": 34.0041,
+            "a_risque": 4,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.16291862525074685,
+            "ic_bas": 0.052540128236222096,
+            "ic_haut": 0.3270884801851675,
+            "queue_fragile_moins_10_a_risque": true
+          }
+        ],
+        "mediane": 19.7782,
+        "mediane_statut": "atteinte",
+        "jalons_quantiles_evenement": [
+          {
+            "quantile_durees_evenement": 0.25,
+            "temps": 4.6653,
+            "survie": 0.8335246842709529,
+            "a_risque": 56,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "quantile_durees_evenement": 0.5,
+            "temps": 10.2177,
+            "survie": 0.6757815949836616,
+            "a_risque": 43,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "quantile_durees_evenement": 0.75,
+            "temps": 19.7782,
+            "survie": 0.49790486540978,
+            "a_risque": 25,
+            "queue_fragile_moins_10_a_risque": false
+          }
+        ],
+        "n": 67,
+        "evenements": 41,
+        "censures": 26,
+        "suivi_max": 44.8131
+      },
+      "rmst_tau_commun": 18.77857930234344
+    },
+    "INHBA_low": {
+      "n": 67,
+      "evenements": 35,
+      "petit_groupe_anti_bord": false,
+      "seuil_anti_bord_n": 10,
+      "kaplan_meier": {
+        "table": [
+          {
+            "temps": 0.2628,
+            "a_risque": 66,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9848484848484849,
+            "ic_bas": 0.8972803376325351,
+            "ic_haut": 0.9978517223270179,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 0.6571,
+            "a_risque": 65,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9696969696969697,
+            "ic_bas": 0.8842236044378179,
+            "ic_haut": 0.9923340357236573,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 3.5483,
+            "a_risque": 62,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9540566959921799,
+            "ic_bas": 0.8642541141499587,
+            "ic_haut": 0.9849519229367234,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 4.0082,
+            "a_risque": 61,
+            "evenements": 2,
+            "censures": 0,
+            "survie": 0.9227761485826002,
+            "ic_bas": 0.8243131480423995,
+            "ic_haut": 0.9671212268895635,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 6.2423,
+            "a_risque": 59,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.9071358748778103,
+            "ic_bas": 0.8048602330362705,
+            "ic_haut": 0.9571866017375992,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 6.2752,
+            "a_risque": 58,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8914956011730205,
+            "ic_bas": 0.7857632283629067,
+            "ic_haut": 0.9467555404557715,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 6.9322,
+            "a_risque": 57,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8758553274682306,
+            "ic_bas": 0.7669934766259155,
+            "ic_haut": 0.9359107739850338,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 7.3922,
+            "a_risque": 56,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8602150537634408,
+            "ic_bas": 0.7485211296236934,
+            "ic_haut": 0.9247120936628263,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 7.885,
+            "a_risque": 55,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8445747800586509,
+            "ic_bas": 0.7303192359348166,
+            "ic_haut": 0.9132043876522112,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 8.0821,
+            "a_risque": 54,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8289345063538611,
+            "ic_bas": 0.7123644983164944,
+            "ic_haut": 0.9014223669273387,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.0678,
+            "a_risque": 51,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.8126808885822168,
+            "ic_bas": 0.6936505757355862,
+            "ic_haut": 0.8890390429862477,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.1663,
+            "a_risque": 50,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.7964272708105724,
+            "ic_bas": 0.6752096220584868,
+            "ic_haut": 0.8764079718717707,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.3634,
+            "a_risque": 49,
+            "evenements": 2,
+            "censures": 0,
+            "survie": 0.7639200352672837,
+            "ic_bas": 0.6390488771920766,
+            "ic_haut": 0.8504814216037897,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.5277,
+            "a_risque": 47,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.7476664174956393,
+            "ic_bas": 0.6212917206411965,
+            "ic_haut": 0.8372171730189449,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 9.9548,
+            "a_risque": 45,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.7310516082179584,
+            "ic_bas": 0.6032055078017338,
+            "ic_haut": 0.823539982518133,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 10.6119,
+            "a_risque": 43,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.714050408026843,
+            "ic_bas": 0.5847715934405795,
+            "ic_haut": 0.8094319340977262,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 11.0062,
+            "a_risque": 41,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6966345444164322,
+            "ic_bas": 0.5659675432955733,
+            "ic_haut": 0.7948716241193741,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 11.3018,
+            "a_risque": 40,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6792186808060214,
+            "ic_bas": 0.5474007884213234,
+            "ic_haut": 0.7801200481253864,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 12.1889,
+            "a_risque": 35,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6598124327829923,
+            "ic_bas": 0.5262274526349361,
+            "ic_haut": 0.7639224750594578,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 13.076,
+            "a_risque": 34,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6404061847599631,
+            "ic_bas": 0.5054103338168332,
+            "ic_haut": 0.7474802452537211,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 13.1417,
+            "a_risque": 32,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.6203934914862143,
+            "ic_bas": 0.4840712602786767,
+            "ic_haut": 0.7304205929519892,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 14.1273,
+            "a_risque": 30,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.5997137084366738,
+            "ic_bas": 0.462157274150707,
+            "ic_haut": 0.7126915704051151,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 14.2916,
+            "a_risque": 29,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.5790339253871334,
+            "ic_bas": 0.44062888311285525,
+            "ic_haut": 0.6946965476819376,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 14.9158,
+            "a_risque": 28,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.558354142337593,
+            "ic_bas": 0.419462248216824,
+            "ic_haut": 0.676444221354321,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 15.0144,
+            "a_risque": 27,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.5376743592880525,
+            "ic_bas": 0.39863839415066965,
+            "ic_haut": 0.6579413558763063,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 15.0472,
+            "a_risque": 26,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.5169945762385121,
+            "ic_bas": 0.37814233259356816,
+            "ic_haut": 0.6391930379165675,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 15.1129,
+            "a_risque": 25,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.4963147931889716,
+            "ic_bas": 0.3579624202877642,
+            "ic_haut": 0.6202028548192653,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 19.6797,
+            "a_risque": 23,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.4747358891372772,
+            "ic_bas": 0.33695651130763865,
+            "ic_haut": 0.6003623915091538,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 23.7536,
+            "a_risque": 14,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.44082618277032887,
+            "ic_bas": 0.299235103893785,
+            "ic_haut": 0.5734490012772726,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 24.4107,
+            "a_risque": 12,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.4040906675394681,
+            "ic_bas": 0.25965437368077715,
+            "ic_haut": 0.543947635199674,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "temps": 29.6016,
+            "a_risque": 7,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.3463634293195441,
+            "ic_bas": 0.19162840602662767,
+            "ic_haut": 0.5064111729724929,
+            "queue_fragile_moins_10_a_risque": true
+          },
+          {
+            "temps": 32.8871,
+            "a_risque": 6,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.28863619109962013,
+            "ic_bas": 0.13543074332898675,
+            "ic_haut": 0.4619562735641263,
+            "queue_fragile_moins_10_a_risque": true
+          },
+          {
+            "temps": 33.0513,
+            "a_risque": 5,
+            "evenements": 1,
+            "censures": 0,
+            "survie": 0.23090895287969612,
+            "ic_bas": 0.08880293332091324,
+            "ic_haut": 0.4117798637054044,
+            "queue_fragile_moins_10_a_risque": true
+          }
+        ],
+        "mediane": 15.1129,
+        "mediane_statut": "atteinte",
+        "jalons_quantiles_evenement": [
+          {
+            "quantile_durees_evenement": 0.25,
+            "temps": 7.6386,
+            "survie": 0.8602150537634408,
+            "a_risque": 55,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "quantile_durees_evenement": 0.5,
+            "temps": 10.6119,
+            "survie": 0.714050408026843,
+            "a_risque": 43,
+            "queue_fragile_moins_10_a_risque": false
+          },
+          {
+            "quantile_durees_evenement": 0.75,
+            "temps": 14.9651,
+            "survie": 0.558354142337593,
+            "a_risque": 27,
+            "queue_fragile_moins_10_a_risque": false
+          }
+        ],
+        "n": 67,
+        "evenements": 35,
+        "censures": 32,
+        "suivi_max": 39.0637
+      },
+      "rmst_tau_commun": 20.431934435174576
+    }
+  },
+  "logrank": {
+    "statut": "CALCULE",
+    "statistique_chi2": 0.44712755759583367,
+    "degres_liberte": 1,
+    "p_asymptotique": 0.5037021972316812,
+    "observes_moins_attendus": {
+      "INHBA_high": 2.90857524788367,
+      "INHBA_low": -2.90857524788367
+    },
+    "lecture": "association seulement, pas causalite, aucun verdict d'effet au seuil",
+    "permutation": {
+      "n_perm": 199,
+      "seed": 20261330,
+      "p_permutation": 0.48,
+      "echangeabilite": "iid_declaree"
+    }
+  },
+  "cox": {
+    "statut": "CALCULE",
+    "reference_groupe": null,
+    "parametres": [
+      {
+        "parametre": "inhba_z",
+        "beta_par_unite_origine": 0.12596452371001576,
+        "erreur_type": 0.11645122042459746,
+        "rapport_risque": 1.1342419288736758,
+        "ic_bas": 0.9027806439595736,
+        "ic_haut": 1.4250468946393207,
+        "z_wald": 1.081693461440176
+      },
+      {
+        "parametre": "age",
+        "beta_par_unite_origine": 0.0003884737606683252,
+        "erreur_type": 0.010597345313984008,
+        "rapport_risque": 1.0003885492263715,
+        "ic_bas": 0.9798243663526607,
+        "ic_haut": 1.021384325385354,
+        "z_wald": 0.03665764860523176
+      }
+    ],
+    "log_vraisemblance_partielle": -318.27913732692224,
+    "n": 134,
+    "evenements": 76,
+    "egalites": "Efron",
+    "hazard_base": "Breslow",
+    "table_base": [
+      {
+        "temps": 0.0329,
+        "hazard_cumule_base": 0.007404991663319942,
+        "survie_base_moyenne_covariables": 0.9926223577384459
+      },
+      {
+        "temps": 0.2628,
+        "hazard_cumule_base": 0.014978501677134024,
+        "survie_base_moyenne_covariables": 0.9851331180852495
+      },
+      {
+        "temps": 0.3614,
+        "hazard_cumule_base": 0.02259309610556741,
+        "survie_base_moyenne_covariables": 0.9776602165978372
+      },
+      {
+        "temps": 0.6571,
+        "hazard_cumule_base": 0.03795100884293653,
+        "survie_base_moyenne_covariables": 0.9627601064674324
+      },
+      {
+        "temps": 1.2813,
+        "hazard_cumule_base": 0.045815610312476836,
+        "survie_base_moyenne_covariables": 0.9552180783161942
+      },
+      {
+        "temps": 1.9055,
+        "hazard_cumule_base": 0.05375802177857397,
+        "survie_base_moyenne_covariables": 0.9476613921778028
+      },
+      {
+        "temps": 2.2341,
+        "hazard_cumule_base": 0.06178020411946661,
+        "survie_base_moyenne_covariables": 0.9400894918824316
+      },
+      {
+        "temps": 2.2998,
+        "hazard_cumule_base": 0.06987937794692753,
+        "survie_base_moyenne_covariables": 0.9325062939460658
+      },
+      {
+        "temps": 2.9569,
+        "hazard_cumule_base": 0.07811321872985669,
+        "survie_base_moyenne_covariables": 0.9248597091740991
+      },
+      {
+        "temps": 3.5483,
+        "hazard_cumule_base": 0.08642585603842821,
+        "survie_base_moyenne_covariables": 0.9172035513685501
+      },
+      {
+        "temps": 3.8768,
+        "hazard_cumule_base": 0.09479897777814825,
+        "survie_base_moyenne_covariables": 0.9095557570110913
+      },
+      {
+        "temps": 4.0082,
+        "hazard_cumule_base": 0.12014512326012276,
+        "survie_base_moyenne_covariables": 0.8867917332710693
+      },
+      {
+        "temps": 4.6653,
+        "hazard_cumule_base": 0.12881518548045243,
+        "survie_base_moyenne_covariables": 0.8791364277089412
+      },
+      {
+        "temps": 6.1109,
+        "hazard_cumule_base": 0.13757917178116483,
+        "survie_base_moyenne_covariables": 0.8714653518017134
+      },
+      {
+        "temps": 6.2423,
+        "hazard_cumule_base": 0.14642548539992245,
+        "survie_base_moyenne_covariables": 0.86379009491023
+      },
+      {
+        "temps": 6.2752,
+        "hazard_cumule_base": 0.1553507445735759,
+        "survie_base_moyenne_covariables": 0.8561148471800741
+      },
+      {
+        "temps": 6.4394,
+        "hazard_cumule_base": 0.16434664954509529,
+        "survie_base_moyenne_covariables": 0.8484478568334543
+      },
+      {
+        "temps": 6.9322,
+        "hazard_cumule_base": 0.17342643387053874,
+        "survie_base_moyenne_covariables": 0.84077900174369
+      },
+      {
+        "temps": 7.3922,
+        "hazard_cumule_base": 0.18257604900527546,
+        "survie_base_moyenne_covariables": 0.8331212834742292
+      },
+      {
+        "temps": 7.885,
+        "hazard_cumule_base": 0.19180058336510097,
+        "survie_base_moyenne_covariables": 0.8254714648212337
+      },
+      {
+        "temps": 7.9836,
+        "hazard_cumule_base": 0.20120123992100775,
+        "survie_base_moyenne_covariables": 0.8177478514813381
+      },
+      {
+        "temps": 8.0821,
+        "hazard_cumule_base": 0.21071608208073883,
+        "survie_base_moyenne_covariables": 0.8100040088902006
+      },
+      {
+        "temps": 8.1807,
+        "hazard_cumule_base": 0.22030592664954002,
+        "survie_base_moyenne_covariables": 0.8022733236259101
+      },
+      {
+        "temps": 9.0678,
+        "hazard_cumule_base": 0.23040784924765315,
+        "survie_base_moyenne_covariables": 0.7942096186440954
+      },
+      {
+        "temps": 9.1663,
+        "hazard_cumule_base": 0.2406062690131833,
+        "survie_base_moyenne_covariables": 0.7861510975075716
+      },
+      {
+        "temps": 9.3634,
+        "hazard_cumule_base": 0.261210634392327,
+        "survie_base_moyenne_covariables": 0.7701186890479232
+      },
+      {
+        "temps": 9.4292,
+        "hazard_cumule_base": 0.2717002559740903,
+        "survie_base_moyenne_covariables": 0.7620826565815951
+      },
+      {
+        "temps": 9.462,
+        "hazard_cumule_base": 0.28230438355148546,
+        "survie_base_moyenne_covariables": 0.7540441309681357
+      },
+      {
+        "temps": 9.5277,
+        "hazard_cumule_base": 0.29304174566325103,
+        "survie_base_moyenne_covariables": 0.7459909981581956
+      },
+      {
+        "temps": 9.6591,
+        "hazard_cumule_base": 0.3038855131165926,
+        "survie_base_moyenne_covariables": 0.7379453466774261
+      },
+      {
+        "temps": 9.8563,
+        "hazard_cumule_base": 0.31485304384762963,
+        "survie_base_moyenne_covariables": 0.7298961291147488
+      },
+      {
+        "temps": 9.9548,
+        "hazard_cumule_base": 0.3260769538877083,
+        "survie_base_moyenne_covariables": 0.7217496438535494
+      },
+      {
+        "temps": 10.0205,
+        "hazard_cumule_base": 0.3374293785552159,
+        "survie_base_moyenne_covariables": 0.7136023685573072
+      },
+      {
+        "temps": 10.2177,
+        "hazard_cumule_base": 0.3489344662466592,
+        "survie_base_moyenne_covariables": 0.7054393588441112
+      },
+      {
+        "temps": 10.6119,
+        "hazard_cumule_base": 0.36088272703315505,
+        "survie_base_moyenne_covariables": 0.6970607400547971
+      },
+      {
+        "temps": 11.0062,
+        "hazard_cumule_base": 0.3731200990877547,
+        "survie_base_moyenne_covariables": 0.6885825297441057
+      },
+      {
+        "temps": 11.3018,
+        "hazard_cumule_base": 0.38550042642063137,
+        "survie_base_moyenne_covariables": 0.6801102059155554
+      },
+      {
+        "temps": 11.4333,
+        "hazard_cumule_base": 0.4105305243286729,
+        "survie_base_moyenne_covariables": 0.6632982609105719
+      },
+      {
+        "temps": 11.7618,
+        "hazard_cumule_base": 0.4235397136941703,
+        "survie_base_moyenne_covariables": 0.6547251735948083
+      },
+      {
+        "temps": 12.1889,
+        "hazard_cumule_base": 0.43742094823089,
+        "survie_base_moyenne_covariables": 0.6456995681035702
+      },
+      {
+        "temps": 12.3532,
+        "hazard_cumule_base": 0.4514947447857445,
+        "survie_base_moyenne_covariables": 0.6366757722262826
+      },
+      {
+        "temps": 13.076,
+        "hazard_cumule_base": 0.4659868612953346,
+        "survie_base_moyenne_covariables": 0.6275155287343833
+      },
+      {
+        "temps": 13.1417,
+        "hazard_cumule_base": 0.48087689444227544,
+        "survie_base_moyenne_covariables": 0.6182410219242156
+      },
+      {
+        "temps": 13.2402,
+        "hazard_cumule_base": 0.4959492344296933,
+        "survie_base_moyenne_covariables": 0.6089925561426047
+      },
+      {
+        "temps": 13.8645,
+        "hazard_cumule_base": 0.5112998212595462,
+        "survie_base_moyenne_covariables": 0.5997155489521838
+      },
+      {
+        "temps": 13.963,
+        "hazard_cumule_base": 0.5269078767687326,
+        "survie_base_moyenne_covariables": 0.590427825574274
+      },
+      {
+        "temps": 14.1273,
+        "hazard_cumule_base": 0.5429780691568575,
+        "survie_base_moyenne_covariables": 0.581015369380809
+      },
+      {
+        "temps": 14.2916,
+        "hazard_cumule_base": 0.5592927790092524,
+        "survie_base_moyenne_covariables": 0.5716131777709547
+      },
+      {
+        "temps": 14.9158,
+        "hazard_cumule_base": 0.5758810608683801,
+        "survie_base_moyenne_covariables": 0.5622093099074373
+      },
+      {
+        "temps": 15.0144,
+        "hazard_cumule_base": 0.5930719739928414,
+        "survie_base_moyenne_covariables": 0.5526270186559881
+      },
+      {
+        "temps": 15.0472,
+        "hazard_cumule_base": 0.6105624395245217,
+        "survie_base_moyenne_covariables": 0.5430453529952621
+      },
+      {
+        "temps": 15.1129,
+        "hazard_cumule_base": 0.6283681252238852,
+        "survie_base_moyenne_covariables": 0.5334616336688847
+      },
+      {
+        "temps": 15.4086,
+        "hazard_cumule_base": 0.646834808433563,
+        "survie_base_moyenne_covariables": 0.5237007694536675
+      },
+      {
+        "temps": 19.5154,
+        "hazard_cumule_base": 0.6668196092294197,
+        "survie_base_moyenne_covariables": 0.5133386017071194
+      },
+      {
+        "temps": 19.6797,
+        "hazard_cumule_base": 0.6877457717039214,
+        "survie_base_moyenne_covariables": 0.502708011382445
+      },
+      {
+        "temps": 19.7782,
+        "hazard_cumule_base": 0.7090605545169566,
+        "survie_base_moyenne_covariables": 0.492106287401703
+      },
+      {
+        "temps": 20.0411,
+        "hazard_cumule_base": 0.7314033180638099,
+        "survie_base_moyenne_covariables": 0.4812331927894803
+      },
+      {
+        "temps": 20.7639,
+        "hazard_cumule_base": 0.7547427462778776,
+        "survie_base_moyenne_covariables": 0.4701315422644766
+      },
+      {
+        "temps": 23.0308,
+        "hazard_cumule_base": 0.7852155566729391,
+        "survie_base_moyenne_covariables": 0.4560213927362268
+      },
+      {
+        "temps": 23.4908,
+        "hazard_cumule_base": 0.8177038223515711,
+        "survie_base_moyenne_covariables": 0.4414441257888524
+      },
+      {
+        "temps": 23.7536,
+        "hazard_cumule_base": 0.852292013091603,
+        "survie_base_moyenne_covariables": 0.4264364131464792
+      },
+      {
+        "temps": 24.115,
+        "hazard_cumule_base": 0.891008722609625,
+        "survie_base_moyenne_covariables": 0.4102417238650284
+      },
+      {
+        "temps": 24.4107,
+        "hazard_cumule_base": 0.9330712730477404,
+        "survie_base_moyenne_covariables": 0.3933437871484154
+      },
+      {
+        "temps": 25.0021,
+        "hazard_cumule_base": 0.9785551853766646,
+        "survie_base_moyenne_covariables": 0.37585374573299757
+      },
+      {
+        "temps": 26.1191,
+        "hazard_cumule_base": 1.0333299425697218,
+        "survie_base_moyenne_covariables": 0.3558201250372287
+      },
+      {
+        "temps": 26.6119,
+        "hazard_cumule_base": 1.0914218014296213,
+        "survie_base_moyenne_covariables": 0.3357388002883836
+      },
+      {
+        "temps": 29.6016,
+        "hazard_cumule_base": 1.1757574693126485,
+        "survie_base_moyenne_covariables": 0.30858514735932974
+      },
+      {
+        "temps": 29.963,
+        "hazard_cumule_base": 1.2662548563531522,
+        "survie_base_moyenne_covariables": 0.281885348489827
+      },
+      {
+        "temps": 32.8871,
+        "hazard_cumule_base": 1.3661570326505703,
+        "survie_base_moyenne_covariables": 0.2550853630839161
+      },
+      {
+        "temps": 33.0513,
+        "hazard_cumule_base": 1.4755770239742754,
+        "survie_base_moyenne_covariables": 0.22864675431428977
+      },
+      {
+        "temps": 34.0041,
+        "hazard_cumule_base": 1.59785650240173,
+        "survie_base_moyenne_covariables": 0.20232974684269825
+      }
+    ],
+    "schoenfeld": {
+      "par_parametre": [
+        {
+          "parametre": "inhba_z",
+          "correlation_rang_temps": -0.08465003949435235,
+          "chi2_approx": 0.5374221889796559,
+          "p_approx": 0.4635030227072823
+        },
+        {
+          "parametre": "age",
+          "correlation_rang_temps": -0.2183773628944548,
+          "chi2_approx": 3.576650446855231,
+          "p_approx": 0.0585971924942957
+        }
+      ],
+      "chi2_global_approx": 4.114072635834887,
+      "degres_liberte": 2,
+      "p_global_approx": 0.12783226323545438,
+      "methode": "residus de Schoenfeld mis a l'echelle, correlation au rang du temps, approximation chi2 nommee"
+    },
+    "risques_proportionnels_non_tenus_au_seuil_declare": false,
+    "lecture": "rapports de risque descriptifs, non certifies, jamais diagnostic ; si risques proportionnels non tenus, moyenne temporelle descriptive"
+  },
+  "hors_echantillon": {
+    "statut": "CALCULE",
+    "plis": 5,
+    "plis_estimes": 5,
+    "abstentions": [],
+    "seed": 20261330,
+    "stratification": "evenement",
+    "horizon": null,
+    "horizon_source": "mediane_durees_evenement_pli_apprentissage_sans_fuite",
+    "horizons_par_pli": [
+      10.80905,
+      11.4333,
+      9.9548,
+      9.8563,
+      11.3018
+    ],
+    "brier_ipcw": {
+      "baseline_km_global": 0.21190076865291965,
+      "baseline_exponentielle": 0.20991703078405471,
+      "modele_cox": 0.21254329820291706,
+      "lecture": "plus bas meilleur, meme horizon memes plis, G de censure sur apprentissage"
+    },
+    "prediction": "NON_DEMONTREE",
+    "concordance_harrell_hors_echantillon": {
+      "valeur": 0.5073121533030761,
+      "paires_comparables": 5949,
+      "definition_paires": "i evenement, duree_j > duree_i, egalite de risque compte 0,5",
+      "n_avec_risque": 134
+    }
+  },
+  "source": "data/biomed_evidence/cptac_2021_pdac_external_survival.csv",
+  "input_sha256": "2718de007fa9e31d6ae3ba179467d86bd018a6460b2b2e2f9fd8b843b63915ef",
+  "colonnes_declarees": {
+    "duree": "os_months",
+    "evenement": "os_event",
+    "groupe": "group_inhba",
+    "id": "patient_id",
+    "covariables": [
+      "inhba_z",
+      "age"
+    ],
+    "groupe_dans_cox": false
+  },
+  "provenance": "fichier fourni par l'appelant, hache ; nature des lignes et unite de duree a declarer par l'appelant, aucune donnee ni constante de domaine embarquee ; censure a droite explicite, hypothese d'independance declaree non verifiable",
+  "version_moteur": "2.17.0-universel-propre-theoreme-tlog",
+  "version_monolithe": "2.17.0-universel-propre-theoreme-tlog",
+  "monolithe_sha256": "dab8ea820beacd763d5d1efbf6a36b56b46466c311dc6764c131cb169f614667",
+  "schema_id": "tlog-clean-survie-v1",
+  "schema_classes": {
+    "survie": "duree/evenement, censure a droite explicite, KM/log-rank/Cox propre, baselines, hors echantillon, non certifie jamais diagnostic"
+  },
+  "calibrations_provenance": {
+    "seuil_bruit_aiguillage": {
+      "valeur": 0.04206727548990689,
+      "provenance": "dev20, calibration A TFIM/sigmoide/Ising/sigmoide AR, 2026-12-27",
+      "domaine_validite": "systemes dev20 ; pas universel, recalibrer hors domaine"
+    },
+    "anti_bord": {
+      "valeur": "groupe >= max(15, ceil(0,10 n)), rang (2,98)",
+      "provenance": "choix gele 2026-12-27, non calibre population",
+      "domaine_validite": "garde descriptive, pas un seuil physique"
+    },
+    "cassure_lag1": {
+      "valeur": 0.2,
+      "provenance": "dev7 cassure deux etages",
+      "domaine_validite": "residus de cassure, pas universel"
+    },
+    "traits_rang": {
+      "valeur": "C2 Higuchi, C4 lag1, C6 SampleEn orientes",
+      "provenance": "dev15 transfert, choix sur transfert mesure",
+      "domaine_validite": "domaines dev15 ; rang, pas alarme"
+    },
+    "garde_m": {
+      "valeur": "balayage m + rang C7 exiges avant alerte seuil 4",
+      "provenance": "dev8/dev9 artefact reconstruction",
+      "domaine_validite": "estimateurs delay-embedding"
+    }
+  },
+  "contrat_route_effectif": {
+    "route": "--survie",
+    "schema_id": "tlog-clean-survie-v1",
+    "arguments_effectifs": {
+      "--input": "data/biomed_evidence/cptac_2021_pdac_external_survival.csv",
+      "--duree": "os_months",
+      "--evenement": "os_event",
+      "--groupe": "group_inhba",
+      "--id": "patient_id",
+      "--covariables": "inhba_z,age",
+      "--horizon": null,
+      "--tau": null,
+      "--alpha": 0.05,
+      "--folds": 5,
+      "--n-perm": 199,
+      "--seed": 20261330,
+      "--output": "results/voletC2_monolithe_survie_cptac3_pdac_external_inhba.json",
+      "--order": "undeclared",
+      "--exchangeability": "iid"
+    },
+    "flags": [],
+    "n_null_effectif_max_par_type": 199,
+    "types_nuls_effectifs": [
+      "permutation_etiquettes_groupe"
+    ],
+    "ordre_declare": "undeclared",
+    "echangeabilite_declaree": "iid",
+    "allow_abbrev": false,
+    "colonne_effective": "os_months",
+    "qualification": "survie_avant_mesure_route"
+  }
+}

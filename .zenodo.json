@@ -1,0 +1,41 @@
+{
+  "title": "T_log Scientific Pipeline & Whitepaper (v2.22.0): Monolithe 2.17.0, 4-Arm Nonlinear Clinical Benchmarks (N=174 Real Subjects), Benjamini-Hochberg FDR, Permutation-Invariant Omics, Multi-Cancer TCGA + CPTAC-3 Survival (N=889) & 3D PRMT5:WDR77 Structural Audit",
+  "upload_type": "software",
+  "description": "Bit-reproducible, CI-verified scientific whitepaper and benchmark suite integrating the canonical Monolithe 2.17.0 (three T_log theorems, canonical nonlinear anchors, and native --survie Cox/Kaplan-Meier/RMST/Brier engine) with real open clinical cohorts (PhysioNet BIDMC, gaitndd, chaos-heart-rate, chf2db + nsr2db; N=174 real human subjects), Benjamini-Hochberg FDR multiple-testing control, permutation-invariant omics guards (GSE71989, GSE75741), multi-cancer survival across TCGA PanCancer Atlas (N=755) plus independent CPTAC-3 PDAC replication (N=134), Open Targets/DepMap safety triage, ChEMBL, ClinicalTrials.gov, and experimental 3D crystal structure analysis of human PRMT5:WDR77 + MTA (RCSB PDB 9ZL4 1.95A and 8VEY 2.44A).",
+  "creators": [
+    {
+      "name": "FindPrint"
+    }
+  ],
+  "license": "MIT",
+  "version": "2.22.0",
+  "keywords": [
+    "T_log",
+    "nonlinear time series",
+    "PhysioNet",
+    "heart rate variability",
+    "neurodegenerative gait",
+    "pancreatic cancer",
+    "PDAC",
+    "INHBA",
+    "Activin A",
+    "MTAP",
+    "PRMT5",
+    "WDR77",
+    "survival analysis",
+    "Benjamini-Hochberg FDR",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/FindPrint/tlog-scientific-v2.18",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/FindPrint/theoreme-tlog-archive",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

@@ -15,4 +15,5 @@ monolithe/** -text
 data/raw_physionet_bidmc/** -text
 data/raw_physionet_gaitndd/** -text
 data/raw_physionet_chaos_hr/** -text
+data/raw_physionet_chf_nsr_83/** -text
 data/omics_package/** -text

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Point d'entrée unique de reproduction complète et vérification d'intégrité (v2.21.0 — Livre Blanc) :
+Point d'entrée unique de reproduction complète et vérification d'intégrité (v2.22.0 — Livre Blanc + FDR + Réplications externes) :
   python reproduce.py
 
 Exécute dans l'ordre :
-  1. Pipeline déterministe complet (`src/run_all.py`) — Volets 0, A1–A5, B, C et C2 (Monolithe 2.17.0).
+  1. Pipeline déterministe complet (`src/run_all.py`) — Volets 0, A1–A5 (incl. A5d N=83), B, C et C2 (TCGA + CPTAC-3, N=889).
   2. Suite de tests automatisés (`tests/test_invariance_and_pipeline.py`).
   3. Vérification cryptographique complète `SHA256SUMS.txt` (multi-plateforme, zéro tolérance).
 """

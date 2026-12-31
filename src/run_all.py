@@ -60,7 +60,7 @@ from tlog_therapeutic_audit import run_volet_c_therapeutic_audit
 from tlog_survival_monolithe import run_volet_c2_monolithe_survival
 
 SEED = 20261231
-PIPELINE_VERSION = "2.21.0-whitepaper-nonlinear-survival"
+PIPELINE_VERSION = "2.22.0-whitepaper-fdr-external-replication"
 
 
 def sha256_file(path: Path) -> str:
@@ -375,9 +375,9 @@ def main():
     print("[5/9] Volet A4 : Stress-test mathématique synthétique (NON CLINIQUE)...")
     va4 = run_volet_a4_synthetic_stress_test(n_rep=30, n_pts=250, n_null=49)
 
-    print("[6/9] Volet A5 : Banc non linéaire 4 bras (iso-spectral IAAFT + chaos-heart-rate + gaitndd) via VRAIES ancres Monolithe 2.17.0...")
+    print("[6/9] Volet A5 : Banc non linéaire 4 bras + FDR BH + réplication externe cardiologique (N=83) via Monolithe 2.17.0...")
     va5 = run_volet_a5_nonlinear_4arms(ROOT, DATA, RESULTS, seed=SEED)
-    print(f"      -> {va5['n_taches_evaluees']} tâches pré-enregistrées évaluées en LOPO strict.")
+    print(f"      -> {va5['n_taches_evaluees']} tâches évaluées (10 découverte FDR BH + réplication externe N=83).")
 
     print("[7/9] Volet B  : Omique invariant par permutation + garde de tri apparié + biologie GSE71989...")
     vb = run_volet_b_omics()
@@ -389,7 +389,7 @@ def main():
         gse71989_targets=vb["GSE71989_PDAC_biologie_genes"]["target_genes_gse71989"],
     )
 
-    print("[9/9] Volet C2 : Survie clinique réelle via Monolithe 2.17.0 --survie (4 cohortes TCGA, N=755) + audit 3D PDB (9ZL4/8VEY)...")
+    print("[9/9] Volet C2 : Survie réelle via Monolithe 2.17.0 --survie (4 TCGA + CPTAC-3 PDAC externe, N=889, FDR BH) + 3D PDB...")
     vc2 = run_volet_c2_monolithe_survival(ROOT, DATA / "biomed_evidence", RESULTS, seed=SEED)
     pdb_audit_path = DATA / "biomed_evidence" / "pdb_prmt5_wdr77_structural_audit.json"
     pdb_audit = json.loads(pdb_audit_path.read_text(encoding="utf-8")) if pdb_audit_path.exists() else {}
@@ -426,7 +426,7 @@ def main():
         "volet_C_audit_therapeutique_pdac_et_9cancers": vc,
         "volet_C2_survie_monolithe_et_structure_3d_pdb": vc2,
     }
-    out_json = RESULTS / "resultats_complets_v2_21_0.json"
+    out_json = RESULTS / "resultats_complets_v2_22_0.json"
     out_json.write_bytes((json.dumps(summary, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     # Normalize CSV line endings to LF for cross-platform bit-for-bit SHA256 determinism
     for csv_p in sorted(RESULTS.glob("*.csv")):

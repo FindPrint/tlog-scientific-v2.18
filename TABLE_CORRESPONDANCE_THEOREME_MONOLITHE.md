@@ -1,4 +1,4 @@
-# Table de correspondance explicite — Théorème $T_{\log}$ ↔ Monolithe 2.17.0 ↔ Modules `src/` ↔ Tests & Résultats (v2.21.0)
+# Table de correspondance explicite — Théorème $T_{\log}$ ↔ Monolithe 2.17.0 ↔ Modules `src/` ↔ Tests & Résultats (v2.22.0)
 
 Ce document relie **ligne par ligne** chaque équation du Théorème $T_{\log}$ et chaque route exécutable du Monolithe original (`monolithe/Monolithe_2_17_0_Theoreme_Tlog.py`) aux modules légers de `src/`, aux tests de non-régression automatisés et aux fichiers de résultats vérifiés.
 
@@ -20,10 +20,10 @@ monolithe/Monolithe_2_17_0_Theoreme_Tlog.py   (référence canonique intacte, 85
         ├──▶ [Volets A1–A4] src/tlog_longitudinal.py + src/tlog_ablation_lopo.py
         │        • Ablation LOPO rapide sur 12 patients ICU (BIDMC) + 64 patients neurodégénératifs (gaitndd)
         │
-        ├──▶ [Volet A5 — Option 1] src/tlog_nonlinear_benchmark.py
+        ├──▶ [Volet A5 + A5d — Option 1 & Répl. ext.] src/tlog_nonlinear_benchmark.py
         │        • Appelle DIRECTEMENT les 7 fonctions canoniques du Monolithe (C1, Higuchi, PermEn, TwoNN,
-        │          C4, Levina-Bickel, SampleEn) sur le banc 4 bras : iso-spectral IAAFT, chaos-heart-rate (15 pat.)
-        │          et gaitndd (64 pat.), avec équivalence < 1e-12 testée face à `ancres_classes_base`
+        │          C4, Levina-Bickel, SampleEn) + FDR Benjamini-Hochberg (m=10 découverte) + réplication externe
+        │          cardiologique A5d (chf2db 29 CHF + nsr2db 54 NSR = 83 patients, total 174 sujets humains)
         │
         ├──▶ [Volet B] src/tlog_omics_invariant.py
         │        • Protège le Monolithe contre les tableaux omiques triés (GSE71989 & |post-pre| GSE75741)
@@ -31,9 +31,10 @@ monolithe/Monolithe_2_17_0_Theoreme_Tlog.py   (référence canonique intacte, 85
         ├──▶ [Volet C] src/tlog_therapeutic_audit.py
         │        • Audit TCGA 9 cancers (N=3 993), Open Targets/DepMap, ChEMBL et ClinicalTrials.gov
         │
-        └──▶ [Volet C2 — Option 2] src/tlog_survival_monolithe.py
+        └──▶ [Volet C2 — Option 2 & Répl. ext.] src/tlog_survival_monolithe.py
                  • Exécute DIRECTEMENT `Monolithe 2.17.0 --survie` (L. 13666) en CLI sur 4 cohortes TCGA
-                   complètes (N=755 : PAAD, GBM, MESO, BLCA) + audit structural 3D RCSB PDB (9ZL4 / 8VEY)
+                   (N=755) + réplication externe PDAC CPTAC-3 Cell 2021 (N=134) = N=889 patients avec FDR BH
+                   (m=12 log-rank, m=4 Cox) + méta-analyse PDAC (N=304) + audit structural 3D RCSB PDB (9ZL4 / 8VEY)
 ```
 
 ---
@@ -54,7 +55,7 @@ monolithe/Monolithe_2_17_0_Theoreme_Tlog.py   (référence canonique intacte, 85
 | **Ancre C5 — Dimension intrinsèque Levina-Bickel** | `levina_bickel_series` (L. 1200) | `tlog_nonlinear_benchmark.py` (appel direct Monolithe) | **Direct + exact vs `ancres_classes_base` (`< 1e-12`)** | `test_voletA5_direct_monolithe_anchors_match_ancres_classes_base` | `voletA5_banc_nonlineaire_4bras_complet.csv` |
 | **Ancre C6 — Sample Entropy** | `sample_entropy` (L. 1613) | `tlog_nonlinear_benchmark.py` (appel direct Monolithe) | **Direct + exact vs `ancres_classes_base` (`< 1e-12`)** | `test_voletA5_direct_monolithe_anchors_match_ancres_classes_base` | `voletA5_banc_nonlineaire_4bras_complet.csv` |
 | **Espace nul C7 (bruit blanc) & C8 (IAAFT) en Mahalanobis LOO** | Méthode LOO bloc-diagonale ($\lambda = 0.20$) | `tlog_longitudinal.py` + `tlog_nonlinear_benchmark.py` (AR(1) conditionnel) | **Même géométrie LOO, comparée aux vraies ancres (Bras 3 vs Bras 4)** | `test_voletA5_all_10_tasks_and_isospectral_positive_control` | `voletA1..A5*.csv` |
-| **Route clinique `--survie` (KM, RMST, Log-rank perm., Cox, CV-5 Harrell & Brier IPCW)** | `route_survie` (L. 13666), `_survie_km` (L. 12916), `_survie_logrank` (L. 12991), `_survie_cox` (L. 13033), `_survie_concordance` (L. 13202), `_survie_brier_ipcw` (L. 13239) | `tlog_survival_monolithe.py` (appel subprocess direct `--survie`) | **Exécution CLI 100 % native du Monolithe (12 runs sur 4 cohortes TCGA, `N = 755`)** | `test_voletC2_monolithe_survie_4cancers_tcga_complete` | `voletC2_monolithe_survie_4cancers_tcga.csv`, `voletC2_monolithe_survie_paad_pdac_*.json` |
+| **Route clinique `--survie` (KM, RMST, Log-rank perm., Cox, CV-5 Harrell & Brier IPCW + FDR BH)** | `route_survie` (L. 13666), `_survie_km` (L. 12916), `_survie_logrank` (L. 12991), `_survie_cox` (L. 13033), `_survie_concordance` (L. 13202), `_survie_brier_ipcw` (L. 13239) | `tlog_survival_monolithe.py` (appel subprocess direct `--survie` + FDR BH + méta-analyse PDAC) | **Exécution CLI 100 % native du Monolithe (13 runs : 4 TCGA + CPTAC-3 PDAC externe, `N = 889`)** | `test_voletC2_monolithe_survie_tcga_cptac3_fdr_complete` | `voletC2_monolithe_survie_4cancers_tcga.csv`, `voletC2_monolithe_survie_*pdac*.json` |
 | **Garde anti-artefact d'ordre sur tableaux omiques** | Route `--ancres` (exige qualification d'ordre) | `tlog_omics_invariant.py` (`detect_monotonic_sort`, `detect_paired_diff_sort`) | **Extension de sécurité v2.20+ bloquant tri simple et apparié `\|post-pre\|`** | `test_sort_detection_catches_gse71989`, `test_paired_diff_sort_guard_catches_gse75741` | `voletB_omique_comparatif_ancien_vs_invariant.csv` |
 
 ---

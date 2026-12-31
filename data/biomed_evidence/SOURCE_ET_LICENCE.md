@@ -1,12 +1,12 @@
-# Sources et licences — Snapshots biomédicaux vérifiés (`data/biomed_evidence/`, v2.21.0)
+# Sources et licences — Snapshots biomédicaux vérifiés (`data/biomed_evidence/`, v2.22.0)
 
 Tous les fichiers JSON et CSV de ce répertoire sont des extractions déterministes datées du **31 décembre 2026**, archivées avec empreintes SHA-256 dans `data/DATA_MANIFEST.json` et `SHA256SUMS.txt` afin de permettre une reproductibilité hors-ligne intégrale et auditable.
 
-1. **cBioPortal / TCGA PanCancer Atlas 2018** (`tcga_pancancer_9cancers_mtap_kras.json` + 4 tables de survie clinique `tcga_paad_pdac_survival.csv`, `tcga_gbm_survival.csv`, `tcga_meso_survival.csv`, `tcga_blca_survival.csv`)
+1. **cBioPortal / TCGA PanCancer Atlas 2018 & CPTAC-3 PDAC Cell 2021** (`tcga_pancancer_9cancers_mtap_kras.json` + 4 tables de survie TCGA `tcga_*_survival.csv` + réplication externe `cptac_2021_pdac_external_survival.csv`)
    - URL : https://www.cbioportal.org/
    - Études (Volet C, `N = 3 993`) : `paad_tcga_pan_can_atlas_2018`, `gbm_tcga_pan_can_atlas_2018`, `meso_tcga_pan_can_atlas_2018`, `luad_tcga_pan_can_atlas_2018`, `lusc_tcga_pan_can_atlas_2018`, `blca_tcga_pan_can_atlas_2018`, `coadread_tcga_pan_can_atlas_2018`, `brca_tcga_pan_can_atlas_2018`, `skcm_tcga_pan_can_atlas_2018`.
-   - Études survie complète sans biais de sélection (Volet C2, `N = 755` patients dans l'intersection officielle CNA ∩ Mutations ∩ RNA-seq + OS_MONTHS/OS_STATUS) : PAAD (`N = 170`), GBM (`N = 100`), MESO (`N = 84`), BLCA (`N = 401`).
-   - Licence : Données ouvertes TCGA / cBioPortal (attribution : Hoadley et al., *Cell* 2018 ; Cerami et al., *Cancer Discov* 2012).
+   - Études survie complète sans biais de sélection (Volet C2, `N = 889` patients) : TCGA PAAD (`N = 170`), TCGA GBM (`N = 100`), TCGA MESO (`N = 84`), TCGA BLCA (`N = 401`), plus cohorte PDAC externe indépendante **CPTAC-3 (`paad_cptac_2021`, Cao et al., *Cell* 2021, `N = 134`, `76` décès, `43.3 %` censurés à droite)**.
+   - Licence : Données ouvertes TCGA / CPTAC / cBioPortal (attributions : Hoadley et al., *Cell* 2018 ; Cao et al., *Cell* 2021 ; Cerami et al., *Cancer Discov* 2012).
 
 2. **Open Targets Platform & DepMap CRISPR** (`ot_*.json`)
    - URL & Licence : https://platform-docs.opentargets.org/licence

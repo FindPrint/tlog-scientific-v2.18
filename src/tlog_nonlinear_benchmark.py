@@ -1,33 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Volet A5 (v2.21.0) — Banc non linéaire pré-enregistré à 4 bras (sans cherry-picking),
+Volet A5 (v2.22.0) — Banc non linéaire pré-enregistré à 4 bras (sans cherry-picking) + correction FDR
+Benjamini-Hochberg (m = 10 tâches découverte) + réplication cardiologique externe indépendante (N = 83),
 utilisant DIRECTEMENT les vraies ancres canoniques du Monolithe 2.17.0.
 
 Compare sur les MÊMES séries réelles et en validation croisée Leave-One-Patient-Out (LOPO) stricte :
-  - Bras 1 : Baselines linéaires scalaires (lag-1, variance, entropie spectrale, CUSUM)
+  - Bras 1 : Baselines linéaires scalaires (lag-1, variance, entropie spectrale, CUSUM ; + mean/CV en clinique)
   - Bras 2 : Baselines non linéaires classiques seules (SampleEn seul ; PermEn seul ; SampleEn + PermEn)
   - Bras 3 : 6 proxies rapides C7/C8 avec pré-blanchiment AR(1) CONDITIONNEL à la garde de stationnarité
-  - Bras 4 : VRAIES ancres canoniques du Monolithe 2.17.0 (`ancres_classes_base` : C1, C2 Higuchi,
-             C3 TwoNN, C4 lag-1, C5 Levina-Bickel, C6 SampleEn + C6_vol)
-  + Comparaison combinée : Baselines + Monolithe vs Baselines + SampleEn seul (bootstrap patient IC95 %).
+  - Bras 4 : VRAIES ancres canoniques du Monolithe 2.17.0 (`c1_confinement`, `higuchi_fd`, `two_nn_series`,
+             `c4_ralentissement`, `levina_bickel_series`, `sample_entropy` + `C6_vol`)
 
-Trois bancs complémentaires :
-  - A5a : Contrôle positif iso-spectral (30 séries physiologiques réelles vs leurs substituts IAAFT exacts —
-          les baselines linéaires échouent par construction à AUC ~ 0.50).
-  - A5b : Cohorte cardiologique réelle PhysioNet `chaos-heart-rate` v1.0.0 (15 patients × 3 fenêtres de
-          400 battements = 45 segments : NSR vs CHF, NSR vs AF, NSR vs Pathologie cardiaque).
-  - A5c : Cohorte neurodégénérative réelle PhysioNet `gaitndd` v1.0.0 (64 patients humains : Parkinson,
-          Huntington, SLA vs Contrôles) évaluée cette fois avec les VRAIES ancres du Monolithe 2.17.0.
+Quatre bancs complémentaires (174 sujets humains réels au total avec BIDMC + gaitndd + chaos-hr + chf2db/nsr2db) :
+  - A5a : Contrôle positif iso-spectral (27 paires réelles vs substituts IAAFT exacts).
+  - A5b : Cohorte cardiologique découverte PhysioNet `chaos-heart-rate` (15 patients : 5 NSR, 5 CHF, 5 AF).
+  - A5c : Cohorte neurodégénérative réelle PhysioNet `gaitndd` (64 patients) avec vraies ancres Monolithe.
+  - A5d : Réplication cardiologique EXTERNE indépendante PhysioNet `chf2db` (29 CHF) + `nsr2db` (54 NSR) = 83 patients.
 """
 
 from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
+from typing import Dict, Any, List
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 from tlog_longitudinal import (
     evaluate_c7_c8_loo,
@@ -60,7 +59,7 @@ def extract_4arm_features(
     """Extrait les descripteurs des 4 bras (linéaires, SampleEn/PermEn, C7/C8 conditionnel, Monolithe canonique)."""
     x = np.asarray(x, dtype=float)
     st = stationarity_guard(x)
-    # Pré-blanchiment AR(1) CONDITIONNEL à la garde de stationnarité (règle découverte en v2.20.0)
+    # Pré-blanchiment AR(1) CONDITIONNEL à la garde de stationnarité
     if st["non_stationary_flag"]:
         x_eval, phi = ar1_prewhiten(x)
         pw_applied = 1
@@ -92,7 +91,6 @@ def extract_4arm_features(
     cv_v = float(std_v / abs(mean_v)) if abs(mean_v) > 1e-12 else 0.0
 
     return {
-        # Linear baselines
         "mean": mean_v,
         "std": std_v,
         "cv": cv_v,
@@ -100,17 +98,14 @@ def extract_4arm_features(
         "lag1": c4_lag1,
         "spectral_entropy": spectral_entropy(x),
         "cusum_max": cusum_max_stat(x),
-        # Single nonlinear classical baselines (from Monolithe battery)
         "mono_SampleEn": c6_sampen,
         "mono_PermEn": c2_permen,
-        # Conditional AR(1) 6-proxy C7/C8
         "dM_C7_cond": float(res_c78["dM_C7"]),
         "dM_C8_cond": float(res_c78["dM_C8"]),
         "p_C8_cond": float(res_c78["p_C8"]),
         "non_stat_flag": int(st["non_stationary_flag"]),
         "ar1_pw_applied": pw_applied,
         "phi_ar1": float(phi),
-        # Canonical Monolithe 2.17.0 anchors
         "mono_C1": c1_mono,
         "mono_C2_Higuchi": c2_higuchi,
         "mono_C3_TwoNN": c3_twonn,
@@ -125,6 +120,7 @@ def _eval_4arms_lopo(
     df: pd.DataFrame,
     task_name: str,
     task_type: str,
+    fdr_family: str,
     linear_cols: List[str],
     seed: int,
 ) -> Dict[str, Any]:
@@ -141,14 +137,14 @@ def _eval_4arms_lopo(
     comb_lin_nl = linear_cols + nl_base_cols
 
     auc_lin, p_lin = lopo_cv_auc(df[linear_cols].to_numpy(float), y, groups, l2=1.0)
-    auc_sampen, p_sampen = lopo_cv_auc(df[sampen_cols].to_numpy(float), y, groups, l2=1.0)
+    auc_sampen, _ = lopo_cv_auc(df[sampen_cols].to_numpy(float), y, groups, l2=1.0)
     auc_permen, _ = lopo_cv_auc(df[permen_cols].to_numpy(float), y, groups, l2=1.0)
     auc_nl2, p_nl2 = lopo_cv_auc(df[nl_base_cols].to_numpy(float), y, groups, l2=1.0)
     auc_c78, p_c78 = lopo_cv_auc(df[c78_cols].to_numpy(float), y, groups, l2=1.0)
     auc_mono, p_mono = lopo_cv_auc(df[mono_cols].to_numpy(float), y, groups, l2=1.0)
     auc_lin_c78, p_lin_c78 = lopo_cv_auc(df[comb_lin_c78].to_numpy(float), y, groups, l2=1.0)
     auc_lin_mono, p_lin_mono = lopo_cv_auc(df[comb_lin_mono].to_numpy(float), y, groups, l2=1.0)
-    auc_lin_nl, p_lin_nl = lopo_cv_auc(df[comb_lin_nl].to_numpy(float), y, groups, l2=1.0)
+    auc_lin_nl, _ = lopo_cv_auc(df[comb_lin_nl].to_numpy(float), y, groups, l2=1.0)
 
     boot_c78_vs_lin = paired_patient_bootstrap_delta_auc(y, p_lin, p_lin_c78, groups, n_boot=500, seed=seed + 1)
     boot_mono_vs_lin = paired_patient_bootstrap_delta_auc(y, p_lin, p_lin_mono, groups, n_boot=500, seed=seed + 2)
@@ -158,6 +154,7 @@ def _eval_4arms_lopo(
     return {
         "tache": task_name,
         "type_tache": task_type,
+        "famille_fdr": fdr_family,
         "n_segments": int(len(df)),
         "n_patients": int(len(np.unique(groups))),
         "taux_ar1_conditionnel_applique": round(float(df["ar1_pw_applied"].mean()), 4),
@@ -172,14 +169,34 @@ def _eval_4arms_lopo(
         "auc_comb_Lin_plus_Monolithe": round(auc_lin_mono, 4),
         "delta_LinC7C8_minus_Lin": round(boot_c78_vs_lin["delta_auc_obs"], 4),
         "p_LinC7C8_vs_Lin": round(boot_c78_vs_lin["p_boot_vs_zero"], 4),
+        "q_BH_LinC7C8_vs_Lin": None,
         "delta_LinMono_minus_Lin": round(boot_mono_vs_lin["delta_auc_obs"], 4),
         "ci95_LinMono_vs_Lin": [round(v, 4) for v in boot_mono_vs_lin["ci95"]],
         "p_LinMono_vs_Lin": round(boot_mono_vs_lin["p_boot_vs_zero"], 4),
+        "q_BH_LinMono_vs_Lin": None,
         "delta_Mono_minus_NL2": round(boot_mono_vs_nl2["delta_auc_obs"], 4),
         "p_Mono_vs_NL2": round(boot_mono_vs_nl2["p_boot_vs_zero"], 4),
+        "q_BH_Mono_vs_NL2": None,
         "delta_C7C8_minus_NL2": round(boot_c78_vs_nl2["delta_auc_obs"], 4),
         "p_C7C8_vs_NL2": round(boot_c78_vs_nl2["p_boot_vs_zero"], 4),
+        "q_BH_C7C8_vs_NL2": None,
     }
+
+
+def _apply_bh_to_family(rows: List[Dict[str, Any]], family_tag: str) -> None:
+    idxs = [i for i, r in enumerate(rows) if r["famille_fdr"] == family_tag]
+    if not idxs:
+        return
+    for p_col, q_col in [
+        ("p_LinC7C8_vs_Lin", "q_BH_LinC7C8_vs_Lin"),
+        ("p_LinMono_vs_Lin", "q_BH_LinMono_vs_Lin"),
+        ("p_Mono_vs_NL2", "q_BH_Mono_vs_NL2"),
+        ("p_C7C8_vs_NL2", "q_BH_C7C8_vs_NL2"),
+    ]:
+        pvals = np.array([rows[i][p_col] for i in idxs], dtype=float)
+        qvals = stats.false_discovery_control(pvals, method="bh")
+        for idx, qv in zip(idxs, qvals):
+            rows[idx][q_col] = round(float(qv), 4)
 
 
 def run_volet_a5_nonlinear_4arms(
@@ -188,15 +205,12 @@ def run_volet_a5_nonlinear_4arms(
     results_dir: Path,
     seed: int = 20261231,
 ) -> Dict[str, Any]:
-    """Exécute le banc non linéaire complet à 4 bras (A5a iso-spectral, A5b cardiaque réel, A5c gaitndd Monolithe)."""
+    """Exécute le banc non linéaire 4 bras (A5a–A5c + FDR BH) + réplication externe cardiologique A5d (N=83)."""
     mono = load_monolithe_module(root_dir / "monolithe" / "Monolithe_2_17_0_Theoreme_Tlog.py")
     rng = np.random.default_rng(seed + 1500)
 
-    # ------------------------------------------------------------------
-    # A5a : Contrôle positif iso-spectral (30 séries réelles vs IAAFT exact)
-    # ------------------------------------------------------------------
+    # A5a : Contrôle positif iso-spectral (27 paires réelles vs IAAFT)
     iso_rows = []
-    # 12 BIDMC waveforms (6 patients x PLETH, II)
     bidmc_dir = data_dir / "raw_physionet_bidmc"
     for sid in ["01", "02", "03", "04", "05", "06"]:
         df_s = pd.read_csv(bidmc_dir / f"bidmc_{sid}_Signals_12.5Hz.csv")
@@ -210,7 +224,6 @@ def run_volet_a5_nonlinear_4arms(
             f_surr.update({"patient": f"iso_bidmc_{sid}_{col}", "source_domaine": "BIDMC_IAAFT", "label": 0})
             iso_rows.extend([f_real, f_surr])
 
-    # 15 chaos-heart-rate subjects (1 window of 350 beats each vs exact IAAFT)
     hr_dir = data_dir / "raw_physionet_chaos_hr"
     for prefix in ("n", "c", "a"):
         for idx in range(1, 6):
@@ -225,9 +238,7 @@ def run_volet_a5_nonlinear_4arms(
     df_iso = pd.DataFrame(iso_rows)
     df_iso.to_csv(results_dir / "voletA5a_controle_isospectral_segments.csv", index=False, lineterminator="\n")
 
-    # ------------------------------------------------------------------
-    # A5b : Cohorte clinique cardiologique réelle (chaos-heart-rate : 15 patients x 3 fenêtres = 45 segments)
-    # ------------------------------------------------------------------
+    # A5b : Cohorte clinique cardiologique découverte (chaos-heart-rate : 15 patients × 3 fenêtres = 45 segments)
     hr_rows = []
     for prefix, grp in [("n", "NSR"), ("c", "CHF"), ("a", "AF")]:
         for idx in range(1, 6):
@@ -240,9 +251,7 @@ def run_volet_a5_nonlinear_4arms(
     df_hr = pd.DataFrame(hr_rows)
     df_hr.to_csv(results_dir / "voletA5b_physionet_chaos_hr_45segments.csv", index=False, lineterminator="\n")
 
-    # ------------------------------------------------------------------
     # A5c : Cohorte neurodégénérative réelle gaitndd (64 patients) avec VRAIES ancres du Monolithe 2.17.0
-    # ------------------------------------------------------------------
     gait_dir = data_dir / "raw_physionet_gaitndd"
     gait_rows = []
     for fpath in sorted(gait_dir.glob("*.ts")):
@@ -271,19 +280,16 @@ def run_volet_a5_nonlinear_4arms(
     df_gait = pd.DataFrame(gait_rows)
     df_gait.to_csv(results_dir / "voletA5c_gaitndd_64patients_monolithe_ancres.csv", index=False, lineterminator="\n")
 
-    # ------------------------------------------------------------------
-    # Évaluations LOPO à 4 bras sur toutes les tâches (sans aucune sélection)
-    # ------------------------------------------------------------------
+    # Évaluations LOPO à 4 bras (10 tâches découverte A5a-A5c)
     lin_iso = ["lag1", "variance", "spectral_entropy", "cusum_max"]
     lin_clin = ["mean", "cv", "lag1", "spectral_entropy", "cusum_max"]
+    fam_disc = "A5_DECOUVERTE_10_TACHES"
 
     results_rows = []
-    # A5a: Iso-spectral positive controls
-    results_rows.append(_eval_4arms_lopo(df_iso, "A5a_IsoSpectral_All_27paires_vs_IAAFT", "CONTROLE_POSITIF_ISOSPECTRAL", lin_iso, seed + 10))
-    results_rows.append(_eval_4arms_lopo(df_iso[df_iso["source_domaine"].str.startswith("BIDMC")].copy(), "A5a_IsoSpectral_BIDMC_12paires_vs_IAAFT", "CONTROLE_POSITIF_ISOSPECTRAL", lin_iso, seed + 20))
-    results_rows.append(_eval_4arms_lopo(df_iso[df_iso["source_domaine"].str.startswith("CHAOS_HR")].copy(), "A5a_IsoSpectral_CardiacRR_15paires_vs_IAAFT", "CONTROLE_POSITIF_ISOSPECTRAL", lin_iso, seed + 30))
+    results_rows.append(_eval_4arms_lopo(df_iso, "A5a_IsoSpectral_All_27paires_vs_IAAFT", "CONTROLE_POSITIF_ISOSPECTRAL", fam_disc, lin_iso, seed + 10))
+    results_rows.append(_eval_4arms_lopo(df_iso[df_iso["source_domaine"].str.startswith("BIDMC")].copy(), "A5a_IsoSpectral_BIDMC_12paires_vs_IAAFT", "CONTROLE_POSITIF_ISOSPECTRAL", fam_disc, lin_iso, seed + 20))
+    results_rows.append(_eval_4arms_lopo(df_iso[df_iso["source_domaine"].str.startswith("CHAOS_HR")].copy(), "A5a_IsoSpectral_CardiacRR_15paires_vs_IAAFT", "CONTROLE_POSITIF_ISOSPECTRAL", fam_disc, lin_iso, seed + 30))
 
-    # A5b: Real clinical cardiology (chaos-heart-rate)
     for cname, pos_grps in [
         ("A5b_Cardiac_CHF_vs_NSR", ["CHF"]),
         ("A5b_Cardiac_AF_vs_NSR", ["AF"]),
@@ -291,9 +297,8 @@ def run_volet_a5_nonlinear_4arms(
     ]:
         sub = df_hr[df_hr["group"].isin(["NSR"] + pos_grps)].copy()
         sub["label"] = sub["group"].isin(pos_grps).astype(int)
-        results_rows.append(_eval_4arms_lopo(sub, cname, "CLINIQUE_REEL_CARDIOLOGIE", lin_clin, seed + 100))
+        results_rows.append(_eval_4arms_lopo(sub, cname, "CLINIQUE_REEL_CARDIOLOGIE", fam_disc, lin_clin, seed + 100))
 
-    # A5c: Real clinical neurodegenerative (gaitndd 64 patients with TRUE Monolithe 2.17.0 anchors)
     for cname, pos_grps in [
         ("A5c_Neuro_Parkinson_vs_Control_Monolithe", ["park"]),
         ("A5c_Neuro_Huntington_vs_Control_Monolithe", ["hunt"]),
@@ -302,13 +307,53 @@ def run_volet_a5_nonlinear_4arms(
     ]:
         sub = df_gait[df_gait["group"].isin(["control"] + pos_grps)].copy()
         sub["label"] = sub["group"].isin(pos_grps).astype(int)
-        results_rows.append(_eval_4arms_lopo(sub, cname, "CLINIQUE_REEL_NEURODEGENERATIF_MONOLITHE", lin_clin, seed + 200))
+        results_rows.append(_eval_4arms_lopo(sub, cname, "CLINIQUE_REEL_NEURODEGENERATIF_MONOLITHE", fam_disc, lin_clin, seed + 200))
+
+    # Appliquer la correction Benjamini-Hochberg exacte sur les 10 tâches découverte A5a-A5c
+    _apply_bh_to_family(results_rows, fam_disc)
+
+    # A5d : Réplication cardiologique EXTERNE indépendante (PhysioNet chf2db 29 CHF + nsr2db 54 NSR = 83 patients)
+    ext_dir = data_dir / "raw_physionet_chf_nsr_83"
+    ext_manifest = ext_dir / "MANIFEST_SLICES.csv"
+    ext_summary = None
+    if ext_manifest.exists():
+        rng_ext = np.random.default_rng(seed + 2500)
+        mf = pd.read_csv(ext_manifest)
+        ext_rows = []
+        for _, mrow in mf.iterrows():
+            rr = pd.read_csv(ext_dir / str(mrow["slice_file"]))["rr_sec"].to_numpy(float)[:400]
+            f = extract_4arm_features(rr, mono, rng_ext, n_null=39)
+            f.update({
+                "patient": str(mrow["record"]),
+                "database": str(mrow["database"]),
+                "group": str(mrow["group"]),
+                "label": 1 if str(mrow["group"]) == "CHF" else 0,
+            })
+            ext_rows.append(f)
+        df_ext = pd.DataFrame(ext_rows)
+        df_ext.to_csv(results_dir / "voletA5d_physionet_chf_nsr_83patients_replication.csv", index=False, lineterminator="\n")
+        ext_summary = _eval_4arms_lopo(
+            df_ext,
+            "A5d_External_Cardiac_CHF29_vs_NSR54_83patients",
+            "REPLICATION_EXTERNE_CARDIOLOGIE_N83",
+            "A5d_REPLICATION_EXTERNE_N83",
+            lin_clin,
+            seed + 300,
+        )
+        # Single pre-registered external replication test (m = 1 -> q = p)
+        ext_summary["q_BH_LinC7C8_vs_Lin"] = ext_summary["p_LinC7C8_vs_Lin"]
+        ext_summary["q_BH_LinMono_vs_Lin"] = ext_summary["p_LinMono_vs_Lin"]
+        ext_summary["q_BH_Mono_vs_NL2"] = ext_summary["p_Mono_vs_NL2"]
+        ext_summary["q_BH_C7C8_vs_NL2"] = ext_summary["p_C7C8_vs_NL2"]
+        results_rows.append(ext_summary)
 
     df_summary = pd.DataFrame(results_rows)
     df_summary.to_csv(results_dir / "voletA5_banc_nonlineaire_4bras_complet.csv", index=False, lineterminator="\n")
     return {
-        "protocole": "4_bras_preenregistre_anti_cherry_picking_Monolithe_2_17_0",
+        "protocole": "4_bras_preenregistre_anti_cherry_picking_FDR_BH_Monolithe_2_17_0",
+        "correction_fdr": "Benjamini-Hochberg exacte sur les 10 tâches découverte (A5a–A5c) ; A5d (N=83) évalué en test de réplication externe unique (m=1)",
         "n_taches_evaluees": len(results_rows),
+        "replication_externe_cardiologie_N83": ext_summary,
         "table_csv": "results/voletA5_banc_nonlineaire_4bras_complet.csv",
         "resultats": results_rows,
     }
@@ -319,8 +364,8 @@ if __name__ == "__main__":
     out = run_volet_a5_nonlinear_4arms(root, root / "data", root / "results", seed=20261231)
     df = pd.DataFrame(out["resultats"])
     cols = [
-        "tache", "auc_arm1_lineaires", "auc_arm2a_SampleEn_seul", "auc_arm2c_SampleEn_PermEn",
-        "auc_arm3_C7_C8_cond_AR1", "auc_arm4_Monolithe_canonique", "auc_comb_Lin_plus_Monolithe",
-        "delta_LinMono_minus_Lin", "p_LinMono_vs_Lin", "delta_Mono_minus_NL2", "p_Mono_vs_NL2"
+        "tache", "n_patients", "auc_arm1_lineaires", "auc_arm3_C7_C8_cond_AR1",
+        "auc_arm4_Monolithe_canonique", "auc_comb_Lin_plus_Monolithe",
+        "delta_LinMono_minus_Lin", "p_LinMono_vs_Lin", "q_BH_LinMono_vs_Lin",
     ]
     print(df[cols].to_string(index=False))
