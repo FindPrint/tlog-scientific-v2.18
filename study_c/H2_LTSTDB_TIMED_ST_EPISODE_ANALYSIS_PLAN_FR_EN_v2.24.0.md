@@ -15,7 +15,7 @@ La cible est une annotation experte d'épisode ST, pas un infarctus, un syndrome
 
 - Utiliser les 80 premiers enregistrements distincts par patient, selon l'ordre du fichier `RECORDS` de LTSTDB 1.0.0. La sélection de la première ligne par identifiant de patient suit le code déjà utilisé en B2. `s2` et `s3` désignent le nombre de dérivations ECG, pas des centres géographiques.
 - Prédicteurs : horodatages et catégories de battements `.atr`, métadonnées `.hea` déjà présentes dans le cache Stage B. Nouvelle variable cible : annotations horodatées `.sta` uniquement (protocole A). Aucun signal `.dat`, `.stb`, `.stc`, `.cnt`, diagnostic final ou médicament n'entre dans le modèle.
-- Vérifier chaque fichier cible contre `SHA256SUMS.txt`; archiver les noms, tailles, empreintes, exclusions et versions logicielles. Ne pas copier les enregistrements individuels dans Git.
+- Vérifier chaque fichier cible contre `SHA256SUMS.txt`; archiver les noms, tailles, empreintes, exclusions et versions logicielles. Le manifeste utilisé est épinglé par son SHA-256 dans l'amendement pré-modèle H2. Ne pas copier les enregistrements individuels dans Git.
 - Les enregistrements ont des durées différentes. N'utiliser que les instants où la fenêtre passée, les annotations antérieures et l'horizon futur complet sont observables.
 
 ### 3. Cible et unité temporelle
@@ -33,7 +33,7 @@ Comparer trois modèles logistiques L2 ayant la même procédure d'apprentissage
 
 1. **HRV de base** : âge, sexe, fréquence cardiaque moyenne, SDNN, RMSSD et pNN50 dans les 30 minutes précédentes.
 2. **HRV + résidu linéaire d'échelle** : modèle 1, plus les résidus de prédiction de `u(32)` et `u(64)` par régression linéaire apprise sur `D(t)` et `u(16,t)` dans les seuls patients d'apprentissage.
-3. **HRV + résidu TLog** : modèle 1, plus les résidus de prédiction de `u(32)` et `u(64)` par le flot de Bernoulli du projet, avec `(s,R,a)` ajustés exclusivement sur les fenêtres des patients d'apprentissage. Le code, la fonction de coût, les contraintes et la règle d'échec numérique seront publiés avant l'analyse des `.sta`.
+3. **HRV + résidu TLog** : modèle 1, plus les résidus de prédiction de `u(32)` et `u(64)` par le flot de Bernoulli du projet, avec `(s,R,a)` ajustés exclusivement sur les fenêtres des patients d'apprentissage. Le code, la fonction de coût, les contraintes et la règle d'échec numérique seront publiés avant tout ajustement de modèle.
 
 Utiliser les mêmes patients, fenêtres, entrées HRV, folds et procédures de seuil pour les trois modèles. Standardiser les prédicteurs à partir du seul ensemble d'apprentissage de chaque pli; régularisation L2 `C=1` fixe, sans recherche d'hyperparamètre. En cas d'ajustement non identifiable ou d'échec numérique, déclarer le modèle non estimable pour le pli et ne pas remplacer le résultat par une valeur favorable.
 

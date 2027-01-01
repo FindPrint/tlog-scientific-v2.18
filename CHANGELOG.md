@@ -1,5 +1,15 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r6] — 2027-01-01 (Porte de faisabilité H2 LTSTDB passée; amendement pré-modèle)
+### Préservation historique stricte
+- `v2.24.0-protocol-draft-r5` (`9c3a8f8`) demeure inchangé et précède le téléchargement des `.sta`.
+
+### H2 — vérification d'annotations uniquement
+- **Source temporelle vérifiée** : `80/80` fichiers `.sta` protocole A de LTSTDB 1.0.0 concordent avec les SHA-256 officiels; fichiers individuels conservés uniquement dans le cache local ignoré par Git.
+- **Porte pré-modèle** : `62` patients avec et `18` sans événement ischémique, `954` débuts combinés connus, `989` fenêtres potentielles positives, `4 729` négatives, `1 259` exclues, `1 429,5` heures potentielles; les cinq plis contiennent des cas positifs. Tous les seuils de faisabilité de r5 passent.
+- **Amendement de mise en œuvre** (`study_c/H2_LTSTDB_PREMODEL_AMENDMENT_FR_EN_v2.24.0.md`) : décodeur `wfdb==7.2.0`, traitement explicite des épisodes censurés aux bords, règles RR/échelles, données démographiques manquantes et résidualiseurs cross-fittés, fixés avant tout ajustement prédictif.
+- **Portée** : cette étape est une faisabilité sur annotations rétrospectives. Aucune caractéristique ECG de fenêtre, aucun modèle ni aucune performance prédictive n'a été calculé dans r6.
+
 ## [2.24.0-protocol-draft-r5] — 2027-01-01 (Plan H2 horodaté LTSTDB verrouillé avant lecture des annotations)
 ### Préservation historique stricte
 - `v2.24.0-protocol-draft-r4` (`0fd4848`) et les tags précédents restent inchangés.
