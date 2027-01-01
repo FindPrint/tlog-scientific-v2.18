@@ -1,5 +1,7 @@
 # H2 — Résultats sur les épisodes ST horodatés de LTSTDB
 
+> [Correction des délais r9 / Lead-time correction](H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md) · [Audit de clôture r10 / Closeout audit](H2_AUDIT_R10_FR_EN.md)
+
 **Version d'analyse :** `v2.24.0-protocol-draft-r8`
 
 **Statut :** analyse rétrospective exploratoire, estimable, sans portée diagnostique ni thérapeutique.

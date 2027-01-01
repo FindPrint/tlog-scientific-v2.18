@@ -1,5 +1,12 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r10] — 2027-01-01 (clôture de H2)
+
+- [Audit bilingue et preuve](study_c/H2_AUDIT_R10_FR_EN.md) des cinq comptages restés ouverts en r9. Le [script hors ligne](study_c/audit_h2_ltstdb.py) retrouve les 5 634 fenêtres et contrôle les 240 fichiers source. La [référence agrégée](study_c/design_artifacts/h2_r9_audit.json) est vérifiée dans les deux jobs Stage C après recalcul.
+- Selon les bornes retenues, l’audit trouve 191 fins d’épisode strictes ou 193 chevauchements ischémiques de durée positive, 499 contacts ou 498 chevauchements de durée positive pour les épisodes liés à la fréquence cardiaque. Il distingue 3 504 transitions RR valide vers rejeté de 3 503 fenêtres avec une paire non contiguë. La RMSSD varie de plus de 10 % dans 71 fenêtres.
+- Sur 665 débuts évaluables, 391 peuvent être premiers dans au moins un horizon. Le maximum de 329 détections avec connaissance du futur est vérifié par programmation dynamique, sélection gloutonne et rejeu des alertes. Le rapport documente aussi les 77 fenêtres positives où le prochain début chronologique tombe pendant la garde.
+- H2 reste exploratoire et négative, avec 3 détections et 13 fausses alertes pour TLog, contre 1 et 7 pour le linéaire. Le moteur et les trois sorties Stage C de r9 sont conservés. La note précise que le correctif `a1ab37f` a retiré `optimizer_cost` et `optimizer_optimality`.
+
 ## [2.24.0-protocol-draft-r9] — 2027-01-01 (contre-revue H2 r8, correction CSV et diagnostics)
 ### Préservation historique
 - Le tag `v2.24.0-protocol-draft-r8` et le commit `db4a21975116f5b08e78487c1ee41753f7f29c13` restent la référence historique r8; aucune réécriture de l’historique.

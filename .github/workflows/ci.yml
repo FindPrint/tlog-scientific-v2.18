@@ -169,3 +169,9 @@ jobs:
           PY=".venv/bin/python"
           if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
           "$PY" scripts/verify_ci_contract.py --manifest STAGE_C_SHA256SUMS_v2.24.0.txt --target-dir study_c/results --label "StageC"
+
+      - name: Replay H2 window and oracle audit offline against the new Stage C summary
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" -B study_c/audit_h2_ltstdb.py --check

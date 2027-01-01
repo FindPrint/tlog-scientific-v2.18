@@ -1,5 +1,7 @@
 # H2 — contre-revue r8 et corrections de transparence r9
 
+> **Suivi r10 / r10 follow-up** — Les comptages indiqués ci-dessous comme restant à reproduire en r9 sont vérifiés dans [l’audit de clôture](H2_AUDIT_R10_FR_EN.md). The [closeout audit](H2_AUDIT_R10_FR_EN.md#english) resolves the counts that were pending at r9.
+
 **Référence historique conservée :** `v2.24.0-protocol-draft-r8`, commit `db4a21975116f5b08e78487c1ee41753f7f29c13`.
 
 **Portée de cette note :** corrections de rapport et diagnostics post hoc. Le protocole r5, l’amendement r6, l’implémentation r7 et les résultats r8 restent des références historiques. Cette révision ne change ni les données, ni les plis, ni les caractéristiques, ni les seuils, ni les règles d’alerte, ni le contraste principal. Elle corrige la colonne de délai du CSV et rend visibles des diagnostics d’ajustement et de pli.

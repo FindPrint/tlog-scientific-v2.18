@@ -1,0 +1,112 @@
+{
+  "engine_sha256": "682044886b1660cdca7b10238b0d5c5fdbc794e910bdaf77a5ca6846a2e04a30",
+  "oracle": {
+    "distinct_first": 391,
+    "evaluable": 665,
+    "exact_dp": 329,
+    "greedy": 329,
+    "observed_onsets": 954,
+    "positive_slots": 986,
+    "r9_matcher_with_known_labels": 329
+  },
+  "patients_with_slots": 79,
+  "positive_slots": 986,
+  "scope": "H2 r9 retrospective audit, fixed eligibility and matching, no refit",
+  "source": {
+    "dataset": "PhysioNet LTSTDB 1.0.0",
+    "manifest_sha256": "88b8c6d17451d758defb3355526430d607f0eeccf7fc9bb7dc992cde212c220e",
+    "records_sha256": "9b959ea7d31f4b14a28e8271ee4758ace6bcd436a8f044c912cbf232b5ba6ec7",
+    "verified_records": 80,
+    "verified_target_files": 240,
+    "wfdb_version": "7.2.0"
+  },
+  "summary_diagnostics": {
+    "paired_fits": {
+      "all_R_at_bound": 25,
+      "all_fits": 25,
+      "all_tlog_higher_wrmse_u32": 25,
+      "all_tlog_higher_wrmse_u64": 18,
+      "crossfit_R_at_bound": 20,
+      "crossfit_fits": 20,
+      "crossfit_tlog_higher_wrmse_u32": 20,
+      "crossfit_tlog_higher_wrmse_u64": 14,
+      "final_R_at_bound": 5,
+      "final_fits": 5,
+      "final_tlog_higher_wrmse_u32": 5,
+      "final_tlog_higher_wrmse_u64": 4
+    },
+    "pearson_across_five_folds": {
+      "base": {
+        "test_window_vs_mean_score": -0.882898,
+        "train_patient_weighted_vs_mean_score": 0.902319
+      },
+      "linear": {
+        "test_window_vs_mean_score": -0.881666,
+        "train_patient_weighted_vs_mean_score": 0.899384
+      },
+      "tlog": {
+        "test_window_vs_mean_score": -0.8796,
+        "train_patient_weighted_vs_mean_score": 0.897615
+      }
+    }
+  },
+  "valid_slots": 5634,
+  "window_counts": {
+    "multiple_admissible_onsets": {
+      "all": 425,
+      "positive": 425
+    },
+    "onset_in_guard": {
+      "all": 129,
+      "positive": 77
+    },
+    "rmssd_abs_relative_gt_10pct": {
+      "all": 71,
+      "positive": 14
+    },
+    "rmssd_decrease_gt_10pct": {
+      "all": 2,
+      "positive": 0
+    },
+    "rmssd_increase_gt_10pct": {
+      "all": 69,
+      "positive": 14
+    },
+    "rmssd_relative_defined": {
+      "all": 5634,
+      "positive": 986
+    },
+    "rr_nonadjacent_pair": {
+      "all": 3503,
+      "positive": 646
+    },
+    "rr_valid_to_invalid": {
+      "all": 3504,
+      "positive": 646
+    },
+    "rtst_closed": {
+      "all": 499,
+      "positive": 29
+    },
+    "rtst_positive_duration": {
+      "all": 498,
+      "positive": 29
+    },
+    "st_positive_duration": {
+      "all": 193,
+      "positive": 77
+    },
+    "st_positive_duration_left_censored": {
+      "all": 5,
+      "positive": 3
+    },
+    "st_strict": {
+      "all": 191,
+      "positive": 75
+    },
+    "st_strict_left_censored": {
+      "all": 3,
+      "positive": 1
+    }
+  }
+}

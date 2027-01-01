@@ -15,7 +15,7 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 > - **Flot $T_{\log}$ (`PhysioNet ltstdb`, `74` Holters 24 h)** : en prédiction future `4–6 h` sur la configuration `s3` (`3` dérivations, `n = 14`), le flot (`RMSE = 0.12281`) fait **`+0.01245 [+0.00085; +0.02544]` (`+11.3 %` d'erreur)** face à `OLS_D_u16` (`0.11035`) utilisant exactement les mêmes entrées, et `0.09730` pour `(âge, sexe, u(16))`. L'ischémie sur enregistrement entier est **`not_estimable_single_class`** sur `s3` (`14/14` positifs).
 > - **Contrôle matériel (`autonomic-aging-cardiovascular`)** : PhysioNet code **`0 = hommes`, `1 = femmes`**. La sélection originale `v2.23.0` (`Sex == 1`) portait sur **30 femmes** (`0.3556–0.5289`) ; la `v2.23.1` conserve ce groupe réétiqueté et ajoute **30 hommes** (`Sex == 0`, `0.3911–0.6267`). Aucune des 6 AUC ne dépasse `0.70`, sans exclure totalement un biais matériel (non-appariement individuel strict).
 > - **H2 — épisodes ST horodatés (PhysioNet LTSTDB)** : étude rétrospective exploratoire sur `80` dossiers, dont `79` scorés. TLog détecte `3/665` événements évaluables contre `1/665` pour le résidu linéaire; la différence est `+0,30` point de sensibilité (`IC95 % bootstrap [0; +0,76]` point). Le faible rappel et l'IC qui inclut zéro ne démontrent pas d'utilité prédictive clinique. Les labels sont des annotations ECG d'épisodes ST, pas des diagnostics d'infarctus. [Rapport détaillé FR/EN](study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md).
-> - **Contre-revue r8 / correction r9** : le délai médian par pli est corrigé et la borne active du résidualiseur TLog est rapportée (`R=2,5` dans `25/25` ajustements documentés). Les résultats prédictifs principaux restent inchangés. [Note bilingue et limites](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md).
+> - **Clôture H2 r10.** L’[audit des fenêtres et des alertes](study_c/H2_AUDIT_R10_FR_EN.md) retrouve un maximum théorique de **329/665** avec connaissance du futur. Le modèle TLog détecte **3/665** avec 13 fausses alertes, le modèle linéaire **1/665** avec 7. La [correction r9](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md) documente les délais et la borne active de `R` dans 25/25 ajustements.
 
 ---
 
@@ -28,6 +28,7 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 | **Programme prospectif `v2.24.0` (H1 protocole FR/EN, faisabilité, TRIPOD+AI, théorie H3, contrat H4)** | 👉 **[study_c/H1_PROTOCOL_v2.24.0_FR.md](study_c/H1_PROTOCOL_v2.24.0_FR.md)** · **[study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md](study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md)** · **[study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md](study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md)** |
 | **Résultats H2 LTSTDB, analyse rétrospective bilingue & reproduction** | 👉 **[study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md](study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md)** · [`study_c/run_h2_ltstdb_timed_st.py`](study_c/run_h2_ltstdb_timed_st.py) |
 | **Contre-revue H2 r8, correction du CSV et diagnostics r9 (FR/EN)** | 👉 **[study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md)** |
+| **Clôture H2 r10, audit des fenêtres et plafond exact (FR/EN)** | [Rapport et preuve](study_c/H2_AUDIT_R10_FR_EN.md) · [Script](study_c/audit_h2_ltstdb.py) · [Résultats agrégés](study_c/design_artifacts/h2_r9_audit.json) |
 | **Inventaire exact du périmètre des données en Git & licences** | 👉 **[data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)** |
 | **Standalone English overview** | 👉 **[ENGLISH.md](ENGLISH.md)** |
 | **Vérifier le statut daté du protocole Étape B (`3d9bbe5`)** | 👉 **[study_b/PROTOCOL_STATUS_v2.23.1.md](study_b/PROTOCOL_STATUS_v2.23.1.md)** |
@@ -44,21 +45,23 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 # Linux / macOS (.venv)
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -e ".[h2]"
 sha256sum -c SHA256SUMS.txt
 rm -rf results/* && .venv/bin/python reproduce.py && .venv/bin/pytest -v
 .venv/bin/python scripts/verify_ci_contract.py --manifest RESULTS_SHA256SUMS_v2.23.0.txt --target-dir results --label MainResults
 .venv/bin/python study_b/fetch_stage_b_sources.py
 rm -rf study_b/results/* && .venv/bin/python study_b/run_stage_b1_pancreas_emtab6134.py && .venv/bin/python study_b/run_stage_b2_tlog_flow_ltstdb.py
 .venv/bin/python scripts/verify_ci_contract.py --manifest STAGE_B_SHA256SUMS_v2.23.1.txt --target-dir study_b/results --label StageB
-.venv/bin/python -m pip install -e ".[h2]"
 .venv/bin/python study_c/run_h2_ltstdb_timed_st.py
 .venv/bin/python scripts/verify_ci_contract.py --manifest STAGE_C_SHA256SUMS_v2.24.0.txt --target-dir study_c/results --label StageC
+.venv/bin/python -B study_c/audit_h2_ltstdb.py --check
 ```
 
 ```powershell
 # Windows (.venv)
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -e ".[h2]"
 Remove-Item -Force results\*
 .venv\Scripts\python.exe reproduce.py
 .venv\Scripts\python.exe -m pytest -v
@@ -68,9 +71,9 @@ Remove-Item -Force study_b\results\*
 .venv\Scripts\python.exe study_b\run_stage_b1_pancreas_emtab6134.py
 .venv\Scripts\python.exe study_b\run_stage_b2_tlog_flow_ltstdb.py
 .venv\Scripts\python.exe scripts\verify_ci_contract.py --manifest STAGE_B_SHA256SUMS_v2.23.1.txt --target-dir study_b/results --label StageB
-.venv\Scripts\python.exe -m pip install -e ".[h2]"
 .venv\Scripts\python.exe study_c\run_h2_ltstdb_timed_st.py
 .venv\Scripts\python.exe scripts\verify_ci_contract.py --manifest STAGE_C_SHA256SUMS_v2.24.0.txt --target-dir study_c/results --label StageC
+.venv\Scripts\python.exe -B study_c\audit_h2_ltstdb.py --check
 ```
 
 ---
@@ -93,5 +96,5 @@ tlog-scientific-v2.18/
 ├── RESULTS_SHA256SUMS_v2.23.0.txt               # 26 sorties principales results/
 ├── STAGE_B_SHA256SUMS_v2.23.1.txt               # 12 sorties agrégées study_b/results/
 ├── STAGE_C_SHA256SUMS_v2.24.0.txt               # 3 sorties agrégées study_c/results/
-└── tests/                                        # 45 tests automatisés (Stages A–C + H1/H4)
+└── tests/                                        # Tests automatisés des étapes A à C et de l’audit H2
 ```
