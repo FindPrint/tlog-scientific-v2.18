@@ -1,5 +1,16 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r7] — 2027-01-01 (H2 quality gate passed; implementation and cross-fitting frozen)
+### Préservation historique stricte
+- Les tags r5 et r6 restent inchangés; le premier précède les `.sta`, le second publie la porte d'annotations.
+
+### H2 — implémentation pré-modèle
+- **Caractéristiques horodatées spécifiées et implémentées** (`study_c/run_h2_ltstdb_timed_st.py`) : fenêtres passées de 30 minutes, vérification des 80 `.atr/.hea/.sta`, échelles `u(2..64)`, HFD, trois modèles et validation imbriquée par patient.
+- **Résidus sans auto-ajustement de ligne** : résidualiseurs TLog et OLS pondérés à égalité par patient; résidus d'apprentissage obtenus par cross-fitting groupé, seuils choisis uniquement dans les plis internes, alertes avec période réfractaire définie.
+- **Porte qualité ECG passée avant modèle** : `5 634/5 718` fenêtres utilisables; `84` exclues pour moins de `1 000` RR valides; `665` événements évaluables; `986` fenêtres positives; `4 648` négatives; `1 408,5` heures valides; `62` patients avec événement évaluable, `17` sans événement mais avec fenêtres valides; cas positifs présents dans les cinq plis.
+- **Reproductibilité** : `wfdb==7.2.0` est une dépendance optionnelle H2 (Python `>=3.11`); tests unitaires ajoutés pour bords censurés, fusion des dérivations, appariement d'alertes et réfractarité.
+- Aucun résidualiseur, classifieur, score, seuil ou résultat prédictif n'a été calculé dans cette version.
+
 ## [2.24.0-protocol-draft-r6] — 2027-01-01 (Porte de faisabilité H2 LTSTDB passée; amendement pré-modèle)
 ### Préservation historique stricte
 - `v2.24.0-protocol-draft-r5` (`9c3a8f8`) demeure inchangé et précède le téléchargement des `.sta`.

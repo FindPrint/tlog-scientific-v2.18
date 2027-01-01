@@ -33,7 +33,8 @@ jobs:
           if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
           "$PY" -m pip install --upgrade pip
           "$PY" -m pip install -r requirements.txt
-          "$PY" -c "import sys, platform, numpy, pandas, scipy, pytest; print(platform.platform(), 'Python', sys.version.split()[0], 'numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'pytest', pytest.__version__)"
+          "$PY" -m pip install -e ".[h2]"
+          "$PY" -c "import sys, platform, numpy, pandas, scipy, pytest, wfdb; print(platform.platform(), 'Python', sys.version.split()[0], 'numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'pytest', pytest.__version__, 'wfdb', wfdb.__version__)"
 
       - name: Verify upstream SHA256SUMS.txt strictly before replay
         run: sha256sum -c SHA256SUMS.txt

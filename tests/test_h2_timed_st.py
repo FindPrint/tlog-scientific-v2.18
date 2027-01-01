@@ -1,0 +1,67 @@
+import numpy as np
+import pandas as pd
+
+from study_c.run_h2_ltstdb_timed_st import (
+    Record, _metric_at_threshold, _parse_st_intervals, _predict_residual,
+)
+
+
+def test_st_interval_parser_preserves_left_and_right_censoring_and_unions_leads():
+    samples = np.asarray([100, 200, 300, 400, 500, 600], dtype=np.int64)
+    notes = [
+        "(st0-51", "(st1-51", "st0-50)", "st1-50)",
+        "st2-50)", "(st0-51",
+    ]
+    intervals, counts = _parse_st_intervals(samples, notes, n_samples=1000, fs=1.0)
+    assert intervals == [(0.0, 500.0, False), (600.0, 1000.0, True)]
+    assert counts["ischemic_starts"] == 3
+    assert counts["ischemic_ends"] == 3
+    assert counts["left_censored_ischemic_ends"] == 1
+    assert counts["right_censored_ischemic_starts"] == 1
+
+
+def test_alarm_matching_counts_one_event_and_applies_refractory_period():
+    rec = Record(
+        record="s20011", patient="s2001", site="s2", fs=1.0, n_samples=10_000,
+        age=60.0, sex="M", qrs_samples=np.empty(0, dtype=np.int64),
+        qrs_types=np.empty(0, dtype=np.int32),
+        ischemic_intervals=[(1200.0, 1500.0, True)],
+    )
+    frame = pd.DataFrame({
+        "patient": ["s2001"] * 4,
+        "time_s": [0.0, 900.0, 1800.0, 2700.0],
+        "score": [0.9, 0.8, 0.1, 0.95],
+    })
+    per_patient, totals = _metric_at_threshold(frame, {"s2001": rec}, {"s2001": 0.8})
+    assert per_patient["s2001"]["events"] == 1
+    assert per_patient["s2001"]["detected"] == 1
+    assert per_patient["s2001"]["false_alarms"] == 0
+    assert totals["sensitivity"] == 1.0
+    assert totals["false_alarms_per_24h"] == 0.0
+
+
+def test_tlog_residualizer_matches_the_bernoulli_flow_solution():
+    frame = pd.DataFrame({
+        "D": [1.2, 1.5, 1.8],
+        "u16": [0.12, 0.20, 0.31],
+        "u32": [0.10, 0.18, 0.25],
+        "u64": [0.09, 0.16, 0.22],
+    })
+    params = np.asarray([0.8, 1.5, 0.5])
+    residual = _predict_residual({"kind": "tlog", "params": params}, frame)
+    s, R, a = params
+    expected = []
+    for b in (32.0, 64.0):
+        ell = np.log(b / 16.0)
+        rows = []
+        for D, u16, observed in zip(frame["D"], frame["u16"], frame[f"u{int(b)}"]):
+            k = s * (R - D)
+            if abs(k) < 1e-10:
+                predicted = u16 / (1.0 + a * u16 * ell)
+            else:
+                z = -k * ell
+                denominator = np.exp(z) - (a * u16 / k) * np.expm1(z)
+                predicted = u16 / denominator if denominator > 1e-12 else u16
+            rows.append(observed - predicted)
+        expected.append(rows)
+    np.testing.assert_allclose(residual, np.asarray(expected).T, rtol=1e-13, atol=1e-13)
