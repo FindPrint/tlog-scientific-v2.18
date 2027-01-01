@@ -26,6 +26,7 @@ This repository evaluates the **$T_{\log}$ framework**, its intact canonical **M
 - **H2 r8 counter-review, CSV correction and r9 diagnostics (FR/EN)**: [`study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md`](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md)
 - **H2 r10 closeout** — [Report and proof](study_c/H2_AUDIT_R10_FR_EN.md#english) · [Script](study_c/audit_h2_ltstdb.py) · [Aggregate results](study_c/design_artifacts/h2_r9_audit.json)
 - **H3 r11, proof, simulations, comparator results and reproduction (FR/EN)** — [Report](study_c/H3_RESULTS_R11_FR_EN.md) · [dated plan](study_c/H3_PLAN_R11_FR_EN.md) · [analytic proof](study_c/H3_PROOF_R11_FR_EN.md) · [tests](tests/test_h3_synthetic.py)
+- **H3b r12, matched-budget benchmark plan published before computation (FR/EN)** — [Plan](study_c/H3B_PLAN_R12_FR_EN.md) |
 - **H1 pancreatic cancer, PRODIGE-24 / PA.6 feasibility (FR/EN)** — [required external inventory](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [aggregate request draft, not sent](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md)
 - **Exact Git Data Scope & Licenses (`889` historical TCGA/CPTAC rows vs excluded Stage B/C sources)**: [`data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md`](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)
 - **Theorem ↔ Monolithe 2.17.0 ↔ Code Mapping**: [`TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md`](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)

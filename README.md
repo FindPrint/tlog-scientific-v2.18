@@ -31,6 +31,7 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 | **Contre-revue H2 r8, correction du CSV et diagnostics r9 (FR/EN)** | 👉 **[study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md)** |
 | **Clôture H2 r10, audit des fenêtres et plafond exact (FR/EN)** | [Rapport et preuve](study_c/H2_AUDIT_R10_FR_EN.md) · [Script](study_c/audit_h2_ltstdb.py) · [Résultats agrégés](study_c/design_artifacts/h2_r9_audit.json) |
 | **H3 r11, preuve, simulations, comparateurs et reproduction (FR/EN)** | [Rapport](study_c/H3_RESULTS_R11_FR_EN.md) · [Plan daté](study_c/H3_PLAN_R11_FR_EN.md) · [Preuve analytique](study_c/H3_PROOF_R11_FR_EN.md) · [Tests](tests/test_h3_synthetic.py) |
+| **H3b r12, plan du benchmark à budget égal avant calcul (FR/EN)** | [Plan publié](study_c/H3B_PLAN_R12_FR_EN.md) |
 | **H1 pancréas, faisabilité PRODIGE-24 / PA.6 (FR/EN)** | [Inventaire externe nécessaire](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [Demande agrégée, brouillon non envoyé](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) |
 | **Inventaire exact du périmètre des données en Git & licences** | 👉 **[data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)** |
 | **Standalone English overview** | 👉 **[ENGLISH.md](ENGLISH.md)** |

@@ -1,5 +1,10 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r12] — 2027-01-01 (plan H3b publié avant calcul)
+
+- Publication du [plan de benchmark H3b à budget égal](study_c/H3B_PLAN_R12_FR_EN.md) avant toute nouvelle simulation. Il prévoit une base OLS polynomiale générique, des erreurs de mesure sur x et D, une extrapolation explicite de l’ancre et des paramètres centrés en D.
+- Les méthodes de prévision utilisent les mêmes 4 096 trajectoires d’apprentissage et les mêmes cibles test par scénario. Les caractéristiques TLog d’entraînement sont obtenues hors pli à quatre plis. Aucun résultat H3b n’est revendiqué dans cette entrée.
+
 ## [2.24.0-protocol-draft-r11] — 2027-01-01 (H3 scale identification and synthetic forecast benchmark)
 
 - Plan H3 publié dans Git (commit `6466c64`) avant le premier calcul. La preuve C² construit deux trajectoires avec même passé et mêmes coefficients, mais futurs différents. La borne minimax absolue `1/12` concerne cette paire.
