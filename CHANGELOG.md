@@ -1,5 +1,16 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r4] — 2027-01-01 (H1 bootstrap stratifié aligné et intervalle précisé)
+### Préservation historique stricte
+- `v2.24.0-protocol-draft-r3` (`66796bc`) et les tags antérieurs restent inchangés.
+
+### Révision scientifique et reproductibilité
+- **Audit bootstrap additif H1** (`study_c/v2_24_h1_bootstrap_alignment.py`) : comparaison appariée Wald vs bootstrap non paramétrique par centre avec réestimation de `G(t)` à chaque tirage; `21` cellules synthétiques × `1 000` jeux × `1 000` tirages, plus deux sensibilités `B=5 000` avec `250` jeux chacune.
+- **Clarification du protocole** (`H1_PROTOCOL_v2.24.0_FR.md` / `_EN.md`) : r3 ne spécifiait pas le type d'intervalle; r4 fixe explicitement l'IC percentile bilatéral à `95 %` (quantiles interpolés linéairement), avec modèles de développement figés et signalement des tirages échoués.
+- **Résultats** : à la frontière `Δ_true = −0.010`, le faux succès Brier vaut `1.5–3.5 %` sous bootstrap; écart Wald/bootstrap jusqu'à `1.1` point pour `N≥309` et `1.6` point globalement. Pour `Δ_true = −0.015`, puissance bootstrap `52.6 %` à `N=2 500`; pour `−0.020`, `82.7 %` à `N=1 500`. Résultats conditionnels au modèle synthétique, sans validation clinique.
+- **Vérification exacte** : écart maximal `6.9823e-17` contre le Brier IPCW de référence sur échantillons dupliqués; zéro tirage avec plancher numérique de `G(t)` parmi les `23,5` millions de tirages enregistrés.
+- Tests étendus pour les contrats, les artefacts et le micro-contrôle exact; aucune donnée de survie individuelle ouverte, aucun contact avec un dépositaire.
+
 ## [2.24.0-protocol-draft-r3] — 2027-01-01 (Frontière du nul composite H1 & transparence Wald/Bootstrap)
 ### Préservation historique stricte
 - `v2.24.0-protocol-draft-r2` (`b390df6`) et les tags antérieurs restent inchangés.

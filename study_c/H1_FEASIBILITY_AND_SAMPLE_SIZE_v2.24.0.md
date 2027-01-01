@@ -1,4 +1,4 @@
-# Étude de faisabilité H1 & dimensionnement indépendant (v2.24.0-protocol-draft-r2)
+# Étude de faisabilité H1 & dimensionnement indépendant (v2.24.0-protocol-draft-r4)
 
 > **Verdict de faisabilité (Phase 0 — zéro nouvelle donnée de survie ouverte) : `NO_GO_OPEN_ACCESS_KEEP_VALIDATION_CLOSED`**  
 > L'inventaire des catalogues publics et de la littérature primaire (métadonnées uniquement, zéro issue individuelle ouverte) montre qu'**aucune cohorte publique en libre accès, sans recouvrement historique et suffisamment dimensionnée** ne réunit actuellement les conditions du protocole H1.  
@@ -27,7 +27,7 @@ La formule du critère 1 ($n = p / ((S - 1)\ln(1 - R^2_{\text{CS}}/S))$) donne d
 
 Exécutée par [`v2_24_h1_design_and_invariance.py`](v2_24_h1_design_and_invariance.py) → [`h1_riley_sample_size_grid.csv`](design_artifacts/h1_riley_sample_size_grid.csv) & [`h1_riley_sample_size_summary.json`](design_artifacts/h1_riley_sample_size_summary.json) :
 - **Design enrichi** : `1 000` réplications par cellule × `10` tailles `N_val ∈ {150, 250, 309, 350, 500, 750, 1000, 1500, 2000, 2500}` × **`5` scénarios calibrés par bissection déterministe** (`N_ref = 100 000`), `K = 6` centres équilibrés avec hétérogénéité du risque de base ($\sigma_{\text{centre}} = 0.12$), Modèle B marginalement calibré (absorbant la variance omise $\sigma_{\text{add}}^2$).
-- **Méthode d'inférence simulée** : l'IC utilisé pour la puissance est l'intervalle normal/Wald construit à partir de l'erreur-type appariée des contributions Brier IPCW. Le SAP prévoit un bootstrap apparié stratifié par centre (`5 000` tirages) avec réestimation de $\hat G(t)$ à chaque tirage. **Ces deux procédures ne sont pas identiques** : les résultats de puissance restent exploratoires et ne constituent pas le dimensionnement final tant qu'une simulation compatible avec le bootstrap n'a pas été faite, ou que le SAP n'a pas été modifié avant verrouillage.
+- **Méthodes d'inférence distinguées** : le tableau B ci-dessous conserve les résultats Wald de r3 pour assurer la traçabilité. L'audit additif r4 (§2.3) compare Wald et bootstrap percentile stratifié sur les mêmes jeux synthétiques et réestime $\hat G(t)$ à chaque tirage; il répond à l'écart de procédure identifié en r3. Les résultats restent conditionnels au modèle simulé et exploratoires pour une étude clinique.
 - **Scénarios calibrés** :
   - `null_0_000` : $\sigma_{\text{add}} = 0.000$, $\Delta_{\text{true}} = 0.000$ ($C_B = C_C = 0.6515$) ;
   - `margin_boundary_minus_0_0100` : frontière du nul composite $H_0: \Delta_{\text{Brier}} \ge -\delta$, $\sigma_{\text{add}} = 0.40286$, $\Delta_{\text{true}} = -0.0100$ (`C_B = 0.6469`, `C_C = 0.6747`) ;
@@ -48,7 +48,7 @@ Exécutée par [`v2_24_h1_design_and_invariance.py`](v2_24_h1_design_and_invaria
 
 *(Pourquoi la demi-largeur de `ΔBrier` est-elle plus grande ici que dans la simulation `v2.24` initiale ? Parce qu'un effet réel plus fort $\Delta_{\text{true}} = -0.0150$ exige un ajout $\sigma_{\text{add}} = 0.492$ contre `0.35` précédemment, ce qui augmente aussi la variance des différences appariées de Brier.)*
 
-### 2.2. Tableau B — Puissance empirique directe de la règle principale (`δ = 0.010`, `1 000` réplications / cellule)
+### 2.2. Tableau B — Résultats Wald de r3, puissance empirique directe (`δ = 0.010`, `1 000` réplications / cellule)
 
 Règle Brier seule : `ΔBrier_12m + 1.96 × SE_paired < −0.010`. Règle conjointe : idem **ET** `O/E ∈ [0.85, 1.15]` **ET** `pente ∈ [0.80, 1.25]`.
 
@@ -65,13 +65,37 @@ Règle Brier seule : `ΔBrier_12m + 1.96 × SE_paired < −0.010`. Règle conjoi
 | `2000` | `607.2` | `±0.00488` | `46.4 %` / `46.4 %` | `92.4 %` / `92.4 %` | `2.4 %` / `2.4 %` | `0.0 %` / `0.0 %` |
 | **`2500`** | `757.7` | `±0.00437` | **`52.4 %` / `52.4 %`** | `96.7 %` / `96.7 %` | `2.0 %` / `2.0 %` | `0.0 %` / `0.0 %` |
 
-**Enseignement majeur pour H1** :
+**Lecture des résultats Wald archivés de r3** :
 - À la frontière du nul composite (`Δ_true = −0.010`), le taux empirique de faux succès varie de `2.0–3.0 %` pour Brier seul (`2.5 %` à `N=1 000`) et de `0.9–2.5 %` pour la règle conjointe. À `1 000` répétitions, l'erreur Monte Carlo d'une proportion proche de `2.5 %` est d'environ `0.5` point de pourcentage; ces chiffres vérifient le scénario simulé, mais ne remplacent pas un contrôle sous le bootstrap final.
 - Le taux observé est `0.0 %` quand le vrai gain vaut `0.000`, et reste bas (`0–1.4 %`) pour le scénario intérieur du nul `−0.0075`. Le contrôle à la frontière `−0.010` est le scénario le plus directement pertinent pour la règle de succès.
 - En revanche, pour la règle stricte `IC95 % sup(ΔBrier_12m) < −0.010` :
-  - Sous `Δ_true = -0.0150` (`-1.5δ`), **`N = 2 500` ne dépasse encore que `52.4 %` de puissance** (aucune taille de la grille ≤ `2 500` n'atteint `80 %` !).
-  - Sous un effet plus marqué `Δ_true = -0.0200` (`-2.0δ`, `C: 0.643 → 0.706`), la puissance atteint **`83.7 %` à `N_val = 1 500`**.
-  - Conséquence directe : tant que `δ = 0.010` n'est pas validé cliniquement (ou si l'objectif reste un effet modeste de `-0.015`), **toute cohorte unique de `300–750` patients est sous-dimensionnée pour une démonstration confirmatoire** et devra être présentée comme une validation externe d'**estimation précise** (sans prétendre à une puissance de `80 %` sur la marge `δ`). Les puissances restent exploratoires car l'intervalle simulé est Wald, alors que le protocole prévoit un bootstrap stratifié par centre.
+  - Sous `Δ_true = -0.0150` (`-1.5δ`), `N = 2 500` donne `52.4 %` de puissance Brier Wald; aucune taille de cette grille n'atteint `80 %`.
+  - Sous `Δ_true = -0.0200` (`-2.0δ`), l'estimation Wald r3 atteint `83.7 %` à `N_val = 1 500`.
+  - La section §2.3 donne les résultats de l'audit bootstrap r4 sur les scénarios et tailles recalculés. Dans les deux versions, une cohorte unique de `300–750` reste très insuffisante pour viser `80 %` de puissance quand l'effet réel est `−0.015`.
+
+### 2.3. Audit additif r4 — bootstrap percentile stratifié par centre
+
+Script [`v2_24_h1_bootstrap_alignment.py`](v2_24_h1_bootstrap_alignment.py) et sorties [`h1_bootstrap_vs_wald_alignment_grid.csv`](design_artifacts/h1_bootstrap_vs_wald_alignment_grid.csv) / [`h1_bootstrap_vs_wald_alignment_summary.json`](design_artifacts/h1_bootstrap_vs_wald_alignment_summary.json). Sur les mêmes jeux générés pour chaque ligne, l'audit compare l'intervalle normal/Wald à un bootstrap apparié non paramétrique rééchantillonné dans chaque centre, avec réestimation de $\hat G(t)$ à chaque tirage et modèles de développement figés. Dans la règle conjointe, les contrôles de calibration `O/E` et pente sont évalués une fois sur chaque échantillon externe simulé; seul l'IC de différence Brier est bootstrapé.
+
+Le r3 prévoyait `B = 5 000`, réestimation de $\hat G(t)$ et graine fixe, mais **ne spécifiait pas** si l'intervalle devait être percentile, BCa ou studentisé. Le protocole r4 fixe la convention **percentile bilatérale à 95 %**, avec quantiles $q_{0.025}$ et $q_{0.975}$ interpolés linéairement (NumPy `method="linear"`). C'est une précision méthodologique explicite apportée en r4, et non une propriété déjà verrouillée en r3.
+
+- Grille principale : `3` scénarios (`Δ_true = −0.010`, `−0.015`, `−0.020`) × `7` tailles (`N = 150, 309, 750, 1 000, 1 500, 2 000, 2 500`) × `1 000` jeux externes × `1 000` rééchantillonnages bootstrap par jeu. Sensibilité `B = 5 000` : deux cellules à `N = 309` et `1 000`, avec `250` jeux chacune.
+- Auto-contrôle de l'implémentation rapide du bootstrap contre le calcul IPCW direct sur des échantillons physiquement dupliqués : écart absolu maximal `6.9823 × 10⁻¹⁷` sur `12` tirages de test. Aucun plancher numérique de $G(t)$ n'a été activé dans les `23,5` millions de tirages enregistrés.
+- Comparaison des taux de succès Wald vs percentile bootstrap à la frontière `Δ_true = −0.010` :
+
+| `N_val` | Brier seul (Wald / bootstrap) | Règle conjointe calibration (Wald / bootstrap) | Couverture 95 % (Wald / bootstrap) |
+|---:|---:|---:|---:|
+| `150` | `3.3 %` / `3.5 %` | `1.2 %` / `1.3 %` | `94.7 %` / `94.2 %` |
+| `309` | `2.1 %` / `2.1 %` | `1.7 %` / `1.7 %` | `95.1 %` / `94.9 %` |
+| `750` | `1.5 %` / `1.6 %` | `1.5 %` / `1.6 %` | `95.6 %` / `95.2 %` |
+| `1 000` | `2.1 %` / `2.6 %` | `2.1 %` / `2.6 %` | `95.4 %` / `94.3 %` |
+| `1 500` | `2.3 %` / `2.3 %` | `2.3 %` / `2.3 %` | `95.3 %` / `94.9 %` |
+| `2 000` | `2.9 %` / `3.1 %` | `2.9 %` / `3.1 %` | `94.3 %` / `94.3 %` |
+| `2 500` | `1.8 %` / `2.0 %` | `1.8 %` / `2.0 %` | `94.9 %` / `94.7 %` |
+
+- Les taux Brier Wald/bootstrap diffèrent d'au plus `1,1` point de pourcentage pour `N ≥ 309`, et d'au plus `1,6` point sur toute la grille. À `N = 309`, sous `Δ_true = −0.015`, la puissance Brier est `11,0 %` / `11,8 %`; à `N = 2 500`, `52,4 %` / `52,6 %`. Sous un effet plus fort `Δ_true = −0.020`, elle est `82,5 %` / `82,7 %` à `N = 1 500`, `92,9 %` / `92,9 %` à `N = 2 000`, et `97,5 %` / `97,6 %` à `N = 2 500`.
+- Ces écarts sont du même ordre que l'incertitude Monte Carlo avec `1 000` jeux externes par cellule; ils ne démontrent pas une équivalence des procédures. Le contrôle `B = 5 000` n'a que `250` jeux par cellule et est lui aussi imprécis pour estimer les taux de succès. La conclusion utile est plus limitée : dans ce modèle, les deux règles donnent des taux proches; la cible `−0.015` n'atteint pas `80 %` même à `N = 2 500`, alors que `−0.020` dépasse `80 %` à `N = 1 500`.
+- Limites : survie exponentielle, censure indépendante non informative, six centres équilibrés avec hétérogénéité de risque de base, prédictions du modèle de développement figées (aucune incertitude de leur estimation). Il s'agit d'une simulation synthétique conditionnelle, pas d'une validation clinique ni d'une recommandation de traitement. La calibration de l'intervalle et la puissance doivent encore être évaluées dans des scénarios de censure dépendante, de centres déséquilibrés et d'incertitude des coefficients avant d'en faire un dimensionnement confirmatoire.
 
 ---
 

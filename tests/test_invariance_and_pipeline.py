@@ -624,6 +624,44 @@ class TestV224ProspectiveH1InvarianceSizingAndH4Contract(unittest.TestCase):
         self.assertEqual(by_id["11746931_a_at"]["representative_public_id"], "M13436.1")
         self.assertEqual(by_id["11760635_at"]["ensembl"], "---")
 
+    def test_v224_h1_bootstrap_alignment_artifact_and_exactness(self):
+        import importlib.util
+
+        script = ROOT / "study_c" / "v2_24_h1_bootstrap_alignment.py"
+        spec = importlib.util.spec_from_file_location("h1_bootstrap_alignment", script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        exactness_diff = mod._verify_bootstrap_exactness()
+        self.assertLess(exactness_diff, 1e-13)
+
+        artifacts = ROOT / "study_c" / "design_artifacts"
+        summary = json.loads((artifacts / "h1_bootstrap_vs_wald_alignment_summary.json").read_text(encoding="utf-8"))
+        self.assertFalse(summary["uses_real_patient_data"])
+        self.assertEqual(summary["inference_method"]["interval"], "two-sided 95% percentile interval; q0.025/q0.975 with NumPy method='linear'")
+        self.assertEqual(summary["inference_method"]["introduced_in"], "v2.24.0-protocol-draft-r4")
+        self.assertTrue(summary["inference_method"]["r3_interval_type_was_unspecified"])
+        self.assertEqual(summary["total_bootstrap_draws"], 23_500_000)
+        self.assertEqual(summary["total_floored_g_boot_draws"], 0)
+        self.assertAlmostEqual(summary["max_abs_brier_power_rate_difference_n_ge_309"], 0.011, places=12)
+        self.assertAlmostEqual(summary["max_abs_brier_power_rate_difference_all_n"], 0.016, places=12)
+
+        grid = pd.read_csv(artifacts / "h1_bootstrap_vs_wald_alignment_grid.csv")
+        self.assertEqual(len(grid), 21)
+        self.assertEqual(
+            set(grid["scenario"]),
+            {"margin_boundary_minus_0_0100", "target_1p5x_minus_0_0150", "strong_2p0x_minus_0_0200"},
+        )
+        self.assertEqual(set(grid["n_validation"]), {150, 309, 750, 1000, 1500, 2000, 2500})
+        self.assertTrue((grid["n_boot"] == 1000).all())
+        self.assertEqual(int(grid["floored_g_boot_draws"].sum()), 0)
+        target = grid[grid["scenario"] == "target_1p5x_minus_0_0150"]
+        self.assertLess(float(target["rate_brier_only_sap_boot_pct"].max()), 0.80)
+        strong_1500 = grid[(grid["scenario"] == "strong_2p0x_minus_0_0200") & (grid["n_validation"] == 1500)].iloc[0]
+        self.assertGreaterEqual(float(strong_1500["rate_brier_only_sap_boot_pct"]), 0.80)
+        sensitivity = summary["b5000_sensitivity_check"]
+        self.assertEqual({row["n_validation"] for row in sensitivity}, {309, 1000})
+        self.assertTrue(all(row["n_boot"] == 5000 and row["m_outer"] == 250 for row in sensitivity))
+
     def test_v224_h4_data_contract_enforces_integrity_overlap_and_dual_impl(self):
         import importlib.util
         import tempfile
