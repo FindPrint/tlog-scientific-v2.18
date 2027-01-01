@@ -31,11 +31,13 @@ jobs:
 
       - name: Empty results/ and run full deterministic pipeline from scratch
         run: |
+          mkdir -p /tmp/ref_results
+          cp -r results/* /tmp/ref_results/
           rm -rf results/*
           .venv/bin/python reproduce.py
 
       - name: Run pytest verbose suite (Stage A + Stage B contracts)
         run: .venv/bin/pytest -v
 
-      - name: Verify 26-file empty-dir contract, zero path leaks, and RESULTS checksums
-        run: .venv/bin/python scripts/verify_ci_contract.py
+      - name: Verify 26-file empty-dir contract, zero path leaks, byte score, and numeric parity
+        run: .venv/bin/python scripts/verify_ci_contract.py --ref-dir /tmp/ref_results
