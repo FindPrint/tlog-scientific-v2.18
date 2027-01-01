@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from study_c.run_h2_ltstdb_timed_st import (
-    Record, _metric_at_threshold, _parse_st_intervals, _predict_residual,
+    Record, _bootstrap_primary, _metric_at_threshold, _parse_st_intervals, _predict_residual,
 )
 
 
@@ -65,3 +65,38 @@ def test_tlog_residualizer_matches_the_bernoulli_flow_solution():
             rows.append(observed - predicted)
         expected.append(rows)
     np.testing.assert_allclose(residual, np.asarray(expected).T, rtol=1e-13, atol=1e-13)
+
+
+def test_patient_bootstrap_reports_paired_intervals_for_all_h2_metrics():
+    patient_metrics = {}
+    for model, detected in (("base", [0, 1, 0, 1]), ("linear", [0, 1, 1, 1]), ("tlog", [1, 1, 1, 1])):
+        patient_metrics[model] = {}
+        for idx, pid in enumerate(("p1", "p2", "p3", "p4")):
+            patient_metrics[model][pid] = {
+                "events": 1,
+                "detected": detected[idx],
+                "false_alarms": idx % 2,
+                "hours": 12.0,
+                "lead_times": [float(600 + idx * 60)] if detected[idx] else [],
+            }
+
+    patient_scores = {
+        model: {
+            "p1": (np.asarray([1]), np.asarray([0.4])),
+            "p2": (np.asarray([0]), np.asarray([0.3])),
+            "p3": (np.asarray([0]), np.asarray([0.2])),
+            "p4": (np.asarray([0]), np.asarray([0.1])),
+        }
+        for model in ("base", "linear", "tlog")
+    }
+    result = _bootstrap_primary(patient_metrics, patient_scores)
+    assert result["metrics"]["tlog"]["event_sensitivity"] == [1.0, 1.0]
+    assert result["metrics"]["tlog"]["false_alarms_per_24h"] == [0.0, 2.0]
+    assert result["metrics"]["tlog"]["ppv"] == [0.5, 1.0]
+    assert result["metrics"]["tlog"]["median_lead_minutes"][0] > 0
+    assert result["delta_event_sensitivity"]["tlog_minus_linear"][0] <= 0.25
+    assert result["delta_event_sensitivity"]["tlog_minus_linear"][1] >= 0.25
+    assert result["valid_replicates"]["tlog"]["median_lead_minutes"] == 5000
+    assert result["valid_replicates"]["tlog"]["window_level_pr_auc_descriptive"] == 5000
+    assert result["metrics"]["tlog"]["window_level_pr_auc_descriptive"] == [0.0, 1.0]
+    assert result["paired_delta"]["window_level_pr_auc_descriptive"]["tlog_minus_linear"] == [0.0, 0.0]

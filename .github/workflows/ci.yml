@@ -1,4 +1,4 @@
-name: CI Reproducible Pipeline (v2.23.1)
+name: CI Reproducible Pipeline (v2.24.0 protocol draft)
 
 on:
   push:
@@ -116,3 +116,51 @@ jobs:
           PY=".venv/bin/python"
           if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
           "$PY" scripts/verify_ci_contract.py --manifest STAGE_B_SHA256SUMS_v2.23.1.txt --target-dir study_b/results --ref-dir "$RUNNER_TEMP/ref_stage_b" --label "StageB"
+
+  stage-c-h2-timed-st:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies and log scientific stack versions
+        run: |
+          python -m venv .venv
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" -m pip install --upgrade pip
+          "$PY" -m pip install -r requirements.txt
+          "$PY" -m pip install -e ".[h2]"
+          "$PY" -c "import sys, platform, numpy, pandas, scipy, wfdb; print(platform.platform(), 'Python', sys.version.split()[0], 'numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'wfdb', wfdb.__version__)"
+
+      - name: Cache verified public LTSTDB inputs (never committed to Git)
+        uses: actions/cache@v4
+        with:
+          path: inputs_stage_b/physionet_stage_b/ltstdb
+          key: stage-c-ltstdb-${{ hashFiles('study_c/run_h2_ltstdb_timed_st.py') }}
+
+      - name: Recompute timed H2 analysis from verified PhysioNet sources
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" study_c/run_h2_ltstdb_timed_st.py
+
+      - name: Verify Stage C aggregate result contract and cross-platform parity
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" scripts/verify_ci_contract.py --manifest STAGE_C_SHA256SUMS_v2.24.0.txt --target-dir study_c/results --label "StageC"

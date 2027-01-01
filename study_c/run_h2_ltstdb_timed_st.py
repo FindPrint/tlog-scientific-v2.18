@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Reproduce H2 timed LTSTDB ST-episode prediction under v2.24.0 r5/r6.
+"""Reproduce H2 LTSTDB analysis under v2.24.0 r5 plan, r6 amendment and r8 reporting.
 
 Raw PhysioNet inputs are verified and kept under inputs_stage_b (Git-ignored).
 Only aggregate feasibility and model metrics are written under study_c/results.
@@ -688,22 +688,76 @@ def _average_precision(y: np.ndarray, score: np.ndarray) -> float:
 
 
 def _bootstrap_primary(
-    patient_metrics: dict[str, dict[str, dict[str, Any]]]
+    patient_metrics: dict[str, dict[str, dict[str, Any]]],
+    patient_scores: dict[str, dict[str, tuple[np.ndarray, np.ndarray]]] | None = None,
 ) -> dict[str, Any]:
     ids = sorted(patient_metrics["tlog"])
     rng = np.random.default_rng(SEED)
-    values = {"base": [], "linear": [], "tlog": [], "delta_tlog_minus_linear": []}
+    metric_names = (
+        "event_sensitivity", "false_alarms_per_24h", "ppv", "median_lead_minutes",
+        "window_level_pr_auc_descriptive",
+    )
+    values = {
+        model: {metric: [] for metric in metric_names}
+        for model in ("base", "linear", "tlog")
+    }
+    delta_names = ("tlog_minus_linear", "tlog_minus_base")
+    deltas = {metric: {name: [] for name in delta_names} for metric in metric_names}
     for _ in range(BOOTSTRAPS):
-        sampled = rng.choice(ids, size=len(ids), replace=True)
-        sens: dict[str, float] = {}
+        sampled = rng.choice(ids, size=len(ids), replace=True).tolist()
+        sampled_metrics: dict[str, dict[str, float]] = {}
         for model in ("base", "linear", "tlog"):
-            events = sum(patient_metrics[model][pid]["events"] for pid in sampled)
-            detected = sum(patient_metrics[model][pid]["detected"] for pid in sampled)
-            sens[model] = detected / events if events else float("nan")
-            values[model].append(sens[model])
-        values["delta_tlog_minus_linear"].append(sens["tlog"] - sens["linear"])
-    return {key: [float(np.nanquantile(arr, 0.025)), float(np.nanquantile(arr, 0.975))]
-            for key, arr in values.items()}
+            rows = [patient_metrics[model][pid] for pid in sampled]
+            events = sum(row["events"] for row in rows)
+            detected = sum(row["detected"] for row in rows)
+            false_alarms = sum(row["false_alarms"] for row in rows)
+            hours = sum(row["hours"] for row in rows)
+            lead_times = [lead for row in rows for lead in row["lead_times"]]
+            current = {
+                "event_sensitivity": detected / events if events else float("nan"),
+                "false_alarms_per_24h": false_alarms / hours * 24.0 if hours else float("nan"),
+                "ppv": detected / (detected + false_alarms) if detected + false_alarms else float("nan"),
+                "median_lead_minutes": float(np.median(lead_times) / 60.0) if lead_times else float("nan"),
+            }
+            if patient_scores is not None:
+                sampled_y = np.concatenate([patient_scores[model][pid][0] for pid in sampled])
+                sampled_score = np.concatenate([patient_scores[model][pid][1] for pid in sampled])
+                current["window_level_pr_auc_descriptive"] = _average_precision(sampled_y, sampled_score)
+            sampled_metrics[model] = current
+            for metric, value in current.items():
+                values[model][metric].append(value)
+        for metric in metric_names:
+            for comparison, reference in (("tlog_minus_linear", "linear"), ("tlog_minus_base", "base")):
+                target_value = sampled_metrics["tlog"].get(metric, float("nan"))
+                reference_value = sampled_metrics[reference].get(metric, float("nan"))
+                deltas[metric][comparison].append(target_value - reference_value)
+
+    def interval(samples: list[float]) -> tuple[list[float], int]:
+        finite = np.asarray(samples, dtype=float)
+        finite = finite[np.isfinite(finite)]
+        if finite.size == 0:
+            return [float("nan"), float("nan")], 0
+        return [float(np.quantile(finite, 0.025)), float(np.quantile(finite, 0.975))], int(finite.size)
+
+    cis: dict[str, Any] = {
+        "metrics": {}, "valid_replicates": {}, "paired_delta": {},
+        "delta_event_sensitivity": {},
+    }
+    for model, model_values in values.items():
+        cis["metrics"][model] = {}
+        cis["valid_replicates"][model] = {}
+        for metric, samples in model_values.items():
+            ci, valid = interval(samples)
+            cis["metrics"][model][metric] = ci
+            cis["valid_replicates"][model][metric] = valid
+    for metric, comparisons in deltas.items():
+        cis["paired_delta"][metric] = {}
+        for name, samples in comparisons.items():
+            ci, valid = interval(samples)
+            cis["paired_delta"][metric][name] = ci
+            cis["valid_replicates"][f"delta_{metric}_{name}"] = valid
+    cis["delta_event_sensitivity"] = cis["paired_delta"]["event_sensitivity"]
+    return cis
 
 
 def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any], pd.DataFrame]:
@@ -817,14 +871,29 @@ def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any],
                 ),
             })
 
-    cis = _bootstrap_primary(patient_metrics)
+    bootstrap_scores = {
+        model: {
+            str(pid): (
+                group["y"].to_numpy(dtype=int), group["score"].to_numpy(dtype=float)
+            )
+            for pid, group in score_frame.groupby("patient", sort=False)
+        }
+        for model, score_frame in all_scores.items()
+    }
+    cis = _bootstrap_primary(patient_metrics, bootstrap_scores)
     delta = aggregate["tlog"]["sensitivity"] - aggregate["linear"]["sensitivity"]
     summary = {
         "status": "ESTIMABLE_EXPLORATORY_RETROSPECTIVE",
         "primary_contrast": "TLog minus linear-scale residual event sensitivity at each model's inner-selected <=1 false alert/24 eligible hours threshold",
         "primary_delta_sensitivity": delta,
-        "primary_delta_sensitivity_ci95_patient_bootstrap": cis["delta_tlog_minus_linear"],
-        "bootstrap_ci95_event_sensitivity": {m: cis[m] for m in models},
+        "primary_delta_sensitivity_ci95_patient_bootstrap": cis["delta_event_sensitivity"]["tlog_minus_linear"],
+        "bootstrap_ci95_event_sensitivity": {
+            m: cis["metrics"][m]["event_sensitivity"] for m in models
+        },
+        "bootstrap_ci95_patient_metrics": cis["metrics"],
+        "bootstrap_delta_event_sensitivity_ci95_patient": cis["delta_event_sensitivity"],
+        "bootstrap_paired_delta_ci95_patient_metrics": cis["paired_delta"],
+        "bootstrap_valid_replicates": cis["valid_replicates"],
         "metrics": aggregate,
         "thresholds_by_outer_fold": {
             m: {str(k): (None if not math.isfinite(v) else v) for k, v in values.items()}
@@ -845,7 +914,7 @@ def main() -> int:
     feasibility = feasibility_summary(records, source)
     if feasibility["status"] != "GO_TO_ECG_QUALITY_GATE":
         (OUT / "h2_ltstdb_timed_st_feasibility.json").write_text(
-            json.dumps(feasibility, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(feasibility, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         print("H2 stopped before features:", feasibility["stop_conditions"])
         return 0
@@ -859,7 +928,7 @@ def main() -> int:
     if quality_gate["status"] != "GO_TO_MODEL_FITTING":
         feasibility["status"] = quality_gate["status"]
         (OUT / "h2_ltstdb_timed_st_feasibility.json").write_text(
-            json.dumps(feasibility, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(feasibility, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         print("H2 stopped before fitting:", quality_gate["stop_conditions"])
         return 0
@@ -873,21 +942,21 @@ def main() -> int:
         }
         model_summary = {"status": "NON_ESTIMABLE", "reason": str(exc)}
         (OUT / "h2_ltstdb_timed_st_summary.json").write_text(
-            json.dumps(model_summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(model_summary, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         (OUT / "h2_ltstdb_timed_st_by_configuration.csv").write_text(
             "model,configuration,patients,evaluable_events,detected_events,event_sensitivity,false_alarms,eligible_patient_hours,false_alarms_per_24h,ppv,median_lead_minutes,window_level_pr_auc_descriptive\n",
-            encoding="utf-8",
+            encoding="utf-8", newline="\n",
         )
         (OUT / "h2_ltstdb_timed_st_feasibility.json").write_text(
-            json.dumps(feasibility, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(feasibility, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         print("H2 model non-estimable:", exc)
         return 0
 
     feasibility["status"] = "GO_MODEL_ESTIMATED"
     (OUT / "h2_ltstdb_timed_st_feasibility.json").write_text(
-        json.dumps(feasibility, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(feasibility, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
     model_summary["ecg_feature_quality"] = feasibility["ecg_feature_quality"]
     model_summary["source"] = {
@@ -897,7 +966,7 @@ def main() -> int:
         "scipy_version": scipy.__version__, "numpy_version": np.__version__,
     }
     (OUT / "h2_ltstdb_timed_st_summary.json").write_text(
-        json.dumps(model_summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(model_summary, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
     by_config.to_csv(OUT / "h2_ltstdb_timed_st_by_configuration.csv", index=False, lineterminator="\n")
     print(json.dumps({"status": model_summary["status"],

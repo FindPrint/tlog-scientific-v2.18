@@ -1,0 +1,362 @@
+{
+  "bootstrap_ci95_event_sensitivity": {
+    "base": [
+      0.0,
+      0.00528169014084507
+    ],
+    "linear": [
+      0.0,
+      0.00528169014084507
+    ],
+    "tlog": [
+      0.0,
+      0.010225407099597019
+    ]
+  },
+  "bootstrap_ci95_patient_metrics": {
+    "base": {
+      "event_sensitivity": [
+        0.0,
+        0.00528169014084507
+      ],
+      "false_alarms_per_24h": [
+        0.0,
+        0.38390837341019096
+      ],
+      "median_lead_minutes": [
+        37.96666666666667,
+        37.96666666666667
+      ],
+      "ppv": [
+        0.0,
+        0.25
+      ],
+      "window_level_pr_auc_descriptive": [
+        0.12504131229509644,
+        0.20208275928953756
+      ]
+    },
+    "linear": {
+      "event_sensitivity": [
+        0.0,
+        0.00528169014084507
+      ],
+      "false_alarms_per_24h": [
+        0.03240247372097381,
+        0.2428217201911715
+      ],
+      "median_lead_minutes": [
+        37.96666666666667,
+        37.96666666666667
+      ],
+      "ppv": [
+        0.0,
+        0.2777777777777778
+      ],
+      "window_level_pr_auc_descriptive": [
+        0.1250086952474775,
+        0.20264183945438977
+      ]
+    },
+    "tlog": {
+      "event_sensitivity": [
+        0.0,
+        0.010225407099597019
+      ],
+      "false_alarms_per_24h": [
+        0.05112660527155638,
+        0.44747823206800574
+      ],
+      "median_lead_minutes": [
+        26.333333333333332,
+        37.96666666666667
+      ],
+      "ppv": [
+        0.0,
+        0.4
+      ],
+      "window_level_pr_auc_descriptive": [
+        0.12477610821345869,
+        0.2034098939673577
+      ]
+    }
+  },
+  "bootstrap_delta_event_sensitivity_ci95_patient": {
+    "tlog_minus_base": [
+      0.0,
+      0.007564583046806945
+    ],
+    "tlog_minus_linear": [
+      0.0,
+      0.007564583046806945
+    ]
+  },
+  "bootstrap_paired_delta_ci95_patient_metrics": {
+    "event_sensitivity": {
+      "tlog_minus_base": [
+        0.0,
+        0.007564583046806945
+      ],
+      "tlog_minus_linear": [
+        0.0,
+        0.007564583046806945
+      ]
+    },
+    "false_alarms_per_24h": {
+      "tlog_minus_base": [
+        -0.03301394353631964,
+        0.2028195808637273
+      ],
+      "tlog_minus_linear": [
+        0.0,
+        0.22896461066138885
+      ]
+    },
+    "median_lead_minutes": {
+      "tlog_minus_base": [
+        -11.633333333333336,
+        0.0
+      ],
+      "tlog_minus_linear": [
+        -11.633333333333336,
+        0.0
+      ]
+    },
+    "ppv": {
+      "tlog_minus_base": [
+        -0.05555555555555555,
+        0.3333333333333333
+      ],
+      "tlog_minus_linear": [
+        -0.0625,
+        0.36363636363636365
+      ]
+    },
+    "window_level_pr_auc_descriptive": {
+      "tlog_minus_base": [
+        -0.0032352950766224207,
+        0.003828263609654194
+      ],
+      "tlog_minus_linear": [
+        -0.0017218418726124222,
+        0.00248737471358522
+      ]
+    }
+  },
+  "bootstrap_replicates": 5000,
+  "bootstrap_valid_replicates": {
+    "base": {
+      "event_sensitivity": 5000,
+      "false_alarms_per_24h": 5000,
+      "median_lead_minutes": 3185,
+      "ppv": 4778,
+      "window_level_pr_auc_descriptive": 5000
+    },
+    "delta_event_sensitivity_tlog_minus_base": 5000,
+    "delta_event_sensitivity_tlog_minus_linear": 5000,
+    "delta_false_alarms_per_24h_tlog_minus_base": 5000,
+    "delta_false_alarms_per_24h_tlog_minus_linear": 5000,
+    "delta_median_lead_minutes_tlog_minus_base": 3185,
+    "delta_median_lead_minutes_tlog_minus_linear": 3185,
+    "delta_ppv_tlog_minus_base": 4778,
+    "delta_ppv_tlog_minus_linear": 4973,
+    "delta_window_level_pr_auc_descriptive_tlog_minus_base": 5000,
+    "delta_window_level_pr_auc_descriptive_tlog_minus_linear": 5000,
+    "linear": {
+      "event_sensitivity": 5000,
+      "false_alarms_per_24h": 5000,
+      "median_lead_minutes": 3185,
+      "ppv": 4977,
+      "window_level_pr_auc_descriptive": 5000
+    },
+    "tlog": {
+      "event_sensitivity": 5000,
+      "false_alarms_per_24h": 5000,
+      "median_lead_minutes": 4775,
+      "ppv": 4992,
+      "window_level_pr_auc_descriptive": 5000
+    }
+  },
+  "ecg_feature_quality": {
+    "evaluable_events": 665,
+    "invalid_hfd_or_scale": 0,
+    "negative_valid_slots": 4648,
+    "outer_folds": [
+      {
+        "evaluable_events": 125,
+        "fold": 0,
+        "patients_with_evaluable_event": 11,
+        "patients_without_record_event": 6
+      },
+      {
+        "evaluable_events": 175,
+        "fold": 1,
+        "patients_with_evaluable_event": 15,
+        "patients_without_record_event": 2
+      },
+      {
+        "evaluable_events": 195,
+        "fold": 2,
+        "patients_with_evaluable_event": 13,
+        "patients_without_record_event": 1
+      },
+      {
+        "evaluable_events": 105,
+        "fold": 3,
+        "patients_with_evaluable_event": 13,
+        "patients_without_record_event": 4
+      },
+      {
+        "evaluable_events": 65,
+        "fold": 4,
+        "patients_with_evaluable_event": 10,
+        "patients_without_record_event": 4
+      }
+    ],
+    "patients_with_evaluable_events": 62,
+    "patients_without_record_event_with_valid_windows": 17,
+    "positive_valid_slots": 986,
+    "potential_slots": 5718,
+    "rr_below_minimum": 84,
+    "status": "GO_TO_MODEL_FITTING",
+    "stop_conditions": [],
+    "valid_negative_windows": 4648,
+    "valid_patient_hours": 1408.5,
+    "valid_positive_windows": 986,
+    "valid_slots": 5634
+  },
+  "inner_fold_assignment": "int(SHA256(prefix + patient_id)[:8],16) mod 4",
+  "inner_threshold_diagnostics": {
+    "base": {
+      "0": {
+        "inner_sensitivity": 0.003703703703703704
+      },
+      "1": {
+        "inner_sensitivity": 0.01020408163265306
+      },
+      "2": {
+        "inner_sensitivity": 0.00425531914893617
+      },
+      "3": {
+        "inner_sensitivity": 0.0017857142857142857
+      },
+      "4": {
+        "inner_sensitivity": 0.021666666666666667
+      }
+    },
+    "linear": {
+      "0": {
+        "inner_sensitivity": 0.005555555555555556
+      },
+      "1": {
+        "inner_sensitivity": 0.00816326530612245
+      },
+      "2": {
+        "inner_sensitivity": 0.006382978723404255
+      },
+      "3": {
+        "inner_sensitivity": 0.0035714285714285713
+      },
+      "4": {
+        "inner_sensitivity": 0.018333333333333333
+      }
+    },
+    "tlog": {
+      "0": {
+        "inner_sensitivity": 0.005555555555555556
+      },
+      "1": {
+        "inner_sensitivity": 0.01020408163265306
+      },
+      "2": {
+        "inner_sensitivity": 0.01276595744680851
+      },
+      "3": {
+        "inner_sensitivity": 0.005357142857142857
+      },
+      "4": {
+        "inner_sensitivity": 0.021666666666666667
+      }
+    }
+  },
+  "metrics": {
+    "base": {
+      "detected": 1.0,
+      "events": 665.0,
+      "false_alarms": 9.0,
+      "false_alarms_per_24h": 0.15335463258785942,
+      "hours": 1408.5,
+      "median_lead_minutes": 37.96666666666667,
+      "patients_scored": 79,
+      "ppv": 0.1,
+      "sensitivity": 0.0015037593984962407,
+      "window_level_pr_auc_descriptive": 0.1593401228780592
+    },
+    "linear": {
+      "detected": 1.0,
+      "events": 665.0,
+      "false_alarms": 7.0,
+      "false_alarms_per_24h": 0.11927582534611289,
+      "hours": 1408.5,
+      "median_lead_minutes": 37.96666666666667,
+      "patients_scored": 79,
+      "ppv": 0.125,
+      "sensitivity": 0.0015037593984962407,
+      "window_level_pr_auc_descriptive": 0.15933198801951845
+    },
+    "tlog": {
+      "detected": 3.0,
+      "events": 665.0,
+      "false_alarms": 13.0,
+      "false_alarms_per_24h": 0.22151224707135253,
+      "hours": 1408.5,
+      "median_lead_minutes": 28.4,
+      "patients_scored": 79,
+      "ppv": 0.1875,
+      "sensitivity": 0.004511278195488722,
+      "window_level_pr_auc_descriptive": 0.15959056331081448
+    }
+  },
+  "outer_fold_assignment": "int(SHA256(prefix + patient_id)[:8],16) mod 5",
+  "primary_contrast": "TLog minus linear-scale residual event sensitivity at each model's inner-selected <=1 false alert/24 eligible hours threshold",
+  "primary_delta_sensitivity": 0.0030075187969924814,
+  "primary_delta_sensitivity_ci95_patient_bootstrap": [
+    0.0,
+    0.007564583046806945
+  ],
+  "seed": 20261231,
+  "source": {
+    "dataset": "PhysioNet LTSTDB 1.0.0",
+    "manifest_sha256": "88b8c6d17451d758defb3355526430d607f0eeccf7fc9bb7dc992cde212c220e",
+    "numpy_version": "2.4.6",
+    "records_sha256": "9b959ea7d31f4b14a28e8271ee4758ace6bcd436a8f044c912cbf232b5ba6ec7",
+    "scipy_version": "1.17.1",
+    "verified_records": 80,
+    "verified_target_files": 240,
+    "wfdb_version": "7.2.0"
+  },
+  "status": "ESTIMABLE_EXPLORATORY_RETROSPECTIVE",
+  "thresholds_by_outer_fold": {
+    "base": {
+      "0": 0.39609226921149415,
+      "1": 0.3519639688178749,
+      "2": 0.3012727863752997,
+      "3": 0.48389806233356586,
+      "4": 0.35529021782234005
+    },
+    "linear": {
+      "0": 0.39380915873110556,
+      "1": 0.3728759510130999,
+      "2": 0.3328454426434693,
+      "3": 0.3981844964686237,
+      "4": 0.3662843000908901
+    },
+    "tlog": {
+      "0": 0.38971799018622594,
+      "1": 0.3645585956855969,
+      "2": 0.3141424763270858,
+      "3": 0.38852960828603006,
+      "4": 0.3631554643178386
+    }
+  }
+}

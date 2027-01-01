@@ -1,5 +1,17 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r8] — 2027-01-01 (H2 LTSTDB résultats horodatés, bootstrap patient & CI Stage C)
+### Préservation historique stricte
+- Les tags r5, r6 et r7 restent inchangés; r5 précède le décodage des `.sta` et r7 précède l'ajustement du modèle.
+
+### H2 — analyse prédictive rétrospective achevée
+- **Résultats hors-pli** (`study_c/results/`) : sur `665` débuts d'épisodes ST évaluables, le modèle TLog détecte `3` événements (`0,45 %`) contre `1` (`0,15 %`) pour le résidu linéaire; différence appariée `+0,30` point (`IC95 % [0,00; +0,76]`). TLog génère `13` fausses alertes (`0,222/24 h`) contre `7` (`0,119/24 h`) pour le linéaire. La PR-AUC descriptive est `0,15959` vs `0,15933`, avec différence bootstrap `[−0,001722; +0,002487]`. **Aucune utilité clinique n'est démontrée** : rappel très faible, IC primaire incluant zéro et cible limitée aux annotations ST.
+- **Bootstrap patient complet** : `5 000` tirages appariés à la graine `20261231`, IC percentile à 95 % pour sensibilité, fausses alertes/24 h, PPV, délai médian et PR-AUC; contrastes appariés TLog−linéaire et TLog−base. Les estimations restent conditionnelles aux prédictions hors-pli, aux modèles et seuils déjà obtenus; ces éléments ne sont pas réajustés à chaque tirage.
+- **Rapport bilingue** (`study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md`) : source, dénominateurs, seuils, résultats, IC, validité, limites, commandes de reproduction et portée rétrospective documentés en français et en anglais.
+- **Contrat de sorties Stage C** (`STAGE_C_SHA256SUMS_v2.24.0.txt`) : `3` fichiers agrégés; aucun tracé ECG, série RR par fenêtre ou prédiction patient-fenêtre n'est committé. Les sources LTSTDB restent en cache Git-ignoré et leurs empreintes officielles sont contrôlées.
+- **Reproduction CI ajoutée** (`.github/workflows/ci.yml`) : recalcul H2 sur `ubuntu-latest` et `windows-latest`, vérification des trois artefacts et comparaison stricte des entiers/catégories avec tolérance explicite pour les flottants.
+- **Tests locaux** : `45/45` passent avec les dépendances conformes au projet (`Python 3.11.9`, `NumPy 2.4.6`, `pandas 2.3.3`, `SciPy 1.17.1`, `WFDB 7.2.0`). Le plan H2 r5 et l'amendement r6 sont préalables au modèle; l'étude reste rétrospective, car LTSTDB avait déjà été utilisé en B2.
+
 ## [2.24.0-protocol-draft-r7] — 2027-01-01 (H2 quality gate passed; implementation and cross-fitting frozen)
 ### Préservation historique stricte
 - Les tags r5 et r6 restent inchangés; le premier précède les `.sta`, le second publie la porte d'annotations.

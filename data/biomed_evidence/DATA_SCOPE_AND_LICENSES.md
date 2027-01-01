@@ -8,7 +8,8 @@
 
 - **Étape B1 (`E-MTAB-6134` + `GPL13667`)** : aucune ligne individuelle de `E-MTAB-6134.sdrf.txt` (`309` sujets) ni matrice d'expression `ProcessedExpression.tsv` (`258 465 074` octets) n'est suivie par Git (`inputs_stage_b/` est ignoré via `.gitignore`). Seules les tables agrégées et empreintes (`study_b/results/`) sont suivies.
 - **Étape B2 (`PhysioNet ltstdb v1.0.0` + `autonomic-aging-cardiovascular v1.0.0`)** : aucun enregistrement Holter individuel (`240` fichiers `.hea/.atr/.cnt`) ni tracé `autonomic-aging` (`120` fichiers `.hea/.dat` + `subject-info.csv`) n'est suivi par Git.
-- **Programme `v2.24.0` (`study_c/`)** : aucune nouvelle cohorte clinique ou donnée de survie individuelle n'est stockée dans Git (ni même ouverte durant la phase de faisabilité et de protocole).
+- **Étude H2 `v2.24.0` (PhysioNet LTSTDB)** : les signaux ECG, annotations `.sta`, fichiers de battements `.atr` et en-têtes `.hea` restent dans le cache local ignoré `inputs_stage_b/`. Le dépôt suit uniquement trois sorties agrégées : bilan de faisabilité avec noms publics de fichiers et empreintes sources, métriques globales et tableau par configuration/plis. Aucun tracé ECG, série RR par fenêtre ni score/prédiction patient-fenêtre n'est suivi.
+- **Autres volets `v2.24.0` (`study_c/`)** : aucune nouvelle cohorte clinique ou donnée de survie individuelle n'est stockée dans Git.
 
 ---
 
@@ -31,4 +32,4 @@ Cinq tables historiques issues de l'API publique **cBioPortal** contiennent des 
 
 - **Séries physiologiques publiques historiques** (`data/raw_physionet_bidmc/`, `data/raw_physionet_gaitndd/`, `data/raw_physionet_chaos_hr/`, `data/raw_physionet_chf_nsr_external/`) : extraites de PhysioNet sous licence **ODC-By 1.0** / PhysioNet Open Data, vérifiées par empreintes SHA-256 officielles PhysioNet.
 - **Snapshots biomédicaux agrégés** (`data/biomed_evidence/*.json`) : résumés agrégés publics cBioPortal (9 cancers TCGA, `N = 3 993`), Open Targets / DepMap, ChEMBL, ClinicalTrials.gov (snapshot `2026-12-31`), et audit structural 3D RCSB PDB (`9ZL4`, `8VEY`).
-- **Résultats agrégés uniquement** (`results/` `26` fichiers, `study_b/results/` `12` fichiers) : aucune ligne individuelle patient.
+- **Sorties de recherche suivies** : `results/` (`26`) et `study_b/results/` (`12`) restent les sorties des versions historiques; `study_c/results/` contient uniquement les trois artefacts H2 agrégés et les empreintes de sources publiques. Les flux ECG et prédictions par fenêtre n'y figurent pas.
