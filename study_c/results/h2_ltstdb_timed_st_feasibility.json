@@ -1302,7 +1302,7 @@
       "right_censored_rate_starts": 6
     },
     "manifest_sha256": "88b8c6d17451d758defb3355526430d607f0eeccf7fc9bb7dc992cde212c220e",
-    "python_version": "3.11.9",
+    "python_version": "3.11",
     "records_selected": 80,
     "records_sha256": "9b959ea7d31f4b14a28e8271ee4758ace6bcd436a8f044c912cbf232b5ba6ec7",
     "wfdb_version": "7.2.0"

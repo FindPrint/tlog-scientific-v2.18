@@ -10,6 +10,7 @@
 - **Rapport bilingue** (`study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md`) : source, dénominateurs, seuils, résultats, IC, validité, limites, commandes de reproduction et portée rétrospective documentés en français et en anglais.
 - **Contrat de sorties Stage C** (`STAGE_C_SHA256SUMS_v2.24.0.txt`) : `3` fichiers agrégés; aucun tracé ECG, série RR par fenêtre ou prédiction patient-fenêtre n'est committé. Les sources LTSTDB restent en cache Git-ignoré et leurs empreintes officielles sont contrôlées.
 - **Reproduction CI ajoutée** (`.github/workflows/ci.yml`) : recalcul H2 sur `ubuntu-latest` et `windows-latest`, vérification des trois artefacts et comparaison stricte des entiers/catégories avec tolérance explicite pour les flottants.
+- **Parité de provenance inter-OS** : les sorties agrégées consignent Python au niveau `major.minor` (`3.11`); les versions de patch exactes restent consignées dans chaque journal CI. Un contrôle initial a confirmé des prédictions concordantes entre Python `3.11.9` et `3.11.18` à `max_abs=2,45×10⁻¹⁰`, puis a rejeté correctement l'écart textuel de patch avant cette normalisation documentée.
 - **Tests locaux** : `45/45` passent avec les dépendances conformes au projet (`Python 3.11.9`, `NumPy 2.4.6`, `pandas 2.3.3`, `SciPy 1.17.1`, `WFDB 7.2.0`). Le plan H2 r5 et l'amendement r6 sont préalables au modèle; l'étude reste rétrospective, car LTSTDB avait déjà été utilisé en B2.
 
 ## [2.24.0-protocol-draft-r7] — 2027-01-01 (H2 quality gate passed; implementation and cross-fitting frozen)

@@ -57,9 +57,9 @@ Le seuil TLog produit plus de fausses alertes que le seuil linéaire (`13` contr
 
 - Code : [`run_h2_ltstdb_timed_st.py`](run_h2_ltstdb_timed_st.py).
 - Sorties agrégées : [`h2_ltstdb_timed_st_summary.json`](results/h2_ltstdb_timed_st_summary.json), [`h2_ltstdb_timed_st_feasibility.json`](results/h2_ltstdb_timed_st_feasibility.json) et [`h2_ltstdb_timed_st_by_configuration.csv`](results/h2_ltstdb_timed_st_by_configuration.csv). Le manifeste [`STAGE_C_SHA256SUMS_v2.24.0.txt`](../STAGE_C_SHA256SUMS_v2.24.0.txt) fixe les empreintes finales.
-- Versions utilisées localement : Python `3.11.9`, WFDB-Python `7.2.0`, NumPy `2.4.6`, SciPy `1.17.1`. Les versions exécutées dans chaque CI sont consignées dans le journal du job.
+- Versions utilisées localement : Python `3.11.9`, pandas `2.3.3`, NumPy `2.4.6`, SciPy `1.17.1` et WFDB-Python `7.2.0`. Le JSON agrégé écrit Python en `major.minor` (`3.11`) pour assurer sa parité inter-OS; le journal de chaque job conserve la version de patch exacte.
 - Les fichiers source sont téléchargés à la demande et revérifiés par SHA-256. Ils restent dans `inputs_stage_b/`, ignoré par Git. Aucune série RR par fenêtre, prédiction individuelle ou signal ECG n'est écrite dans les trois sorties publiées.
-- Les tests locaux passent `45/45`. La CI Stage C doit recalculer ces trois sorties sur Linux et Windows; les colonnes catégorielles et entières sont exactes, les flottants sont contrôlés par le vérificateur du dépôt (`rel ≤ 10⁻⁷` ou `abs ≤ 10⁻⁸`).
+- Les tests locaux passent `45/45`. Le job CI Stage C recalcule ces trois sorties sur Linux et Windows; les colonnes catégorielles et entières sont exactes, les flottants sont contrôlés par le vérificateur du dépôt (`rel ≤ 10⁻⁷` ou `abs ≤ 10⁻⁸`).
 
 Pour reproduire sous Linux/macOS :
 
@@ -128,7 +128,7 @@ The TLog threshold produces more false alerts than the linear threshold (`13` ve
 
 - Code: [`run_h2_ltstdb_timed_st.py`](run_h2_ltstdb_timed_st.py).
 - Aggregate outputs: [`h2_ltstdb_timed_st_summary.json`](results/h2_ltstdb_timed_st_summary.json), [`h2_ltstdb_timed_st_feasibility.json`](results/h2_ltstdb_timed_st_feasibility.json) and [`h2_ltstdb_timed_st_by_configuration.csv`](results/h2_ltstdb_timed_st_by_configuration.csv). [`STAGE_C_SHA256SUMS_v2.24.0.txt`](../STAGE_C_SHA256SUMS_v2.24.0.txt) fixes the final file hashes.
-- Local versions: Python `3.11.9`, WFDB-Python `7.2.0`, NumPy `2.4.6`, SciPy `1.17.1`. Each CI job logs its software versions.
+- Local versions: Python `3.11.9`, pandas `2.3.3`, NumPy `2.4.6`, SciPy `1.17.1` and WFDB-Python `7.2.0`. The aggregate JSON records Python as `major.minor` (`3.11`) for cross-platform parity; each job log keeps the exact patch version.
 - Source files are fetched on demand and rechecked by SHA-256. They remain in Git-ignored `inputs_stage_b/`. The three published outputs contain no ECG traces, per-window RR series or patient-window predictions.
 - Local tests pass `45/45`. Stage C CI recomputes the three outputs on Linux and Windows; categorical and integer fields are exact, and floats use the repository verifier (`rel ≤ 10⁻⁷` or `abs ≤ 10⁻⁸`).
 

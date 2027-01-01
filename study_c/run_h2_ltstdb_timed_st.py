@@ -270,7 +270,7 @@ def load_records() -> tuple[list[Record], dict[str, Any]]:
         "manifest_sha256": manifest_hash,
         "records_sha256": sha256(records_raw),
         "wfdb_version": wfdb.__version__,
-        "python_version": sys.version.split()[0],
+        "python_version": f"{sys.version_info.major}.{sys.version_info.minor}",
         "records_selected": len(patients),
         "input_file_count": len(source_files),
         "input_files": source_files,
