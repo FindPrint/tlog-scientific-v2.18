@@ -1,11 +1,11 @@
-# T_log Scientific Pipeline — Corrective Erratum `v2.23.1` (English Overview)
+# T_log Scientific Pipeline — Research Reference `v2.24.0` (English Overview)
 
 [![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-2.23.1-blue)
+![Version](https://img.shields.io/badge/version-2.24.0-blue)
 ![Monolithe](https://img.shields.io/badge/Monolithe-2.17.0_intact-green)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-This repository evaluates the **$T_{\log}$ framework**, its intact canonical **Monolithe 2.17.0** (`SHA-256 dab8ea82...`), the **independent `v2.22.0` audit ([`audit_independent/`](audit_independent/README.md))**, and the **Stage B validation studies ([`study_b/`](study_b/))** — now corrected in **`v2.23.1`** following the independent counter-audit of `v2.23.0` (`ed74c31`).
+This **documentary research reference `v2.24.0`** brings together reproducible analyses of the **$T_{\log}$ framework**, the intact canonical **Monolithe 2.17.0** (`SHA-256 dab8ea82...`), the independent audit ([`audit_independent/`](audit_independent/README.md)), Stage B/C studies and H1–H4 audits. It preserves the historical `v2.23.1` corrective erratum without rewriting it.
 
 > **Bottom line (No Clinical Cure or Forecasting Superiority Established)**
 > - **Pancreatic cancer (`E-MTAB-6134`, `n = 284` complete / `309`, `177` OS deaths; held-out `Belgium` `n = 79`, `57` OS deaths including `19` by 12 months; canonical complete EBI `258 MB` matrix with `5/5` `COL1A1` probes)**: `INHBA` correlates strongly with the independent `COL1A1/POSTN` stroma proxy (`r = 0.7490`; `0.7416` on the truncated `4/5` `v2.23.0` file). Additional prognostic/predictive utility beyond clinical covariates and stroma remains **not demonstrated under the conditions studied** (`M1 HR = 0.8923 [0.7027–1.1331], p = 0.3499`; `ΔBrier_12m = −0.00255 [−0.01012, +0.00377]`; exploratory 4-center rotation: `4/4` 95% CIs include `0`).
@@ -15,11 +15,14 @@ This repository evaluates the **$T_{\log}$ framework**, its intact canonical **M
 > - **H2 closeout in r10.** The [window and alarm audit](study_c/H2_AUDIT_R10_FR_EN.md#english) gives a ceiling of **329/665** with perfect foresight. TLog detected **3/665** with 13 false alerts and the linear comparator **1/665** with 7. The [r9 correction](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md) documents lead times and the active upper bound on `R` in 25/25 fits.
 > - **H3 r11 (synthetic simulations).** At the observed time, the flow reconstructs outputs at other scales when its law holds. Its temporal forecast equals persistence in noiseless scenarios, reduces error by `0.00805` under output noise alone and increases error by `0.01923` for the off-model generator. With no effect of `D`, it loses to both the D-free model and OLS. [Plan published before computation, proof, results, limitations and reproduction](study_c/H3_RESULTS_R11_FR_EN.md). No clinical finding or remedy follows.
 > - **H3b r12 (matched budget).** With 4,096 training paths per method and 4,096 test paths, forecast anchor extrapolation reduces RMSE by `0.01398` under regular drift and cannot anticipate a break. The generic polynomial basis recovers nearly all of the small history-regression gain from TLog features under output noise. [Plan published before computation, code, comparators, intervals and FR/EN results](study_c/H3B_RESULTS_R12_FR_EN.md).
+> - **H1 — external feasibility.** The access gate remains open. APGI describes a large tissue and clinical resource with some H&E images, but the linked, independent and authorised H1 sample size is unknown. [Updated access-route review, FR/EN](study_c/H1_EXTERNAL_COHORT_UPDATE_2027_FR_EN.md). No custodian was contacted and no individual data were accessed.
+> - **Clinical scope.** The analyses establish no cure, diagnostic utility, treatment benefit or general predictive superiority.
 > - **Immutable historical references**: [`v2.23.0` (`ed74c31`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.23.0), [`v2.22.0` (`10e9d60`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.22.0), and [`theoreme-tlog-archive` (`081cea8`)](https://github.com/FindPrint/theoreme-tlog-archive) remain untouched.
 
 ## Quick Navigation
 - **French README**: [`README.md`](README.md)
-- **Bilingual White Paper (`v2.23.1`)**: [`LIVRE_BLANC_TLOG_v2.23.1.md`](LIVRE_BLANC_TLOG_v2.23.1.md)
+- **Bilingual research synthesis (`v2.24.0`)**: [`LIVRE_BLANC_TLOG_v2.24.0.md`](LIVRE_BLANC_TLOG_v2.24.0.md)
+- **Historical White Paper and corrective erratum (`v2.23.1`)**: [`LIVRE_BLANC_TLOG_v2.23.1.md`](LIVRE_BLANC_TLOG_v2.23.1.md) · [`ERRATUM_ET_VERSIONS_v2.23.1.md`](ERRATUM_ET_VERSIONS_v2.23.1.md)
 - **Full Erratum, Version Reconciliation (`v2.22.0 ↔ v2.23.0 ↔ v2.23.1`) & `v2.24.0` Roadmap**: [`ERRATUM_ET_VERSIONS_v2.23.1.md`](ERRATUM_ET_VERSIONS_v2.23.1.md)
 - **Protocol Status Note (dated protocol vs public preregistration)**: [`study_b/PROTOCOL_STATUS_v2.23.1.md`](study_b/PROTOCOL_STATUS_v2.23.1.md)
 - **Prospective `v2.24.0` Package (H1 Protocol EN/FR, Feasibility & Riley Sizing, TRIPOD+AI, H3 Theory, H4 Data Contract — zero new outcomes opened)**: [`study_c/H1_PROTOCOL_v2.24.0_EN.md`](study_c/H1_PROTOCOL_v2.24.0_EN.md) · [`study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) · [`study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md`](study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md)
@@ -28,7 +31,7 @@ This repository evaluates the **$T_{\log}$ framework**, its intact canonical **M
 - **H2 r10 closeout** — [Report and proof](study_c/H2_AUDIT_R10_FR_EN.md#english) · [Script](study_c/audit_h2_ltstdb.py) · [Aggregate results](study_c/design_artifacts/h2_r9_audit.json)
 - **H3 r11, proof, simulations, comparator results and reproduction (FR/EN)** — [Report](study_c/H3_RESULTS_R11_FR_EN.md) · [dated plan](study_c/H3_PLAN_R11_FR_EN.md) · [analytic proof](study_c/H3_PROOF_R11_FR_EN.md) · [tests](tests/test_h3_synthetic.py)
 - **H3b r12, matched-budget benchmark (FR/EN)** — [Results](study_c/H3B_RESULTS_R12_FR_EN.md) · [plan published before computation](study_c/H3B_PLAN_R12_FR_EN.md) · [code](study_c/run_h3b_matched_benchmark.py) · [tests](tests/test_h3b_matched.py)
-- **H1 pancreatic cancer, PRODIGE-24 / PA.6 feasibility (FR/EN)** — [required external inventory](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [aggregate request draft, not sent](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md)
+- **H1 pancreatic cancer, external feasibility (FR/EN)** — [PRODIGE-24 / PA.6](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [updated access routes](study_c/H1_EXTERNAL_COHORT_UPDATE_2027_FR_EN.md) · [aggregate request draft, not sent](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md)
 - **Exact Git Data Scope & Licenses (`889` historical TCGA/CPTAC rows vs excluded Stage B/C sources)**: [`data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md`](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)
 - **Theorem ↔ Monolithe 2.17.0 ↔ Code Mapping**: [`TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md`](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)
 - **Independent `v2.22.0` Audit**: [`audit_independent/README.md`](audit_independent/README.md)

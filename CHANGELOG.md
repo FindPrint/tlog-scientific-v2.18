@@ -1,5 +1,12 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0] — 2027-01-01 (référence documentaire bilingue H1–H4)
+
+- Ajout de [`LIVRE_BLANC_TLOG_v2.24.0.md`](LIVRE_BLANC_TLOG_v2.24.0.md), synthèse FR/EN des résultats, preuves, limites, provenance et procédures de reproduction. La version conserve l'erratum `v2.23.1` et le Monolithe 2.17.0 sans réécrire les références antérieures.
+- Ajout de [`study_c/H1_EXTERNAL_COHORT_UPDATE_2027_FR_EN.md`](study_c/H1_EXTERNAL_COHORT_UPDATE_2027_FR_EN.md), revue documentaire de voies d'accès APGI/PACA-AU, PanCuRx/PACA-CA et PRODIGE-24/PA.6. Les effectifs appariés, l'indépendance, les variables de survie et les autorisations restent à confirmer. Aucun dépositaire n'a été contacté.
+- La porte H1 reste ouverte et les évaluations individuelles restent fermées. H2 reste une analyse exploratoire négative. H3/H3b restent des preuves et benchmarks méthodologiques synthétiques. H4 demeure un contrat d'intégrité et de reproductibilité, sans interprétation clinique.
+- Le parent r12 (`0b62202`) avait `80/80` tests locaux, `386/386` empreintes amont, `3/3` sorties Stage C et `6/6` jobs CI Windows/Ubuntu réussis. Cette synthèse n'ajoute ni données patient, ni calcul de biomarqueur, ni conclusion thérapeutique.
+
 ## [2.24.0-protocol-draft-r12] — 2027-01-01 (plan H3b publié avant calcul)
 
 - Publication du [plan de benchmark H3b à budget égal](study_c/H3B_PLAN_R12_FR_EN.md) avant tout nouveau calcul. Il fixe neuf scénarios, 4 096 chemins d’apprentissage et test, une base OLS polynomiale, des erreurs de mesure sur x et D, une extrapolation explicite de l’ancre, un recentrage de D et des caractéristiques TLog hors pli à quatre plis.

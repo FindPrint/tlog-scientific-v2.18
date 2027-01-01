@@ -1,14 +1,14 @@
-# T_log Scientific Pipeline — Erratum Correctif (`v2.23.1`)
+# T_log Scientific Pipeline — Référence de recherche (`v2.24.0`)
 
 [![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-2.23.1-blue)
+![Version](https://img.shields.io/badge/version-2.24.0-blue)
 ![Monolithe](https://img.shields.io/badge/Monolithe-2.17.0_intact-green)
-![Tests](https://img.shields.io/badge/pytest-45%2F45_passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-80%2F80_passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-**English readers**: see **[`ENGLISH.md`](ENGLISH.md)** and the bilingual white paper **[`LIVRE_BLANC_TLOG_v2.23.1.md`](LIVRE_BLANC_TLOG_v2.23.1.md)**.
+**English readers**: see **[`ENGLISH.md`](ENGLISH.md)** and the bilingual research synthesis **[`LIVRE_BLANC_TLOG_v2.24.0.md`](LIVRE_BLANC_TLOG_v2.24.0.md)**.
 
-Ce dépôt évalue de façon transparente et reproductible le cadre théorique **$T_{\log}$**, son **Monolithe canonique 2.17.0** intact, l'**audit indépendant (`audit_independent/`)** et l'**erratum correctif `v2.23.1`** issu de la contre-expertise indépendante de la `v2.23.0` (`ed74c31`).
+Cette **référence documentaire de recherche `v2.24.0`** réunit les analyses reproductibles du cadre théorique **$T_{\log}$**, le **Monolithe canonique 2.17.0** intact, l'**audit indépendant (`audit_independent/`)**, les études Stage B/C et les audits H1–H4. Elle conserve l'erratum correctif `v2.23.1` et ses sources historiques sans les réécrire.
 
 > **Conclusion claire (aucun remède ni supériorité prédictive démontrés)**
 > - **Pancréas (`E-MTAB-6134`, `284` PDAC complets / `309`, `177` décès ; `Belgium` `79`, `57` OS dont `19 ≤ 12 mois` ; matrice EBI canonique complète `258 Mo`, `5/5` sondes `COL1A1`)** : `INHBA` corrèle à `r = 0.7490` (`0.7416` en `v2.23.0` tronquée `4/5`) avec le stroma `COL1A1/POSTN` ; son utilité prédictive additionnelle au-delà de la clinique et du stroma reste **non démontrée dans les conditions étudiées** (`HR = 0.8923 [0.7027–1.1331], p = 0.3499` ; `ΔBrier_12m = −0.00255 [−0.01012; +0.00377]`, rotation exploratoire 4 centres : `4/4` IC95 % incluant `0`).
@@ -18,6 +18,8 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 > - **Clôture H2 r10.** L’[audit des fenêtres et des alertes](study_c/H2_AUDIT_R10_FR_EN.md) retrouve un maximum théorique de **329/665** avec connaissance du futur. Le modèle TLog détecte **3/665** avec 13 fausses alertes, le modèle linéaire **1/665** avec 7. La [correction r9](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md) documente les délais et la borne active de `R` dans 25/25 ajustements.
 > - **H3 r11 (simulations synthétiques).** À l’instant mesuré, le flot reconstruit les sorties aux autres échelles lorsque sa loi est correcte. Sa prévision temporelle égale la persistance dans les cas sans bruit, améliore l’erreur de `0,00805` sous bruit de sortie seul, et la dégrade de `0,01923` pour le générateur hors modèle. Dans le scénario sans effet de `D`, le flot perd contre le modèle sans `D` et l’OLS. [Plan publié avant calcul, preuve, résultats, limites et reproduction FR/EN](study_c/H3_RESULTS_R11_FR_EN.md). Aucun constat clinique ou remède.
 > - **H3b r12 (budget apparié).** Avec 4 096 chemins d’entraînement par méthode et 4 096 chemins de test, une ancre extrapolée améliore la RMSE de `0,01398` en dérive régulière et n’anticipe pas la rupture. La base polynomiale générique retrouve presque tout le petit gain d’une régression enrichie par TLog sous bruit. [Plan antérieur au calcul, code, comparateurs, intervalles et résultats FR/EN](study_c/H3B_RESULTS_R12_FR_EN.md).
+> - **H1 — étape externe.** La porte d’accès reste ouverte. L’APGI annonce une grande ressource tissulaire et clinique avec quelques images H&E disponibles, mais l’effectif H1 apparié, indépendant et autorisé reste inconnu. [Mise à jour des voies d’accès FR/EN](study_c/H1_EXTERNAL_COHORT_UPDATE_2027_FR_EN.md). Aucun contact ni aucune donnée individuelle n’ont été consultés.
+> - **Portée clinique.** Les analyses rapportées ne démontrent ni remède, ni utilité diagnostique, ni bénéfice thérapeutique, ni supériorité prédictive générale.
 
 ---
 
@@ -25,7 +27,8 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 
 | Besoin | Document |
 |---|---|
-| **Lire le Livre Blanc bilingue complet (FR / EN) & table maîtresse** | 👉 **[LIVRE_BLANC_TLOG_v2.23.1.md](LIVRE_BLANC_TLOG_v2.23.1.md)** |
+| **Lire la synthèse bilingue de référence `v2.24.0`** | 👉 **[LIVRE_BLANC_TLOG_v2.24.0.md](LIVRE_BLANC_TLOG_v2.24.0.md)** |
+| **Consulter le Livre Blanc et l’erratum historiques `v2.23.1`** | [LIVRE_BLANC_TLOG_v2.23.1.md](LIVRE_BLANC_TLOG_v2.23.1.md) · [ERRATUM_ET_VERSIONS_v2.23.1.md](ERRATUM_ET_VERSIONS_v2.23.1.md) |
 | **Consulter les 9 corrections (`P0–P8`), la réconciliation `v2.22 ↔ v2.23` et la feuille `v2.24.0`** | 👉 **[ERRATUM_ET_VERSIONS_v2.23.1.md](ERRATUM_ET_VERSIONS_v2.23.1.md)** |
 | **Programme prospectif `v2.24.0` (H1 protocole FR/EN, faisabilité, TRIPOD+AI, théorie H3, contrat H4)** | 👉 **[study_c/H1_PROTOCOL_v2.24.0_FR.md](study_c/H1_PROTOCOL_v2.24.0_FR.md)** · **[study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md](study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md)** · **[study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md](study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md)** |
 | **Résultats H2 LTSTDB, analyse rétrospective bilingue & reproduction** | 👉 **[study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md](study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md)** · [`study_c/run_h2_ltstdb_timed_st.py`](study_c/run_h2_ltstdb_timed_st.py) |
@@ -33,7 +36,7 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 | **Clôture H2 r10, audit des fenêtres et plafond exact (FR/EN)** | [Rapport et preuve](study_c/H2_AUDIT_R10_FR_EN.md) · [Script](study_c/audit_h2_ltstdb.py) · [Résultats agrégés](study_c/design_artifacts/h2_r9_audit.json) |
 | **H3 r11, preuve, simulations, comparateurs et reproduction (FR/EN)** | [Rapport](study_c/H3_RESULTS_R11_FR_EN.md) · [Plan daté](study_c/H3_PLAN_R11_FR_EN.md) · [Preuve analytique](study_c/H3_PROOF_R11_FR_EN.md) · [Tests](tests/test_h3_synthetic.py) |
 | **H3b r12, benchmark à budget égal (FR/EN)** | [Résultats](study_c/H3B_RESULTS_R12_FR_EN.md) · [Plan publié avant calcul](study_c/H3B_PLAN_R12_FR_EN.md) · [Code](study_c/run_h3b_matched_benchmark.py) · [Tests](tests/test_h3b_matched.py) |
-| **H1 pancréas, faisabilité PRODIGE-24 / PA.6 (FR/EN)** | [Inventaire externe nécessaire](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [Demande agrégée, brouillon non envoyé](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) |
+| **H1 pancréas, faisabilité externe (FR/EN)** | [PRODIGE-24 / PA.6](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [voies d’accès mises à jour](study_c/H1_EXTERNAL_COHORT_UPDATE_2027_FR_EN.md) · [demande agrégée, brouillon non envoyé](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) |
 | **Inventaire exact du périmètre des données en Git & licences** | 👉 **[data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)** |
 | **Standalone English overview** | 👉 **[ENGLISH.md](ENGLISH.md)** |
 | **Vérifier le statut daté du protocole Étape B (`3d9bbe5`)** | 👉 **[study_b/PROTOCOL_STATUS_v2.23.1.md](study_b/PROTOCOL_STATUS_v2.23.1.md)** |
@@ -91,18 +94,19 @@ Remove-Item -Force study_b\results\*
 
 ---
 
-## Organisation du dépôt (`v2.23.1`)
+## Organisation du dépôt (`v2.24.0`)
 
 ```text
 tlog-scientific-v2.18/
 ├── README.md / ENGLISH.md                       # Points d'entrée FR et EN
-├── LIVRE_BLANC_TLOG_v2.23.1.md                  # Livre Blanc bilingue + table maîtresse
+├── LIVRE_BLANC_TLOG_v2.24.0.md                  # Synthèse bilingue de référence H1–H4
+├── LIVRE_BLANC_TLOG_v2.23.1.md                  # Livre Blanc historique + table maîtresse
 ├── ERRATUM_ET_VERSIONS_v2.23.1.md               # Les 8 corrections + réconciliation v2.22/v2.23 + H1–H4
 ├── TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md   # Équations ↔ Monolithe 2.17.0 ↔ Code ↔ Tests
 ├── METHODOLOGIE_ET_LIMITES.md                   # Fondements, confusions & séparation épistémique
 ├── audit_independent/                           # Audit externe complet de la v2.22.0 (référence 10e9d60)
 ├── study_b/                                     # fetch_stage_b_sources.py, scripts B1/B2 corrigés, results/ (12), historical/
-├── study_c/                                     # H1 faisabilité pancréas, H3 preuve + simulation, H4 et H2 LTSTDB
+├── study_c/                                     # H1 accès/faisabilité, H2 LTSTDB, H3/H3b synthétique, H4
 ├── scripts/verify_ci_contract.py                # Vérificateur strict (SHA-256 de référence, entiers/catégories exacts + max_rel_raw)
 ├── monolithe/Monolithe_2_17_0_Theoreme_Tlog.py  # Monolithe 2.17.0 original intact (SHA-256 dab8ea82...)
 ├── SHA256SUMS.txt                               # Empreintes amont strictes
