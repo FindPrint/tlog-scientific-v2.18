@@ -21,7 +21,7 @@ for _k, _v in (
     ("NUMEXPR_NUM_THREADS", "1"),
     ("PYTHONUTF8", "1"),
 ):
-    os.environ.setdefault(_k, _v)
+    os.environ[_k] = _v
 
 import hashlib
 import subprocess

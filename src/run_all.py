@@ -30,7 +30,7 @@ for _env_k, _env_v in (
     ("NUMEXPR_NUM_THREADS", "1"),
     ("PYTHONUTF8", "1"),
 ):
-    os.environ.setdefault(_env_k, _env_v)
+    os.environ[_env_k] = _env_v
 
 import hashlib
 import json

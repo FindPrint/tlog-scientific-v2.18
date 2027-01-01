@@ -3,7 +3,7 @@
 [![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/version-2.23.0-blue)
 ![Monolithe](https://img.shields.io/badge/Monolithe-2.17.0_intact-green)
-![Tests](https://img.shields.io/badge/pytest-32%2F32_passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-33%2F33_passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 Ce dépôt évalue de façon transparente et reproductible le cadre théorique **$T_{\log}$**, son **Monolithe canonique 2.17.0**, l'**audit indépendant complet (`audit_independent/`)** et **deux études préenregistrées sur des cohortes externes vierges (`study_b/`)**.
@@ -85,5 +85,5 @@ tlog-scientific-v2.18/
 ├── data/                                        # 242 fichiers vérifiés (6 sources ouvertes + DATA_MANIFEST.json)
 ├── results/                                     # 26 artefacts CSV/JSON déterministes générés depuis dossier vide
 ├── SHA256SUMS.txt / RESULTS_SHA256SUMS_v2.23.0.txt
-└── tests/test_invariance_and_pipeline.py        # 32 tests automatisés (Stage A + Audit fixes + Stage B)
+└── tests/test_invariance_and_pipeline.py        # 33 tests automatisés (Stage A + Audit fixes + IAAFT stability + Stage B)
 ```

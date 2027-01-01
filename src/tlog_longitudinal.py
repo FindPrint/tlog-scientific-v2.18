@@ -95,13 +95,20 @@ def stationarity_guard(x: np.ndarray) -> Dict[str, Any]:
 def iaaft_surrogate(x: np.ndarray, rng: np.random.Generator, n_iter: int = 12) -> np.ndarray:
     """Substitut IAAFT (classe C8) préservant la distribution marginale et le spectre d'amplitude."""
     x = np.asarray(x, dtype=float)
-    sorted_x = np.sort(x)
+    sorted_x = np.sort(x, kind="stable")
     amp = np.abs(np.fft.rfft(x))
+    scale_amp = float(np.max(amp)) + 1e-12
     y = rng.permutation(x)
     for _ in range(n_iter):
         fy = np.fft.rfft(y)
-        y_spec = np.fft.irfft(amp * np.exp(1j * np.angle(fy)), n=len(x))
-        order = np.argsort(y_spec)
+        mag = np.abs(fy)
+        # Évite la phase indéterminée atan2(±0, ±0) sur les modes nuls/quasi-nuls des séries discrètes
+        valid = mag > (1e-11 * scale_amp)
+        unit_phase = np.where(valid, fy / np.where(valid, mag, 1.0), 1.0 + 0.0j)
+        y_spec = np.fft.irfft(amp * unit_phase, n=len(x))
+        sd_spec = float(np.std(y_spec)) + 1e-12
+        y_norm = np.round((y_spec - float(np.mean(y_spec))) / sd_spec, 11)
+        order = np.argsort(y_norm, kind="stable")
         y = np.empty_like(x)
         y[order] = sorted_x
     return y
