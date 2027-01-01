@@ -1,107 +1,89 @@
-# T_log Scientific Pipeline & Livre Blanc (`v2.22.0`)
+# T_log Scientific Pipeline & Audited Revision (`v2.23.0`)
 
 [![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-2.22.0-blue)
+![Version](https://img.shields.io/badge/version-2.23.0-blue)
 ![Monolithe](https://img.shields.io/badge/Monolithe-2.17.0_intact-green)
-![Tests](https://img.shields.io/badge/pytest-29%2F29_passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-32%2F32_passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-Ce dépôt évalue rigoureusement le cadre théorique **$T_{\log}$** et son **Monolithe canonique 2.17.0** sur des données biomédicales réelles ouvertes (**`174` sujets humains** en séries temporelles, **`889` patients** en survie clinique multi-cancers, **`3 993` tumeurs** en génomique TCGA et **2 structures cristallographiques 3D PDB**). Tout y est reproductible en une commande, audité avec correction de tests multiples (**FDR Benjamini-Hochberg**), réplications externes indépendantes et empreintes cryptographiques **SHA-256** vérifiées en CI.
+Ce dépôt évalue de façon transparente et reproductible le cadre théorique **$T_{\log}$**, son **Monolithe canonique 2.17.0**, l'**audit indépendant complet (`audit_independent/`)** et **deux études préenregistrées sur des cohortes externes vierges (`study_b/`)**.
 
-> **Avertissement scientifique** : Ce dépôt est un instrument de recherche méthodologique et de priorisation biomédicale sur données ouvertes. Il ne constitue ni un outil de diagnostic médical, ni une recommandation thérapeutique, ni la démonstration d'un remède clinique prouvé.
+> **Conclusion claire (FR / EN)** :
+> - **FR — Aucun remède ni prédicteur clinique démontré** : la hausse tumorale d'`INHBA` dans les tumeurs pancréatiques par rapport au tissu adjacent/normal est reproductible sur 3 matrices GEO, mais son signal de survie s'atténue après restriction histologique canalaire (`HR 1.233 → 1.131`) et disparaît dans notre nouvelle étude préenregistrée **`E-MTAB-6134` (`284` PDAC complets sur `309`)** après ajustement pour le stroma `COL1A1/POSTN` (`r = 0.742`, `HR = 0.863`, $p = 0.221$ ; transfert `Belgium` `ΔBrier_12m = −0.00335`). En séries temporelles **`PhysioNet ltstdb` (`74` Holters 24 h)**, le flot différentiel $T_{\log}$ reste non supérieur à une régression linéaire `(âge, sexe, u(16))`.
+> - **EN — Summary** : No new clinical cure, biomarker utility, or forecasting superiority over simple linear baselines is established. Bulk tumor `INHBA` overexpression reflects stromal co-expression (`r = 0.742` with `COL1A1/POSTN` in untouched multicenter PDAC cohort `E-MTAB-6134`), adding `ΔBrier_12m = −0.00335 [−0.0121, +0.0042]` on held-out Belgium centers; timestamped `T_log` Bernoulli flow fails to beat `(age, sex, u(16))` OLS on `ltstdb` (`N=74`) across scales and `4–6 h` epochs.
 
-> **Livre Blanc complet (« Rien Caché »)** : Pour le bilan intégral, transparent et chiffré — incluant tous les résultats positifs, les résultats nuls/négatifs, les artefacts corrigés, les corrections FDR ($q_{\text{BH}}$) et les réplications externes — lire **[LIVRE_BLANC_TLOG_v2.22.0.md](LIVRE_BLANC_TLOG_v2.22.0.md)**.
+> **Livre Blanc complet (« Rien Caché »)** : 👉 **[LIVRE_BLANC_TLOG_v2.23.0.md](LIVRE_BLANC_TLOG_v2.23.0.md)** *(version bilingue FR/EN, toutes les tables de sensibilité, résultats négatifs et limites)*
 
 ---
 
-## Pour commencer — Comment naviguer dans ce dépôt
+## Pour commencer — Comment naviguer
 
-| Votre objectif | Par où commencer |
+| Besoin | Fichier / Lien |
 |---|---|
-| **Lire le bilan scientifique complet en 5 minutes** (positifs, négatifs, limites) | 👉 **[LIVRE_BLANC_TLOG_v2.22.0.md](LIVRE_BLANC_TLOG_v2.22.0.md)** |
-| **Vérifier le lien exact Théorème ↔ Monolithe 2.17.0 ↔ Code ↔ Tests** | 👉 **[TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)** |
-| **Reproduire 100 % des calculs, tests et empreintes SHA-256 localement** | 👉 Lancer `python reproduce.py` (voir section ci-dessous) |
-| **Consulter l'archive théorique brute intacte (`19/19` fichiers originaux)** | 👉 **[FindPrint/theoreme-tlog-archive](https://github.com/FindPrint/theoreme-tlog-archive)** |
+| **Lire la synthèse auditée complète & Étape B (FR + EN)** | 👉 **[LIVRE_BLANC_TLOG_v2.23.0.md](LIVRE_BLANC_TLOG_v2.23.0.md)** |
+| **Consulter l'audit externe indépendant complet de la v2.22.0** | 👉 **[audit_independent/README.md](audit_independent/README.md)** & **[audit_independent/NEXT_STUDY.md](audit_independent/NEXT_STUDY.md)** |
+| **Inspecter les études préenregistrées sur cohortes vierges (`E-MTAB-6134`, `ltstdb`)** | 👉 **[study_b/PREREGISTRATION_STAGE_B.md](study_b/PREREGISTRATION_STAGE_B.md)** & **[study_b/results/](study_b/results/)** |
+| **Vérifier la correspondance Théorème ↔ Monolithe 2.17.0 ↔ Code ↔ Tests** | 👉 **[TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)** |
+| **Consulter l'archive théorique historique intacte (`19/19`) & Release `v2.22.0` gelée** | 👉 **[theoreme-tlog-archive](https://github.com/FindPrint/theoreme-tlog-archive)** · **[Release v2.22.0 (`10e9d60`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.22.0)** |
 
 ---
 
-## Résumé visuel des résultats clés (`v2.22.0` — avec FDR & réplications externes)
+## Tableau de synthèse (Affirmation ↔ Code ↔ Population ↔ Résultat ↔ Limite)
 
-| Axe évalué | Jeu de données réel | Résultat principal (avec $p$ et **$q_{\text{BH}}$ FDR**) | Statut épistémique |
-|---|---|---|---|
-| **Théorème & Monolithe 2.17.0** (`Volet 0`) | 3 théorèmes + 10 séries réelles | `THEOREME_VERIFIE` ; équivalence exacte Monolithe ↔ modules **`< 1e-12`** | **Démontré** |
-| **Signal non linéaire iso-spectral** (`Volet A5a`) | 12 paires BIDMC (PPG/ECG) vs IAAFT | Linéaires `0.583` → **`Lin + Monolithe = 0.889`** (`Δ = +0.306`, $p = 0.0020$, **$q_{\text{BH}} = 0.0200$**) | **Démontré** (en régime iso-spectral) |
-| **Cardiologie réelle + Réplication externe** (`Volets A5b & A5d`) | Découverte `N = 15` (`chaos-hr`) + **Réplication `N = 83`** (`chf2db`+`nsr2db`) | Monolithe seul généralise (`AUC = 0.738 → 0.743`) et bat `SampleEn+PermEn` (`0.414`, $p = 0.002$), **mais ne bat pas les linéaires sur `N = 83`** (`0.743` vs `0.777`, $p = 0.256$ ; découverte `N = 10` : $p = 0.016$, $q_{\text{BH}} = 0.0533$) | **Réplication négative** vs linéaires (positif vs entropies seules) |
-| **Marche neurodégénérative** (`Volets A3 & A5c`) | PhysioNet `gaitndd` (`N = 64` : Parkinson, Huntington, SLA) | `CV` linéaire domine (`0.936` ; bras linéaire `0.833–0.885`) ; **0/4 gains** pour le Monolithe ; AR(1) conditionnel répare Huntington ($p = 0.720$) | **Non démontré** (linéaire supérieur) |
-| **Omique trié & biologie PDAC** (`Volet B`) | `GSE71989` (PDAC) & `GSE75741` (sein `MDA-MB-231`) | Tri `100 %` monotone sur `\|post-pre\|` bloqué ; top gène PDAC : **`INHBA` (`+6.259`)** + programme stromal (`COL1A1`, `POSTN`) | **Artefact réfuté** + signal biologique vérifié |
-| **Survie clinique via `Monolithe --survie`** (`Volet C2`) | **4 TCGA (`N = 755`)** + **CPTAC-3 PDAC externe (`N = 134`)** | **Cox `inhba_z`** survit à FDR < 0,02 dans **MESO** (`HR 1.65`, $q = 0.00096$), **BLCA** (`HR 1.27`, $q = 0.0098$) et **TCGA PAAD** (`HR 1.35`, $q = 0.0183$) ; contrôle négatif propre **GBM** ($q = 0.524$). **CPTAC-3 externe** : même sens (`HR 1.134`), non significatif seul ($p = 0.279$) ; **méta-analyse PDAC (`N = 304`) : `HR = 1.233`, $p = 0.0131$** ($p_{\text{het}} = 0.297$). Dans **MESO**, `MTAP homdel` divise la médiane par 2 (`11.5 m` vs `23.3 m`, log-rank $q = 0.0012$). | **Démontré** (TCGA + méta PDAC `N=304`) / **Atténué** (CPTAC-3 seul) |
-| **Structure 3D & sécurité cibles** (`Volets C & C2-3D`) | RCSB PDB **`9ZL4`** (`1.95 Å`) & **`8VEY`** (`2.44 Å`), TCGA (`N = 3 993`), DepMap | Contact coopératif direct **`MTA ↔ PRMT5i` = `3.50–3.52 Å`** ; interface `PRMT5–WDR77` (`308` contacts) à **`43.5–44.6 Å`** ; 6 cibles historiques DepMap pan-essentielles toxiques ; **0 essai actif** combinant `INHBA` + `PRMT5i`/`KRASi`. | **Démontré** (structural/triage) / **Hypothèse préclinique** (tri-axe) |
-
-> **Note statistique (AUC < 0,5 en LOPO)** : Les valeurs d'AUC LOPO très inférieures à `0,5` observées sur certains descripteurs univariés faibles sur petits effectifs (`N = 10–31`) reflètent un biais classique d'anti-corrélation Leave-One-Out (inversion de pente sur signal nul) et **non** une inversion biologique.
-
----
-
-## Architecture unifiée (Monolithe 2.17.0 au centre)
-
-```mermaid
-flowchart LR
-    M["Monolithe 2.17.0 intact<br/>(SHA-256 dab8ea82...)"]
-    M -->|"--theoreme-tlog & --ancres"| V0["Volet 0<br/>Preuve < 1e-12"]
-    M -->|"7 ancres canoniques C1-C6"| VA5["Volet A5 + A5d<br/>4 bras + FDR BH (174 sujets)"]
-    M -->|"--survie (Cox, KM, RMST, Brier)"| VC2["Volet C2<br/>4 TCGA + CPTAC-3 (889 pat.) + PDB 3D"]
-    V0 --> R["reproduce.py<br/>29 tests pytest + 274 SHA-256"]
-    VA5 --> R
-    VC2 --> R
-    VB["Volet B<br/>Omique invariant + gardes tri"] --> R
-    VC["Volet C<br/>TCGA 3 993 + DepMap + ChEMBL + CT.gov"] --> R
-```
+| Étude / Axe | Code | Population (`N` / événements) | Résultat principal (+ IC95 % / $q_{\text{BH}}$) | Limite / Statut honnête |
+|---|---|---|---|---|
+| **Théorème & Monolithe `2.17.0`** | [`src/tlog_monolithe_bridge.py`](src/tlog_monolithe_bridge.py) | `96` cas $D$-additivité + `10` séries | Equivalence `< 1e-12`, `expm1` `0.0` (vs `2.53e-7`), additivité `3.55e-15` | Hypothèse continuité $D$ requise dans Th. 1 ; autotest Monolithe `27/28` ; `higuchi_fd > 2` ; `--survie` $\neq$ flot $T_{\log}$ |
+| **PDAC TCGA + CPTAC sensibilité + 4 GEO** (`Étape A`) | [`src/tlog_survival_monolithe.py`](src/tlog_survival_monolithe.py), [`audit_independent/pancreas/`](audit_independent/pancreas/README.md) | `304` -> `276` -> `270` -> `263` ; `4 GEO = 353` (`240` décès) | Poolé `1.233` (`304`) -> **`1.176`** (`276`, $p=0.083$) -> **`1.131`** (`270`, $p=0.181$) -> **`1.149`** (`263`, $p=0.142$) ; `0/4 GEO` $q_{\text{BH}}<0.05$ | Label `304 PDAC` contenait 23 non-PDAC/atrophiques + 5 adénosquameux ; transfert `+0.018 [-0.023,+0.058]`, calib. `+7.1` pts |
+| **PDAC vierge `E-MTAB-6134`** (`Étape B1 préenregistrée`) | [`study_b/run_stage_b1_pancreas_emtab6134.py`](study_b/run_stage_b1_pancreas_emtab6134.py) | **`309` -> `284` complets (`177` décès)** ; réservé `Belgium = 79` (`57` décès) | **`r(INHBA, COL1A1/POSTN) = 0.742`**. `M1` (+stroma) : **`HR = 0.863 [0.681–1.093], p=0.221`**. Transfert `Belgium`: **`ΔBrier_12m = −0.00335 [−0.0121; +0.0042]`** | **Infirmé** : `INHBA` colinéaire au stroma, zéro gain prédictif externe (OS ni DFS) |
+| **Différence tissulaire `INHBA`** (`Volet B`) | [`src/tlog_omics_invariant.py`](src/tlog_omics_invariant.py) | `GSE71989`, `GSE62452` (`60` paires), `GSE71729` | Expression moyenne tumorale supérieure (`49/60` paires `+1.407 [1.03–1.79]` ; rang `#1/#8/#24`) | Constat tissulaire stromal (littérature `PMC8042028`), ni diagnostic ni traitement |
+| **`MESO`, `BLCA`, `GBM`** (`Volet C2`) | [`audit_independent/survival/`](audit_independent/survival/README.md) | `84 MESO`, `401 BLCA`, `100 GBM` | `MESO` `MTAP HR 2.047 -> 0.834` (+ `CDKN2A`) ; `BLCA` `INHBA HR 1.267 -> 1.174` (+ stroma) | Co-délétion `28/28 MTAP+CDKN2A` dans `MESO` (`11` discordants) ; `BLCA` atténué par stroma ; `GBM` nul |
+| **Flot $T_{\log}$ direct `PhysioNet ltstdb` & Contrôle matériel** (`Étape B2 préenregistrée`) | [`study_b/run_stage_b2_tlog_flow_ltstdb.py`](study_b/run_stage_b2_tlog_flow_ltstdb.py) | **`80` -> `74` Holters 24h** (`60 s2*`, `14 s3*`) + `30` `autonomic-aging` | `CV5` même époque : flot `0.0710` vs `emptrend 0.0998` (`Δ=−0.0288`), **vs `clin 0.0674` (`Δ=+0.0036`)**. `s3*` futur `T1` (`4–6h`): **`0.1228 vs clin 0.0973`** (pente `−0.137`). Contrôle matériel `pair_out = 0.356–0.529` | **Non démontré** : ne surpasse pas `(âge, sexe, u(16))` linéaire ; aucun biais matériel |
+| **Cœur `BIDMC` / `A5b` / `A5d` & Marche `gaitndd`** (`Volets A1–A5`) | [`src/tlog_nonlinear_benchmark.py`](src/tlog_nonlinear_benchmark.py) | `12` paires `BIDMC`, `10` `A5b`, `83` `A5d`, `64` `gaitndd` | `BIDMC` IAAFT: `0.583 -> 0.889` ($q=0.020$). Transfert `10->83` : Lin `0.781` vs Lin+Mono `0.754` | `A5b` grille `1/128s` = `AUC 1.000` ; `A5d` base=diagnostic + âge ; Parkinson **âge+sexe = `0.913`** ; SLA `n=13` ; BIDMC `6` patients |
+| **Registre `ClinicalTrials.gov` & PDB `9ZL4`/`8VEY`** | [`src/tlog_therapeutic_audit.py`](src/tlog_therapeutic_audit.py) | `1 260` essais actifs (`31 déc. 2026`), `9ZL4` (`1.95 Å`), `8VEY` (`2.44 Å`) | 0 essai conjoint activine + PRMT5/RAS dans le criblage du `31 déc. 2026` ; contact `MTA ↔ PRMT5i` `3.50–3.52 Å` | Piste `MTAP/PRMT5` déjà en Phase I chez l'humain ([`PMID 39293516`](https://pubmed.ncbi.nlm.nih.gov/39293516/)) ; géométrie 3D $\neq$ synergie ni bénéfice clinique |
 
 ---
 
-## Reproduire en 1 commande (`.venv` isolé)
+## Reproduire proprement en local & vérifier le contrat CI
 
-```bash
-# Linux / macOS
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python reproduce.py
-sha256sum -c SHA256SUMS.txt
-```
+Les données patient individuelles brutes de l'Étape B (`~400 Mo`) ne sont **pas** versionnées sur Git ; `study_b/` contient uniquement le préenregistrement, les scripts reproductibles vérifiés par `SHA-256` PhysioNet/EBI et les sorties agrégées anonymes.
 
 ```powershell
-# Windows (PowerShell)
+# Windows (.venv)
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+Remove-Item -Force results\*
 .venv\Scripts\python.exe reproduce.py
+.venv\Scripts\python.exe -m pytest -v
+.venv\Scripts\python.exe scripts\verify_ci_contract.py
 ```
 
-### Exécuter directement le Monolithe 2.17.0
 ```bash
-python monolithe/Monolithe_2_17_0_Theoreme_Tlog.py --theoreme-tlog --enable-theoreme-tlog --mode complet --seed 20261231
-python monolithe/Monolithe_2_17_0_Theoreme_Tlog.py --survie --input data/biomed_evidence/tcga_paad_pdac_survival.csv --duree os_months --evenement os_event --groupe group_inhba --id patient_id --covariables inhba_z,mtap_homdel,kras_mut,age --folds 5 --n-perm 199 --exchangeability iid --seed 20261231
+# Linux / macOS (.venv)
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+sha256sum -c SHA256SUMS.txt
+rm -rf results/*
+.venv/bin/python reproduce.py
+.venv/bin/pytest -v
+.venv/bin/python scripts/verify_ci_contract.py
 ```
 
 ---
 
-## Organisation du dépôt
+## Organisation du dépôt (`v2.23.0`)
 
 ```text
 tlog-scientific-v2.18/
-├── LIVRE_BLANC_TLOG_v2.22.0.md                  # Livre Blanc transparent complet (« Rien Caché »)
-├── TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md   # Correspondance exacte Équations ↔ Monolithe ↔ Code ↔ Tests
-├── METHODOLOGIE_ET_LIMITES.md                   # Discipline épistémique en 3 niveaux de preuve
-├── .zenodo.json / CITATION.cff / CHANGELOG.md   # Métadonnées de citation & archivage DOI Zenodo
-├── reproduce.py / SHA256SUMS.txt                # Point d'entrée unique + empreintes vérifiées en CI
+├── LIVRE_BLANC_TLOG_v2.23.0.md                  # Bilan scientifique transparent FR/EN + table maîtresse
+├── TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md   # Équations ↔ Monolithe 2.17.0 ↔ Code ↔ Tests
+├── METHODOLOGIE_ET_LIMITES.md                   # Fondements, confusions & séparation épistémique
+├── audit_independent/                           # Audit externe complet de la v2.22.0 (référence 10e9d60)
+├── study_b/                                     # Étapes B1 (E-MTAB-6134 N=309) & B2 (ltstdb N=80 + contrôle)
+├── scripts/verify_ci_contract.py                # Contrat amont strict + 26 sorties depuis results/ vide + zéro fuite chemin
 ├── monolithe/Monolithe_2_17_0_Theoreme_Tlog.py  # Monolithe 2.17.0 original intact (SHA-256 dab8ea82...)
-├── src/                                         # 8 modules auditables (Volets 0, A1–A5d, B, C, C2)
+├── src/                                         # Modules audités (OPENBLAS/MKL/OMP=1, expm1, chemins portables)
 ├── data/                                        # 242 fichiers vérifiés (6 sources ouvertes + DATA_MANIFEST.json)
-├── results/                                     # 26 artefacts CSV/JSON déterministes générés par reproduce.py
-├── reports/                                     # Historique v2.18–v2.20 & audit forensique
-└── tests/test_invariance_and_pipeline.py        # 29 tests automatisés (Monolithe, FDR, réplications, PDB 3D)
+├── results/                                     # 26 artefacts CSV/JSON déterministes générés depuis dossier vide
+├── SHA256SUMS.txt / RESULTS_SHA256SUMS_v2.23.0.txt
+└── tests/test_invariance_and_pipeline.py        # 32 tests automatisés (Stage A + Audit fixes + Stage B)
 ```
-
----
-
-## Licences et attributions des données ouvertes
-- **PhysioNet** : BIDMC v1.0.0 (`10.13026/C2208R`, ODC-By 1.0), `gaitndd` v1.0.0 (`10.13026/C27G6C`, ODC-By 1.0), `chaos-heart-rate` v1.0.0 (`10.13026/C23S3T`, ODbL v1.0), `chf2db` v1.0.0 (`10.13026/C29G60`, ODC-By 1.0) & `nsr2db` v1.0.0 (`10.13026/C2S881`, ODC-By 1.0).
-- **NCBI GEO** (`GSE71989`, `GSE75741`, `GSE161365`) · **cBioPortal / TCGA PanCancer Atlas 2018 & CPTAC-3 Cell 2021** (https://www.cbioportal.org/) · **Open Targets & DepMap** (https://platform-docs.opentargets.org/licence) · **ChEMBL** (https://www.ebi.ac.uk/chembl/, CC BY-SA 3.0) · **ClinicalTrials.gov** (https://clinicaltrials.gov/) · **RCSB PDB `9ZL4` & `8VEY`** (https://www.rcsb.org/pages/usage-policy, CC0 1.0).

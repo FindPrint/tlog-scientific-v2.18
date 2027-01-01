@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Point d'entrée unique de reproduction complète et vérification d'intégrité (v2.22.0 — Livre Blanc + FDR + Réplications externes) :
+Point d'entrée unique de reproduction complète et vérification d'intégrité (v2.23.0 — Révision scientifique & Étape B) :
   python reproduce.py
 
 Exécute dans l'ordre :
-  1. Pipeline déterministe complet (`src/run_all.py`) — Volets 0, A1–A5 (incl. A5d N=83), B, C et C2 (TCGA + CPTAC-3, N=889).
+  1. Pipeline déterministe complet (`src/run_all.py`) — Volets 0, A1–A5d, B, C et C2.
   2. Suite de tests automatisés (`tests/test_invariance_and_pipeline.py`).
   3. Vérification cryptographique complète `SHA256SUMS.txt` (multi-plateforme, zéro tolérance).
 """
 
 from __future__ import annotations
+
+import os
+
+for _k, _v in (
+    ("OPENBLAS_NUM_THREADS", "1"),
+    ("MKL_NUM_THREADS", "1"),
+    ("OMP_NUM_THREADS", "1"),
+    ("NUMEXPR_NUM_THREADS", "1"),
+    ("PYTHONUTF8", "1"),
+):
+    os.environ.setdefault(_k, _v)
 
 import hashlib
 import subprocess

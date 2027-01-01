@@ -1,0 +1,42 @@
+{
+  "version": "2.22.0",
+  "commit_reference": "10e9d601cba6875623afbab882cc72b6d914ca79",
+  "upstream_manifest": {
+    "sha256": "399dd00595a162488e3a59c0fe895e9f7c903aa3ba11468359edc0aa85c7209f",
+    "expected": 274,
+    "identical": 274,
+    "missing": [],
+    "extra": [],
+    "changed_sha256": {},
+    "exact": true,
+    "results_covered": 0
+  },
+  "data_manifest": {
+    "sha256": "408eee3844b9d27a8f9e8dc58cce85e268390d2065aedd035a5254f8e5e6bee8",
+    "entries_with_matching_hash_and_size": 242,
+    "all_entries_also_in_upstream_manifest": true,
+    "monolith_verified_separately": true,
+    "source_group_counts": {
+      "PhysioNet BIDMC PPG and Respiration Dataset": 31,
+      "PhysioNet Gait in Neurodegenerative Disease Database (gaitndd)": 67,
+      "PhysioNet Is the Normal Heart Rate Chaotic? (chaos-heart-rate)": 19,
+      "PhysioNet External Cardiac Replication (chf2db 29 CHF + nsr2db 54 NSR = 83 real subjects)": 86,
+      "NCBI GEO Omics Extracts (PDAC + Breast PRMT5/WDR77 + PDAC CRISPR)": 6,
+      "Biomedical, Survival & 3D Structural Evidence (TCGA PanCancer Atlas, CPTAC-3 PDAC, Open Targets, ChEMBL, ClinicalTrials.gov, RCSB PDB)": 33
+    }
+  },
+  "independent_results_contract": {
+    "sha256": "cdda67483ccd8279aa95a4c48722b67d449c945acd90fa94bd4417599012c574",
+    "expected": 26,
+    "identical": 26,
+    "missing": [],
+    "extra": [],
+    "changed_sha256": {},
+    "exact": true
+  },
+  "referenced_upstream_files_including_manifest_itself": 301,
+  "known_nonportable_metadata": {
+    "file": "results/volet0_monolithe_ancres_cli_bidmc01_pleth.json",
+    "json_pointer": "/source"
+  }
+}

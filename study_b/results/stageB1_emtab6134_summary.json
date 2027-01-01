@@ -1,0 +1,264 @@
+{
+  "study": "Stage B1 Preregistered — INHBA Specificity in E-MTAB-6134 Multicenter Resected PDAC",
+  "sources_sha256": {
+    "E-MTAB-6134.sdrf.txt": {
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/134/E-MTAB-6134/Files/E-MTAB-6134.sdrf.txt",
+      "bytes": 235079,
+      "sha256": "30a06b50018329f7b9522932bc8f972bae370f180c0bdabffc99bbfbf39f4200"
+    },
+    "GPL13667_platform.txt": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL13667&targ=self&form=text&view=data",
+      "bytes": 160946001,
+      "sha256": "dcdc398a6fffcb5b427ee595237e9a3cfe771aad3107406c14cf6bf71614ff24"
+    },
+    "ProcessedExpression.tsv": {
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/134/E-MTAB-6134/Files/ProcessedExpression.tsv",
+      "bytes": 204391721,
+      "sha256": "f1b8f01407daa20cc2d17d52b779ca696aaff8f6c15ecb62bdd62c0af0dd4ec1"
+    }
+  },
+  "probes_annotated_gpl13667": {
+    "INHBA": 2,
+    "COL1A1": 5,
+    "POSTN": 5
+  },
+  "probes_present_in_matrix": {
+    "INHBA": 2,
+    "COL1A1": 4,
+    "POSTN": 5
+  },
+  "consort_flow": [
+    {
+      "etape": "Enregistrements bruts SDRF appariés expression",
+      "n": 309
+    },
+    {
+      "etape": "PDAC histologique confirmé",
+      "n": 309
+    },
+    {
+      "etape": "Suivi OS valide (os.delay > 0 et os.event in {0,1})",
+      "n": 288,
+      "evenements_os": 181
+    },
+    {
+      "etape": "Cohorte éligible complète M0/M1 (grade & marge connus)",
+      "n": 284,
+      "evenements_os": 177
+    },
+    {
+      "etape": "  dont Développement (Saint Antoine + Pitie Salpetriere + Ambroise Pare)",
+      "n": 205,
+      "evenements_os": 120
+    },
+    {
+      "etape": "  dont Centre externe réservé (Belgium)",
+      "n": 79,
+      "evenements_os": 57
+    },
+    {
+      "etape": "Sous-cohorte orthogonale M2 (+ average_vaf disponible)",
+      "n": 247,
+      "evenements_os": 156
+    }
+  ],
+  "cox_models": [
+    {
+      "model": "Pool_4centers_M0_Clin_INHBA",
+      "endpoint": "OS",
+      "n": 284,
+      "deaths_or_events": 177,
+      "beta_inhba_z": 0.009586,
+      "se_inhba_z": 0.07737,
+      "hr_inhba_z": 1.0096,
+      "lo95": 0.8676,
+      "hi95": 1.175,
+      "p": 0.901391,
+      "r_inhba_vs_stroma_proxy": 0.7416
+    },
+    {
+      "model": "Pool_4centers_M1_Clin_StromaNoINHBA_INHBA",
+      "endpoint": "OS",
+      "n": 284,
+      "deaths_or_events": 177,
+      "beta_inhba_z": -0.147492,
+      "se_inhba_z": 0.120497,
+      "hr_inhba_z": 0.8629,
+      "lo95": 0.6814,
+      "hi95": 1.0927,
+      "p": 0.220943,
+      "r_inhba_vs_stroma_proxy": 0.7416
+    },
+    {
+      "model": "Dev_3FRcenters_M1_Clin_Stroma_INHBA",
+      "endpoint": "OS",
+      "n": 205,
+      "deaths_or_events": 120,
+      "beta_inhba_z": -0.257266,
+      "se_inhba_z": 0.154749,
+      "hr_inhba_z": 0.7732,
+      "lo95": 0.5709,
+      "hi95": 1.0471,
+      "p": 0.096419,
+      "r_inhba_vs_stroma_proxy": 0.7753
+    },
+    {
+      "model": "Ext_Belgium_M1_Clin_Stroma_INHBA",
+      "endpoint": "OS",
+      "n": 79,
+      "deaths_or_events": 57,
+      "beta_inhba_z": -0.042793,
+      "se_inhba_z": 0.21818,
+      "hr_inhba_z": 0.9581,
+      "lo95": 0.6247,
+      "hi95": 1.4694,
+      "p": 0.844503,
+      "r_inhba_vs_stroma_proxy": 0.6525
+    },
+    {
+      "model": "Pool_M2_Clin_Stroma_VAF_Class_INHBA",
+      "endpoint": "OS",
+      "n": 247,
+      "deaths_or_events": 156,
+      "beta_inhba_z": -0.172166,
+      "se_inhba_z": 0.133392,
+      "hr_inhba_z": 0.8418,
+      "lo95": 0.6482,
+      "hi95": 1.0934,
+      "p": 0.196814,
+      "r_inhba_vs_stroma_proxy": 0.7563
+    },
+    {
+      "model": "Pool_DFS_M1_Clin_Stroma_INHBA",
+      "endpoint": "DFS",
+      "n": 284,
+      "deaths_or_events": 211,
+      "beta_inhba_z": -0.040723,
+      "se_inhba_z": 0.113825,
+      "hr_inhba_z": 0.9601,
+      "lo95": 0.7681,
+      "hi95": 1.2001,
+      "p": 0.720518,
+      "r_inhba_vs_stroma_proxy": 0.7416
+    }
+  ],
+  "per_center_heterogeneity": {
+    "centers": [
+      {
+        "center": "Ambroise Pare",
+        "role": "DEV_FRENCH_CONSORTIUM",
+        "n": 63,
+        "deaths": 36,
+        "beta": -0.4822359196679849,
+        "se": 0.3226863759625045,
+        "hr": 0.6174,
+        "lo95": 0.328,
+        "hi95": 1.1621,
+        "p": 0.13506
+      },
+      {
+        "center": "Belgium",
+        "role": "HELD_OUT_EXTERNAL",
+        "n": 79,
+        "deaths": 57,
+        "beta": -0.04279320118474131,
+        "se": 0.21818028372925846,
+        "hr": 0.9581,
+        "lo95": 0.6247,
+        "hi95": 1.4694,
+        "p": 0.844503
+      },
+      {
+        "center": "Pitie Salpetriere",
+        "role": "DEV_FRENCH_CONSORTIUM",
+        "n": 59,
+        "deaths": 29,
+        "beta": -0.5871031590559241,
+        "se": 0.36731775635376096,
+        "hr": 0.5559,
+        "lo95": 0.2706,
+        "hi95": 1.1421,
+        "p": 0.109965
+      },
+      {
+        "center": "Saint Antoine",
+        "role": "DEV_FRENCH_CONSORTIUM",
+        "n": 83,
+        "deaths": 55,
+        "beta": 0.01927202272863532,
+        "se": 0.21942373973617607,
+        "hr": 1.0195,
+        "lo95": 0.6631,
+        "hi95": 1.5673,
+        "p": 0.930012
+      }
+    ],
+    "pooled_4center_hr": 0.8511,
+    "pooled_4center_ci95": [
+      0.6591,
+      1.0989
+    ],
+    "pooled_4center_p": 0.216256,
+    "cochran_Q": 3.3052,
+    "I2_pct": 9.2,
+    "heterogeneity_p": 0.3469
+  },
+  "frozen_transfer_belgium": [
+    {
+      "comparison": "Clinical_M0_to_Belgium",
+      "n_dev": 205,
+      "n_heldout_belgium": 79,
+      "deaths_heldout_belgium": 57,
+      "brier12_ref": 0.17793,
+      "brier12_plus_inhba": 0.17782,
+      "delta_brier12_primary": -0.00012,
+      "delta_brier12_ci95": [
+        -0.00036,
+        0.00011
+      ],
+      "harrell_c_ref": 0.6618,
+      "harrell_c_plus_inhba": 0.663,
+      "delta_c": 0.0012,
+      "delta_c_ci95": [
+        -0.0096,
+        0.0122
+      ],
+      "obs_km_12m": 0.756,
+      "pred_mean_surv12_plus_inhba": 0.8074,
+      "calib_in_large_pp_diff": 5.14,
+      "ext_calib_slope": 1.186,
+      "ext_calib_slope_ci95": [
+        0.548,
+        1.825
+      ]
+    },
+    {
+      "comparison": "Clinical_Plus_StromaProxy_M1_to_Belgium_PRIMARY",
+      "n_dev": 205,
+      "n_heldout_belgium": 79,
+      "deaths_heldout_belgium": 57,
+      "brier12_ref": 0.1785,
+      "brier12_plus_inhba": 0.17514,
+      "delta_brier12_primary": -0.00335,
+      "delta_brier12_ci95": [
+        -0.01209,
+        0.0042
+      ],
+      "harrell_c_ref": 0.6437,
+      "harrell_c_plus_inhba": 0.628,
+      "delta_c": -0.0157,
+      "delta_c_ci95": [
+        -0.0559,
+        0.0228
+      ],
+      "obs_km_12m": 0.756,
+      "pred_mean_surv12_plus_inhba": 0.8058,
+      "calib_in_large_pp_diff": 4.97,
+      "ext_calib_slope": 0.937,
+      "ext_calib_slope_ci95": [
+        0.353,
+        1.521
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "active_all_types": 1633,
+  "active_interventional": 1260,
+  "active_interventional_activin_flags": [],
+  "active_interventional_joint_ids_for_manual_review": [],
+  "active_interventional_missing_interventions": 0,
+  "active_status_counts": {
+    "ACTIVE_NOT_RECRUITING": 349,
+    "ENROLLING_BY_INVITATION": 37,
+    "NOT_YET_RECRUITING": 296,
+    "RECRUITING": 951
+  },
+  "active_statuses": [
+    "ACTIVE_NOT_RECRUITING",
+    "ENROLLING_BY_INVITATION",
+    "NOT_YET_RECRUITING",
+    "RECRUITING"
+  ],
+  "activin_and_prmt5_or_ras_flags": [],
+  "activin_query_ids": [
+    "NCT01433263",
+    "NCT02262455",
+    "NCT03042442",
+    "NCT06069297",
+    "NCT07883161"
+  ],
+  "activin_query_with_other_focused_query": [],
+  "activin_text_flags": [
+    "NCT01433263",
+    "NCT02262455"
+  ],
+  "all_unique": 1736,
+  "focused_active": 139,
+  "focused_unique": 242,
+  "normalized_text_terms": {
+    "activin": [
+      "ACTIVIN",
+      "INHBA",
+      "ACTRIIB",
+      "ACTRII",
+      "ACVR2B",
+      "ACVR2A",
+      "BIMAGRUMAB",
+      "BYM338",
+      "STM434",
+      "STM434",
+      "GARETOSMAB",
+      "REGN2477",
+      "SOTATERCEPT",
+      "LUSPATERCEPT",
+      "ACE031",
+      "ACE011",
+      "ACE536",
+      "FOLLISTATIN"
+    ],
+    "mtap": [
+      "MTAP",
+      "METHYLTHIOADENOSINE",
+      "MAT2A"
+    ],
+    "prmt5": [
+      "PRMT5",
+      "PRMT5",
+      "NAVLIMETOSTAT",
+      "MRTX1719",
+      "BMS986504",
+      "BMS986504",
+      "AMG193",
+      "AMG193",
+      "VOPIMETOSTAT",
+      "TNG462",
+      "TNG908",
+      "TNG456",
+      "AZD3470",
+      "ANVUMETOSTAT"
+    ],
+    "ras": [
+      "KRAS",
+      "KRAS",
+      "RASON",
+      "DARAXONRASIB",
+      "RMC6236",
+      "RMC6236",
+      "ZOLDONRASIB",
+      "RMC9805",
+      "RMC9805",
+      "SOTORASIB",
+      "ADAGRASIB",
+      "MRTX1133",
+      "ELIRONRASIB",
+      "RMC6291",
+      "MRTX849",
+      "AMG510"
+    ]
+  },
+  "queries": {
+    "activin": {
+      "checked_sources": [],
+      "next_page": false,
+      "page_sizes": [
+        5
+      ],
+      "params": {
+        "countTotal": "true",
+        "fields": "NCTId,OverallStatus,StudyType,Condition,InterventionName,InterventionOtherName,InterventionArmGroupLabel",
+        "pageSize": 100,
+        "query.cond": "pancreatic cancer OR pancreatic adenocarcinoma OR PDAC OR pancreatic neoplasm",
+        "query.term": "Activin OR INHBA OR ActRIIB OR ActRII OR ACVR2B OR ACVR2A OR bimagrumab OR BYM338 OR STM434 OR \"STM 434\" OR garetosmab OR REGN2477 OR sotatercept OR luspatercept OR ACE031 OR ACE011 OR ACE536 OR follistatin"
+      },
+      "retrieved_at": "2026-12-31T21:48:53.082521+00:00",
+      "total": 5
+    },
+    "all_active": {
+      "checked_sources": [],
+      "next_page": false,
+      "page_sizes": [
+        500,
+        500,
+        500,
+        133
+      ],
+      "params": {
+        "countTotal": "true",
+        "fields": "NCTId,OverallStatus,StudyType,Condition,InterventionName,InterventionOtherName,InterventionArmGroupLabel",
+        "filter.overallStatus": "ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION,NOT_YET_RECRUITING,RECRUITING",
+        "pageSize": 500,
+        "query.cond": "pancreatic cancer OR pancreatic adenocarcinoma OR PDAC OR pancreatic neoplasm"
+      },
+      "retrieved_at": "2026-12-31T21:49:00.431569+00:00",
+      "total": 1633
+    },
+    "mtap": {
+      "checked_sources": [],
+      "next_page": false,
+      "page_sizes": [
+        18
+      ],
+      "params": {
+        "countTotal": "true",
+        "fields": "NCTId,OverallStatus,StudyType,Condition,InterventionName,InterventionOtherName,InterventionArmGroupLabel",
+        "pageSize": 100,
+        "query.cond": "pancreatic cancer OR pancreatic adenocarcinoma OR PDAC OR pancreatic neoplasm",
+        "query.term": "MTAP OR methylthioadenosine OR MAT2A"
+      },
+      "retrieved_at": "2026-12-31T21:48:54.338606+00:00",
+      "total": 18
+    },
+    "prmt5": {
+      "checked_sources": [],
+      "next_page": false,
+      "page_sizes": [
+        15
+      ],
+      "params": {
+        "countTotal": "true",
+        "fields": "NCTId,OverallStatus,StudyType,Condition,InterventionName,InterventionOtherName,InterventionArmGroupLabel",
+        "pageSize": 100,
+        "query.cond": "pancreatic cancer OR pancreatic adenocarcinoma OR PDAC OR pancreatic neoplasm",
+        "query.term": "PRMT5 OR \"PRMT 5\" OR navlimetostat OR MRTX1719 OR BMS986504 OR \"BMS-986504\" OR AMG193 OR \"AMG 193\" OR vopimetostat OR TNG462 OR TNG908 OR TNG456 OR AZD3470"
+      },
+      "retrieved_at": "2026-12-31T21:48:55.652669+00:00",
+      "total": 15
+    },
+    "ras": {
+      "checked_sources": [],
+      "next_page": false,
+      "page_sizes": [
+        100,
+        100,
+        23
+      ],
+      "params": {
+        "countTotal": "true",
+        "fields": "NCTId,OverallStatus,StudyType,Condition,InterventionName,InterventionOtherName,InterventionArmGroupLabel",
+        "pageSize": 100,
+        "query.cond": "pancreatic cancer OR pancreatic adenocarcinoma OR PDAC OR pancreatic neoplasm",
+        "query.term": "KRAS OR \"K-RAS\" OR \"RAS(ON)\" OR daraxonrasib OR RMC6236 OR \"RMC-6236\" OR zoldonrasib OR RMC9805 OR \"RMC-9805\" OR sotorasib OR adagrasib OR MRTX1133"
+      },
+      "retrieved_at": "2026-12-31T21:48:57.392906+00:00",
+      "total": 223
+    }
+  },
+  "version": {
+    "apiVersion": "2.0.5",
+    "dataTimestamp": "2026-12-29T10:00:05"
+  }
+}

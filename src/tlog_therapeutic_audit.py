@@ -178,9 +178,9 @@ def run_volet_c_therapeutic_audit(
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
         mols = d.get("molecules", [])
-        chosen = next((m for m in mols if m.get("molecule_chembl_id") == target_cid), mols[0] if mols else None)
-        if not chosen:
-            continue
+        chosen = next((m for m in mols if m.get("molecule_chembl_id") == target_cid), None)
+        if chosen is None:
+            raise KeyError(f"Identifiant ChEMBL attendu absent de {fn}: {target_cid}")
         props = chosen.get("molecule_properties") or {}
         st = chosen.get("molecule_structures") or {}
         mw = float(props["full_mwt"]) if props.get("full_mwt") is not None else None
@@ -284,22 +284,21 @@ def run_volet_c_therapeutic_audit(
             {
                 "id": "H1_CLINIQUE_VALIDATION_CONVERGENTE",
                 "niveau_preuve": "CLINIQUE_PHASE_1_A_3_ACTIF",
-                "titre": "Ciblage dual MTA-coopératif PRMT5/WDR77 + RAS(ON) ou MAT2A dans le PDAC MTAP-délété/KRAS-muté",
+                "titre": "Ciblage dual MTA-coopératif PRMT5/WDR77 + RAS(ON) ou MAT2A dans le PDAC MTAP-délété/KRAS-muté (statut descriptif)",
                 "evidence": (
-                    "TCGA PAAD : 22.5% MTAP homdel dont 85.0% co-mutés KRAS (19.1% de tous les PDAC, 5.8x plus élevé que LUAD 3.3%). "
-                    "Déjà validé comme frontière clinique majeure : NCT07076121 (Phase 2/3 Navlimetostat+GnP), NCT07492680 (Navlimetostat+Daraxonrasib), "
-                    "NCT06922591 (TNG462+RMC-9805/RMC-6236), NCT06188702 & NCT07277413 (PRMT5i+MAT2Ai)."
+                    "TCGA PAAD (9 cancers, N=3 993 descriptif) : 22.5% MTAP homdel dont 85.0% co-mutés KRAS (19.1% de tous les PDAC). "
+                    "Piste déjà en essai clinique Phase I–III (ex. phase I publiée PMID 39293516 ; essais NCT07076121, NCT07492680, NCT06922591, NCT06188702, NCT07277413). "
+                    "Note provenance : le snapshot local ct_pdac_kras_recruiting.json stocke 30/62 notices (page 1). Ne démontre ni nouveauté ni bénéfice clinique."
                 ),
             },
             {
-                "id": "H2_HYPOTHESE_TRI_AXE_SOUS_EXPLOREE",
-                "niveau_preuve": "HYPOTHESE_PRECLINIQUE_TESTABLE_LACUNE_CLINIQUE_VERIFIEE",
-                "titre": "Stratégie tri-axe biomarquée : blocage stromal/cachexie INHBA (Activine A) + axe intrinsèque MTAP-del (PRMT5i) / KRAS(ON)",
+                "id": "H2_HYPOTHESE_EXPLORATOIRE_ACTIVINE_CONTEXTE",
+                "niveau_preuve": "CONSTAT_TISSULAIRE_ET_REGISTRE_BORNES_AUCUN_EFFET_TRAITEMENT",
+                "titre": "Expression tumorale d'INHBA (Activine A) et criblage daté du registre ClinicalTrials.gov (au 31 déc. 2026)",
                 "evidence": (
-                    "Dans GSE71989 PDAC, INHBA est le gène #1 sur-exprimé (+6.259) suivi par la signature stromale desmoplastique "
-                    "(COL1A1, POSTN, COL1A2, SULF1, CTHRC1, COL3A1). INHBA est non essentiel dans les cellules saines (DepMap +0.03), "
-                    "ciblable par anticorps/piège ligand (Phase 3/4), mais ClinicalTrials.gov confirme 0 essai actif combinant "
-                    "blocage Activine A/ActRIIB avec les nouveaux inhibiteurs PRMT5 MTA-coopératifs ou RAS(ON) en PDAC."
+                    "Différence d'expression tissulaire moyenne d'INHBA vérifiée dans GSE71989 (+5.65/+6.26 selon sonde), GSE62452 (49/60 paires, +1.41) et GSE71729 (+1.96), "
+                    "et aucun libellé conjoint Activine + PRMT5/RAS sur 1 260 essais interventionnels actifs au sens large criblés le 31 déc. 2026 dans ClinicalTrials.gov. "
+                    "Rappel strict : une différence d'expression en tissu global ni une absence textuelle dans un registre daté ne prouvent ni synergie, ni sécurité, ni effet de traitement."
                 ),
             },
             {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Suite de tests automatisés v2.22.0 (Livre Blanc + FDR Benjamini-Hochberg + Réplications externes) :
+Suite de tests automatisés v2.23.0 (Révision scientifique auditée + Étape B préenregistrée) :
 - Invariance exacte par permutation des lignes omiques (<= 1e-10)
 - Garde de tri monotone simple (GSE71989) et apparié |post - pre| (GSE75741)
 - Biologie GSE71989 PDAC (INHBA #1 sur-exprimé)
@@ -149,7 +149,7 @@ class TestLongitudinalAndLOPO(unittest.TestCase):
 class TestCompleteOutputsAndTherapeuticAudit(unittest.TestCase):
     def test_all_results_artifacts_present_and_nonempty(self):
         expected_files = [
-            "resultats_complets_v2_22_0.json",
+            "resultats_complets_v2_23_0.json",
             "volet0_theoreme_tlog_monolithe.json",
             "volet0_correspondance_monolithe_vs_modules.csv",
             "volet0_monolithe_ancres_cli_bidmc01_pleth.json",
@@ -217,9 +217,18 @@ class TestCompleteOutputsAndTherapeuticAudit(unittest.TestCase):
         self.assertGreater(paad["mtap_homdel_and_kras_mut_pct"], 15.0)
 
     def test_master_json_has_no_wallclock_runtime(self):
-        d = json.loads((ROOT / "results" / "resultats_complets_v2_22_0.json").read_text(encoding="utf-8"))
+        d = json.loads((ROOT / "results" / "resultats_complets_v2_23_0.json").read_text(encoding="utf-8"))
         self.assertNotIn("elapsed_seconds", d)
-        self.assertEqual(d["version_pipeline"], "2.22.0-whitepaper-fdr-external-replication")
+        self.assertEqual(d["version_pipeline"], "2.23.0-audited-revision-stage-b")
+
+    def test_zero_absolute_paths_and_exact_26_files_in_results(self):
+        import re
+        pat = re.compile(r'(["\'])(?:[A-Za-z]:\\\\|/Users/|/home/|/root/)')
+        files = [p for p in sorted((ROOT / "results").iterdir()) if p.is_file()]
+        self.assertEqual(len(files), 26, f"Nombre inattendu dans results/: {[f.name for f in files]}")
+        for p in files:
+            txt = p.read_text(encoding="utf-8", errors="replace")
+            self.assertIsNone(pat.search(txt), f"Chemin absolu local détecté dans {p.name}")
 
 
 class TestMonolitheBridgeNonRegression(unittest.TestCase):
@@ -238,7 +247,7 @@ class TestMonolitheBridgeNonRegression(unittest.TestCase):
         self.assertFalse(d["reference4_universelle_demontree"])
 
     def test_monolithe_bridge_exact_equivalence(self):
-        master = json.loads((ROOT / "results" / "resultats_complets_v2_22_0.json").read_text(encoding="utf-8"))
+        master = json.loads((ROOT / "results" / "resultats_complets_v2_23_0.json").read_text(encoding="utf-8"))
         eq = master["volet_0_monolithe_2_17_0_et_theoreme_tlog"]["equivalence_exacte_operateurs_partages"]
         self.assertTrue(eq["tous_operateurs_partages_identiques_1e_12"], f"Écart détecté: {eq}")
         self.assertLess(eq["max_abs_diff_tlog_canonique"], 1e-12)
@@ -326,17 +335,59 @@ class TestOption1NonlinearBenchmarkAndOption2Survival3D(unittest.TestCase):
         self.assertGreater(gbm["cox_q_bh_inhba_tcga4"], 0.2)
         self.assertGreater(gbm["cox_q_bh_mtap_tcga4"], 0.2)
 
+    def test_v223_theorem_expm1_additivity_and_chembl_strict_lookup(self):
+        import shutil
+        import tempfile
+        from decimal import Decimal, getcontext
+        from tlog_monolithe_bridge import _audit_theoreme_precision_et_additivite, _modular_bernoulli, load_monolithe_module
+        from tlog_therapeutic_audit import run_volet_c_therapeutic_audit
+        mono = load_monolithe_module(ROOT / "monolithe" / "Monolithe_2_17_0_Theoreme_Tlog.py")
+        audit = _audit_theoreme_precision_et_additivite(mono)
+        self.assertEqual(audit["theoreme1_additivite_D_grille_cas"], 96)
+        self.assertLess(audit["theoreme1_additivite_D_erreur_max"], 1e-13)
+        self.assertLess(audit["theoreme3_expm1_erreur_abs"], 1e-12)
+        master_audit = json.loads((ROOT / "results" / "resultats_complets_v2_23_0.json").read_text(encoding="utf-8"))["volet_0_monolithe_2_17_0_et_theoreme_tlog"]["audit_mathematique_v2_23"]
+        self.assertTrue(all(v > 2.0 for v in master_audit["higuchi_estime_gt_2_support_fini"]))
+        # Exact near-critical check (D = 4.0 - 1.5e-12) against 60-digit Decimal on identical IEEE inputs
+        d_val = 4.0 - 1.5e-12
+        getcontext().prec = 60
+        k = Decimal("1.5") * (Decimal("4.0") - Decimal.from_float(d_val))
+        ell = Decimal("5.0").ln()
+        a, u0 = Decimal("0.2"), Decimal("0.5")
+        em = (-k * ell).exp()
+        exact = float((k * u0) / (k * em + a * u0 * (Decimal(1) - em)))
+        approx = float(_modular_bernoulli(5.0, d_val, 4.0, 1.5, a=0.2, u0=0.5))
+        self.assertLess(abs(approx - exact), 1e-14)
+        with tempfile.TemporaryDirectory() as tmpd:
+            td = Path(tmpd)
+            shutil.copytree(ROOT / "data" / "biomed_evidence", td / "biomed")
+            (td / "out").mkdir()
+            (td / "biomed" / "ch_mrtx1719.json").write_text('{"molecules": [{"molecule_chembl_id": "WRONG_ID_ONLY"}]}', encoding="utf-8")
+            with self.assertRaises(KeyError):
+                run_volet_c_therapeutic_audit(td / "biomed", td / "out")
+
     def test_voletC2_cptac3_external_pdac_and_pooled_meta_analysis(self):
-        d = json.loads((ROOT / "results" / "resultats_complets_v2_22_0.json").read_text(encoding="utf-8"))
+        d = json.loads((ROOT / "results" / "resultats_complets_v2_23_0.json").read_text(encoding="utf-8"))
         meta = d["volet_C2_survie_monolithe_et_structure_3d_pdb"]["meta_analyse_pdac_inhba_tcga_plus_cptac3"]
         self.assertEqual(meta["n_patients_pdac_total"], 304)
         self.assertGreater(meta["pooled_hr"], 1.15)
         self.assertLess(meta["pooled_p"], 0.05)
         self.assertGreater(meta["heterogeneity_p"], 0.10)
 
+    def test_stage_b_preregistered_emtab6134_and_ltstdb_artifacts(self):
+        b1 = json.loads((ROOT / "study_b" / "results" / "stageB1_emtab6134_summary.json").read_text(encoding="utf-8"))
+        cox = {r["model"]: r for r in b1["cox_models"]}
+        self.assertEqual(cox["Pool_4centers_M1_Clin_StromaNoINHBA_INHBA"]["n"], 284)
+        self.assertGreater(cox["Pool_4centers_M1_Clin_StromaNoINHBA_INHBA"]["r_inhba_vs_stroma_proxy"], 0.70)
+        b2 = json.loads((ROOT / "study_b" / "results" / "stageB2_flow_and_device_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(b2["ltstdb_flow"]["eligible_patients_total"], 74)
+        self.assertEqual(b2["device_only_negative_control_autonomic_aging"]["n_matched"], 30)
+        for row in b2["device_only_negative_control_autonomic_aging"]["results"]:
+            self.assertEqual(row["verdict"], "PASS_NO_DEVICE_BIAS")
+
     def test_zenodo_metadata_valid_json(self):
         z = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(z["version"], "2.22.0")
+        self.assertEqual(z["version"], "2.23.0")
         self.assertEqual(z["license"], "MIT")
 
     def test_pdb_3d_structural_audit_prmt5_wdr77(self):

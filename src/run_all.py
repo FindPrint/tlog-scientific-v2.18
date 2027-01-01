@@ -1,27 +1,36 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Orchestrateur reproductible et bit-déterministe du dépôt tlog-scientific-v2.18 (v2.21.0 — Livre Blanc).
+Orchestrateur reproductible et bit-déterministe du dépôt tlog-scientific-v2.18 (v2.23.0 — Révision scientifique & Étape B).
 
 Exécute :
-  - Volet 0  : Exécution directe du Monolithe 2.17.0 (--theoreme-tlog, --ancres) & non-régression < 1e-12
+  - Volet 0  : Exécution directe du Monolithe 2.17.0 (--theoreme-tlog, --ancres) + audit mathématique (additivité D, expm1)
   - Volet A1 : PhysioNet BIDMC v1.0.0 (12 patients ICU réels, 42 séries physiologiques)
   - Volet A2 : Ablation LOPO + pré-blanchiment AR(1) sur BIDMC (discrimination de canaux)
   - Volet A3 : PhysioNet gaitndd v1.0.0 (64 patients humains réels : Parkinson, Huntington, SLA/ALS vs Contrôles)
   - Volet A4 : Benchmark synthétique calibré (strictement étiqueté SYNTHETIQUE_CALIBRE_NON_CLINIQUE)
-  - Volet A5 : Banc non linéaire pré-enregistré à 4 bras (A5a iso-spectral IAAFT, A5b PhysioNet chaos-heart-rate
-               15 patients NSR/CHF/AF, A5c gaitndd 64 patients) avec VRAIES ancres canoniques du Monolithe 2.17.0
+  - Volet A5 : Banc non linéaire 4 bras + FDR BH + réplication externe N=83 (confusions documentées)
   - Volet B  : Audit omique invariant par permutation + garde de tri apparié |post-pre| + biologie GSE71989 PDAC
-  - Volet C  : Audit thérapeutique & sécurité PDAC / 9 cancers (TCGA N=3 993 + Open Targets/DepMap + ChEMBL + ClinicalTrials.gov)
-  - Volet C2 : Survie clinique réelle DIRECTEMENT via `Monolithe 2.17.0 --survie` sur 4 cohortes TCGA PanCancer
-               Atlas (N = 755 : PDAC, GBM, MESO, BLCA) + audit structural 3D RCSB PDB (9ZL4 1.95 Å & 8VEY 2.44 Å)
+  - Volet C  : Audit thérapeutique & sécurité descriptif (TCGA 9 cancers + Open Targets/DepMap + ChEMBL + ClinicalTrials)
+  - Volet C2 : Survie via `Monolithe 2.17.0 --survie` (4 TCGA + CPTAC-3, N=889, FDR BH) + audit 3D PDB (9ZL4/8VEY)
 
 NOTE DE REPRODUCTIBILITÉ STRICTE :
-Aucun horodatage d'exécution ni temps de calcul (`elapsed_seconds`) n'est écrit dans les JSON/CSV
-hachés par SHA256SUMS.txt afin de garantir une reproductibilité bit-à-bit en local et en CI GitHub Actions.
+Les variables mono-thread BLAS/OMP sont figées avant tout import numérique et aucun horodatage
+d'exécution ni chemin absolu local n'est écrit dans les JSON/CSV exportés.
 """
 
 from __future__ import annotations
+
+import os
+
+for _env_k, _env_v in (
+    ("OPENBLAS_NUM_THREADS", "1"),
+    ("MKL_NUM_THREADS", "1"),
+    ("OMP_NUM_THREADS", "1"),
+    ("NUMEXPR_NUM_THREADS", "1"),
+    ("PYTHONUTF8", "1"),
+):
+    os.environ.setdefault(_env_k, _env_v)
 
 import hashlib
 import json
@@ -60,7 +69,7 @@ from tlog_therapeutic_audit import run_volet_c_therapeutic_audit
 from tlog_survival_monolithe import run_volet_c2_monolithe_survival
 
 SEED = 20261231
-PIPELINE_VERSION = "2.22.0-whitepaper-fdr-external-replication"
+PIPELINE_VERSION = "2.23.0-audited-revision-stage-b"
 
 
 def sha256_file(path: Path) -> str:
@@ -407,6 +416,7 @@ def main():
             }
             for s in pdb_audit.get("structures", [])
         ],
+        "epistemic_note": "Geometric proximity alone cannot prove clinical synergy, safety, or treatment efficacy.",
         "interpretation": pdb_audit.get("structural_interpretation"),
     }
     print(f"      -> {vc2['n_analyses_monolithe_survie']} exécutions Monolithe --survie qualifiées sur {vc2['n_patients_total']} patients.")
@@ -415,7 +425,7 @@ def main():
         "version_pipeline": PIPELINE_VERSION,
         "date_reference": "2026-12-31",
         "seed": SEED,
-        "determinism_note": "Bit-deterministic output: wall-clock runtime intentionally excluded from hashed JSON.",
+        "determinism_note": "Portable normalized JSON/CSV outputs; wall-clock runtime excluded; single-thread BLAS/OMP enforced.",
         "volet_0_monolithe_2_17_0_et_theoreme_tlog": v0,
         "volet_A1_physionet_bidmc_reel": va1,
         "volet_A2_ablation_lopo_bidmc": va2,
@@ -426,7 +436,7 @@ def main():
         "volet_C_audit_therapeutique_pdac_et_9cancers": vc,
         "volet_C2_survie_monolithe_et_structure_3d_pdb": vc2,
     }
-    out_json = RESULTS / "resultats_complets_v2_22_0.json"
+    out_json = RESULTS / "resultats_complets_v2_23_0.json"
     out_json.write_bytes((json.dumps(summary, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     # Normalize CSV line endings to LF for cross-platform bit-for-bit SHA256 determinism
     for csv_p in sorted(RESULTS.glob("*.csv")):

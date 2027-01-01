@@ -1,0 +1,8 @@
+series,method,feature,comparator,n_tumor,n_reference,excluded,mean_tumor,mean_reference,mean_difference,difference_of_medians,median_paired_difference,pairs_higher,paired_mean_low95,paired_mean_high95
+GSE71989,sample_median,204926_at|210511_s_at|227140_at,normal pancreas,13,8,1,10.43679,4.7895325,5.6472575,6.6801,,,,
+GSE71989,single_probe,204926_at,normal pancreas,13,8,1,5.11749308,4.74533875,0.37215433,0.37553,,,,
+GSE71989,single_probe,210511_s_at,normal pancreas,13,8,1,10.44581462,5.99896375,4.44685087,5.410695,,,,
+GSE71989,single_probe,227140_at,normal pancreas,13,8,1,10.67422923,4.41551625,6.25871298,7.192845,,,,
+GSE62452,sample_median,8139207,adjacent non-tumor,69,61,0,5.84825841,4.47319623,1.37506218,1.667,,,,
+GSE62452,complete_pairs,8139207,adjacent non-tumor,60,60,10,5.8848115,4.47787333,1.40693817,1.71547,1.188085,49,1.03329747,1.78590014
+GSE71729,sample_median,INHBA,Pancreas_Normal,145,46,166,8.28835172,6.33065217,1.95769955,2.1325,,,,

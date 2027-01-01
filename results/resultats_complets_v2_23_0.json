@@ -1,8 +1,8 @@
 {
-  "version_pipeline": "2.22.0-whitepaper-fdr-external-replication",
+  "version_pipeline": "2.23.0-audited-revision-stage-b",
   "date_reference": "2026-12-31",
   "seed": 20261231,
-  "determinism_note": "Bit-deterministic output: wall-clock runtime intentionally excluded from hashed JSON.",
+  "determinism_note": "Portable normalized JSON/CSV outputs; wall-clock runtime excluded; single-thread BLAS/OMP enforced.",
   "volet_0_monolithe_2_17_0_et_theoreme_tlog": {
     "monolithe_path": "monolithe/Monolithe_2_17_0_Theoreme_Tlog.py",
     "monolithe_sha256": "dab8ea820beacd763d5d1efbf6a36b56b46466c311dc6764c131cb169f614667",
@@ -15,11 +15,26 @@
     "theoreme_tlog_volet2_perte_moyennage": 0.577215,
     "theoreme_tlog_volet3_statut": "THEOREME_ANALYTIQUE_VERIFIE",
     "theoreme_tlog_volet3_err_rk4": 2.4724262637221273e-09,
+    "audit_mathematique_v2_23": {
+      "theoreme1_hypothese_regularite_requise": "Continuité (ou monotonie locale) de D -> F(e, D) au point R pour exclure les contre-exemples de base de Hamel",
+      "theoreme1_additivite_D_grille_cas": 96,
+      "theoreme1_additivite_D_erreur_max": 3.552713678800501e-15,
+      "note_monolithe_A3": "Dans Monolithe 2.17.0, theoreme_tlog_axiomes L.17042 énonce l'additivité en D et L.17068 teste l'inversion d'échelle b -> 1/b.",
+      "theoreme3_point_critique_D": 3.9999999999985,
+      "theoreme3_monolithe_erreur_abs": 2.5280907028912836e-07,
+      "theoreme3_expm1_erreur_abs": 0.0,
+      "separation_methodologique": "--survie ajuste Cox/KM classiques et ne constitue pas une validation du flot différentiel T_log.",
+      "higuchi_estime_gt_2_support_fini": [
+        2.0406,
+        2.0791,
+        2.0033
+      ]
+    },
     "ancres_cli_bidmc01_pleth_statut": "OK",
     "equivalence_exacte_operateurs_partages": {
       "max_abs_diff_tlog_canonique": 0.0,
       "max_abs_diff_tau_intensif": 0.0,
-      "max_abs_diff_flot_bernoulli": 4.440892098500626e-16,
+      "max_abs_diff_flot_bernoulli": 4.336808689942018e-19,
       "max_abs_diff_C1_confinement": 2.220446049250313e-16,
       "max_abs_diff_C4_lag1": 3.885780586188048e-15,
       "max_abs_diff_C4_variance": 0.0,
@@ -1156,7 +1171,7 @@
       "ancien_sensible_ordre": {
         "lag1_original": 0.9999818355975669,
         "lag1_apres_melange": 0.0002951883822816045,
-        "tau_geyer_original": 883.2422427349865,
+        "tau_geyer_original": 883.2422427349861,
         "tau_geyer_apres_melange": 1.0,
         "ratio_effondrement_ac1": 0.00029519374429927647
       },
@@ -1483,8 +1498,8 @@
         "ac1_pre": 0.13601219627412492,
         "ac1_post": 0.11783456262259825,
         "delta_ac1": -0.018177633651526665,
-        "tau_pre_geyer": 58.93023675189421,
-        "tau_post_geyer": 43.96046556719489,
+        "tau_pre_geyer": 58.93023675189416,
+        "tau_post_geyer": 43.96046556719485,
         "delta_log_tau_geyer": -0.2930635961723991,
         "perm_ac1_pre_mean": -0.00029491563853243865,
         "perm_ac1_pre_sd": 0.005564096896445318,
@@ -1506,7 +1521,7 @@
         "entropy_pre": 0.8345663234829034,
         "entropy_post": 0.8564753756233033,
         "delta_entropy": 0.021909052140399954,
-        "wasserstein_emd": 0.06848112996528334,
+        "wasserstein_emd": 0.06848112996528342,
         "frac_abs_diff_gt_0_5": 0.2973294839408156,
         "frac_abs_diff_gt_1_0": 0.06957776975821003,
         "frac_abs_diff_gt_2_0": 0.00577408877661494,
@@ -1556,8 +1571,8 @@
         "ac1_post": 0.11418154738770316,
         "delta_ac1": 0.004162204092185984,
         "tau_pre_geyer": 3.362824427319852,
-        "tau_post_geyer": 14.805196861286644,
-        "delta_log_tau_geyer": 1.4821970341762523,
+        "tau_post_geyer": 14.805196861286648,
+        "delta_log_tau_geyer": 1.4821970341762527,
         "perm_ac1_pre_mean": 0.0001584153183502309,
         "perm_ac1_pre_sd": 0.0057414795383083994,
         "perm_dlogtau_ci95": [
@@ -1578,7 +1593,7 @@
         "entropy_pre": 0.8525226154382821,
         "entropy_post": 0.8646269923486775,
         "delta_entropy": 0.012104376910395342,
-        "wasserstein_emd": 0.061525554218621444,
+        "wasserstein_emd": 0.061525554218621464,
         "frac_abs_diff_gt_0_5": 0.21602309635510647,
         "frac_abs_diff_gt_1_0": 0.039011187297004694,
         "frac_abs_diff_gt_2_0": 0.0023457235654998194,
@@ -2346,14 +2361,14 @@
       {
         "id": "H1_CLINIQUE_VALIDATION_CONVERGENTE",
         "niveau_preuve": "CLINIQUE_PHASE_1_A_3_ACTIF",
-        "titre": "Ciblage dual MTA-coopératif PRMT5/WDR77 + RAS(ON) ou MAT2A dans le PDAC MTAP-délété/KRAS-muté",
-        "evidence": "TCGA PAAD : 22.5% MTAP homdel dont 85.0% co-mutés KRAS (19.1% de tous les PDAC, 5.8x plus élevé que LUAD 3.3%). Déjà validé comme frontière clinique majeure : NCT07076121 (Phase 2/3 Navlimetostat+GnP), NCT07492680 (Navlimetostat+Daraxonrasib), NCT06922591 (TNG462+RMC-9805/RMC-6236), NCT06188702 & NCT07277413 (PRMT5i+MAT2Ai)."
+        "titre": "Ciblage dual MTA-coopératif PRMT5/WDR77 + RAS(ON) ou MAT2A dans le PDAC MTAP-délété/KRAS-muté (statut descriptif)",
+        "evidence": "TCGA PAAD (9 cancers, N=3 993 descriptif) : 22.5% MTAP homdel dont 85.0% co-mutés KRAS (19.1% de tous les PDAC). Piste déjà en essai clinique Phase I–III (ex. phase I publiée PMID 39293516 ; essais NCT07076121, NCT07492680, NCT06922591, NCT06188702, NCT07277413). Note provenance : le snapshot local ct_pdac_kras_recruiting.json stocke 30/62 notices (page 1). Ne démontre ni nouveauté ni bénéfice clinique."
       },
       {
-        "id": "H2_HYPOTHESE_TRI_AXE_SOUS_EXPLOREE",
-        "niveau_preuve": "HYPOTHESE_PRECLINIQUE_TESTABLE_LACUNE_CLINIQUE_VERIFIEE",
-        "titre": "Stratégie tri-axe biomarquée : blocage stromal/cachexie INHBA (Activine A) + axe intrinsèque MTAP-del (PRMT5i) / KRAS(ON)",
-        "evidence": "Dans GSE71989 PDAC, INHBA est le gène #1 sur-exprimé (+6.259) suivi par la signature stromale desmoplastique (COL1A1, POSTN, COL1A2, SULF1, CTHRC1, COL3A1). INHBA est non essentiel dans les cellules saines (DepMap +0.03), ciblable par anticorps/piège ligand (Phase 3/4), mais ClinicalTrials.gov confirme 0 essai actif combinant blocage Activine A/ActRIIB avec les nouveaux inhibiteurs PRMT5 MTA-coopératifs ou RAS(ON) en PDAC."
+        "id": "H2_HYPOTHESE_EXPLORATOIRE_ACTIVINE_CONTEXTE",
+        "niveau_preuve": "CONSTAT_TISSULAIRE_ET_REGISTRE_BORNES_AUCUN_EFFET_TRAITEMENT",
+        "titre": "Expression tumorale d'INHBA (Activine A) et criblage daté du registre ClinicalTrials.gov (au 31 déc. 2026)",
+        "evidence": "Différence d'expression tissulaire moyenne d'INHBA vérifiée dans GSE71989 (+5.65/+6.26 selon sonde), GSE62452 (49/60 paires, +1.41) et GSE71729 (+1.96), et aucun libellé conjoint Activine + PRMT5/RAS sur 1 260 essais interventionnels actifs au sens large criblés le 31 déc. 2026 dans ClinicalTrials.gov. Rappel strict : une différence d'expression en tissu global ni une absence textuelle dans un registre daté ne prouvent ni synergie, ni sécurité, ni effet de traitement."
       },
       {
         "id": "H3_REMEDE_TECHNIQUE_TLOG_V2_20",
@@ -2874,6 +2889,7 @@
           "mta_to_wdr77_min_A": 56.62
         }
       ],
+      "epistemic_note": "Geometric proximity alone cannot prove clinical synergy, safety, or treatment efficacy.",
       "interpretation": "Both experimental crystal structures of human PRMT5:WDR77 (MEP50) directly demonstrate: (1) Direct sub-4A atomic cooperativity between the MTAP-loss metabolite MTA and the 2nd-generation inhibitor inside the PRMT5 catalytic pocket, explaining tumor selectivity in MTAP-deleted PDAC (22.5% TCGA PAAD); (2) Wide spatial separation (>20A) between the PRMT5 catalytic/MTA-cooperative pocket and the extensive PRMT5:WDR77 (MEP50) beta-propeller protein-protein interface, showing that catalytic MTA-cooperative inhibition and WDR77 scaffolding disruption represent geometrically distinct molecular mechanisms."
     }
   }

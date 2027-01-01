@@ -1,0 +1,4 @@
+feature_set,n_device0,n_device1,lopo_auc_device_only,leave_pair_out_auc_unbiased,verdict,note_loo
+Linear_RR_Base,15,15,0.1911,0.3556,PASS_NO_DEVICE_BIAS,LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)
+Monolithe_Canonical,15,15,0.4756,0.5289,PASS_NO_DEVICE_BIAS,
+TLog_Flow_Multiscale,15,15,0.32,0.4489,PASS_NO_DEVICE_BIAS,LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)

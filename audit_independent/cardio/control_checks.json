@@ -1,0 +1,86 @@
+{
+  "BIDMC": {
+    "results": [
+      {
+        "grouping": "channel_pairs",
+        "groups": 12,
+        "Lin": 0.5833333333333334,
+        "Lin_NL2": 0.9166666666666666,
+        "Mono": 0.8194444444444444,
+        "Lin_Mono": 0.8888888888888888,
+        "Lin_Mono_unique": 0.875,
+        "delta": 0.30555555555555547
+      },
+      {
+        "grouping": "records",
+        "groups": 6,
+        "Lin": 0.5694444444444444,
+        "Lin_NL2": 0.9027777777777778,
+        "Mono": 0.8333333333333334,
+        "Lin_Mono": 0.9097222222222222,
+        "Lin_Mono_unique": 0.9097222222222222,
+        "delta": 0.3402777777777778
+      }
+    ],
+    "spectral_entropy_diff_gt_1e_10": 12,
+    "swap_delta_ge_observed": 2,
+    "swap_count": 64
+  },
+  "mean_age_years_gait": {
+    "als": 55.62,
+    "control": 39.31,
+    "hunt": 46.65,
+    "park": 66.8
+  },
+  "mean_age_years_A5d": {
+    "CHF": 55.28,
+    "NSR": 61.36
+  },
+  "fraction_off_128Hz_grid": {
+    "A5b": {
+      "n": 10,
+      "auc": 1.0,
+      "min_CHF": 0.7,
+      "max_CHF": 0.9975,
+      "max_NSR": 0.0
+    },
+    "A5d": {
+      "n": 83,
+      "auc": 0.5,
+      "min_CHF": 0.0,
+      "max_CHF": 0.0,
+      "max_NSR": 0.0
+    }
+  },
+  "A5d_source_count_by_label": {
+    "CHF": {
+      "chf2db": 29,
+      "nsr2db": 0
+    },
+    "NSR": {
+      "chf2db": 0,
+      "nsr2db": 54
+    }
+  },
+  "A5d_BH_four_reported_tests": {
+    "p_LinC7C8_vs_Lin": 0.82,
+    "p_LinMono_vs_Lin": 0.3413333333333333,
+    "p_Mono_vs_NL2": 0.008,
+    "p_C7C8_vs_NL2": 0.008
+  },
+  "three_to_one_resample_both_95": {
+    "n_bootstrap": 5000,
+    "Lin_Mono_minus_Lin": [
+      -0.1424010217113666,
+      0.11111111111111116
+    ],
+    "Lin_C78_minus_Lin": [
+      -0.27586206896551724,
+      0.02873563218390796
+    ],
+    "Mono_minus_NL2": [
+      -0.07343550446998726,
+      0.384418901660281
+    ]
+  }
+}

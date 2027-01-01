@@ -1,4 +1,4 @@
-name: CI Reproducible Pipeline (v2.22.0)
+name: CI Reproducible Pipeline (v2.23.0)
 
 on:
   push:
@@ -19,17 +19,23 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Install dependencies in isolated venv
+      - name: Install dependencies in isolated venv & log exact versions
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/pip install -r requirements.txt
+          .venv/bin/python -c "import sys, platform, numpy, pandas, scipy, pytest; print(platform.platform(), 'Python', sys.version.split()[0], 'numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'pytest', pytest.__version__)"
 
-      - name: Run full deterministic pipeline, tests, and internal SHA-256 check
-        run: .venv/bin/python reproduce.py
+      - name: Verify upstream SHA256SUMS.txt strictly before replay
+        run: sha256sum -c SHA256SUMS.txt
 
-      - name: Run pytest verbose suite
+      - name: Empty results/ and run full deterministic pipeline from scratch
+        run: |
+          rm -rf results/*
+          .venv/bin/python reproduce.py
+
+      - name: Run pytest verbose suite (Stage A + Stage B contracts)
         run: .venv/bin/pytest -v
 
-      - name: Verify SHA256SUMS.txt strictly with coreutils sha256sum
-        run: sha256sum -c SHA256SUMS.txt
+      - name: Verify 26-file empty-dir contract, zero path leaks, and RESULTS checksums
+        run: .venv/bin/python scripts/verify_ci_contract.py

@@ -1,7 +1,7 @@
 [project]
 name = "tlog-scientific-pipeline"
-version = "2.22.0"
-description = "Reproducible scientific whitepaper and audit of T_log (Monolithe 2.17.0) with Benjamini-Hochberg FDR, external cardiac (N=83) & PDAC (CPTAC-3 N=134) replications, permutation-invariant omics, and 3D PRMT5:WDR77 structural evidence."
+version = "2.23.0"
+description = "Audited scientific revision (v2.23.0) of T_log (Monolithe 2.17.0): independent audit reconciliations (TCGA+CPTAC histology sensitivity, 4 GEO survival cohorts N=353, confounds/controls), plus preregistered Stage B validation (E-MTAB-6134 N=309 PDAC, PhysioNet ltstdb N=80 T_log flow, autonomic-aging device control)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

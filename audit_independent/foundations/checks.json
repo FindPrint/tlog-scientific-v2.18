@@ -1,0 +1,147 @@
+{
+  "scope": "Exploratory audit of the v2.22.0 snapshots",
+  "mathematics": {
+    "D_additivity_grid_cases": 96,
+    "D_additivity_max_abs_error": 2.6645352591003757e-15,
+    "flow_near_critical": {
+      "b": 2,
+      "D": 3.9999999999985,
+      "R": 4,
+      "s": 1,
+      "u0": 0.2,
+      "a": 0.5,
+      "b0": 1,
+      "value": 0.18703542211720361,
+      "reference_60_digits_rounded": 0.1870356749262739,
+      "absolute_error": 2.5280907028912836e-07,
+      "expm1_absolute_error": 0.0
+    },
+    "Higuchi_above_2_in_bridge": [
+      2.0406,
+      2.0791,
+      2.0033
+    ],
+    "support_boundary_1_to_2_at_R2": {
+      "declared_sign": "negatif_identique",
+      "observed_T_at_D2_b2": 0.0
+    },
+    "theorem_two_example": "canonique_ar1_persistant_vs_chaos_logistique",
+    "flow_out_of_sample": null
+  },
+  "gait_leave_pair_out": {
+    "mean_age": {
+      "als": 55.615,
+      "control": 39.312,
+      "hunt": 46.65,
+      "park": 66.8
+    },
+    "park": {
+      "cases": 15,
+      "controls": 16,
+      "pairs": 240,
+      "auc": {
+        "age": 0.8875,
+        "cv": 0.95,
+        "base": 0.845833,
+        "base_C78": 0.816667,
+        "age_base": 0.895833,
+        "age_base_C78": 0.866667
+      }
+    },
+    "hunt": {
+      "cases": 20,
+      "controls": 16,
+      "pairs": 320,
+      "auc": {
+        "age": 0.65625,
+        "cv": 0.98125,
+        "base": 0.8875,
+        "base_C78": 0.884375,
+        "age_base": 0.859375,
+        "age_base_C78": 0.853125
+      }
+    },
+    "als": {
+      "cases": 13,
+      "controls": 16,
+      "pairs": 208,
+      "auc": {
+        "age": 0.762019,
+        "cv": 0.850962,
+        "base": 0.903846,
+        "base_C78": 0.942308,
+        "age_base": 0.889423,
+        "age_base_C78": 0.956731
+      }
+    },
+    "all": {
+      "cases": 48,
+      "controls": 16,
+      "pairs": 768,
+      "auc": {
+        "age": 0.757161,
+        "cv": 0.936198,
+        "base": 0.894531,
+        "base_C78": 0.897135,
+        "age_base": 0.876302,
+        "age_base_C78": 0.902344
+      }
+    }
+  },
+  "iaaft_relative_amplitude_error_excluding_dc": {
+    "BIDMC": {
+      "pairs": 12,
+      "min": 0.011826,
+      "max": 0.1872928,
+      "median": 0.0499986
+    },
+    "CHAOS_HR": {
+      "pairs": 15,
+      "min": 0.0185106,
+      "max": 0.1686593,
+      "median": 0.033155
+    }
+  },
+  "snapshots": {
+    "GSE71989": {
+      "probes": 54675,
+      "symbol_strings": 20684,
+      "INHBA_probe_contrasts": [
+        6.258713,
+        4.446851,
+        0.372154
+      ],
+      "INHBA_summary": {
+        "max_absolute": {
+          "contrast": 6.258713,
+          "descending_rank": 1
+        },
+        "median": {
+          "contrast": 4.446851,
+          "descending_rank": 8
+        },
+        "mean": {
+          "contrast": 3.692573,
+          "descending_rank": 24
+        }
+      }
+    },
+    "trial_table": {
+      "rows": 81,
+      "distinct_registry_ids": 67
+    },
+    "ct_pdac_kras_recruiting": {
+      "advertised": 62,
+      "stored": 30,
+      "next_page": true
+    },
+    "tcga_summary": {
+      "cohorts": 9,
+      "total_profiled": 3993
+    },
+    "chembl_id_match": {
+      "requested": 10,
+      "present": 10
+    }
+  }
+}

@@ -1,0 +1,26 @@
+study,field,label,n
+TCGA,hist,"Pancreas Adenocarcinoma, Ductal Type",141
+TCGA,hist,"Pancreas Adenocarcinoma, Other Subtype",24
+TCGA,hist,"Pancreas Carcinoma, Colloid (Mucinous Non-Cystic)",3
+TCGA,hist,"Pancreas Carcinoma, Undifferentiated",1
+TCGA,hist,Pancreatic Adenocarcinoma,1
+TCGA,curation,PDAC,147
+TCGA,curation,This case is a neuroendocrine tumor and should not have been included in the PAAD study,8
+TCGA,curation,"Per the PAAD EPC, this tumor is normal pancreas with atrophy",4
+TCGA,curation,"Per the PAAD EPC, this tumor is atrophic pancreas",2
+TCGA,curation,the PAAD EPC states that this case likely did not arise in the pancreas (ampullary),2
+TCGA,curation,PAAD EPC had insufficient evidence to include this as an undifferentiated ductal adenocarcinoma,1
+TCGA,curation,The PAAD EPC states that this case likely did not arise in the pancreas (ampullary or duodenal),1
+TCGA,curation,"Per the PAAD EPC, this tumor is atrophic pancreas with a single focus of low-grade PanIN",1
+TCGA,curation,"Per the PAAD EPC, this tumor is a non-invasive IPMNs",1
+TCGA,curation,Intraductal tubulopapillary neoplasm,1
+TCGA,curation,"Per the PAAD EPC, this tumor is an acinar cell carcinoma",1
+TCGA,curation,"Per the PAAD EPC, this tumor is normal ampula of Vater",1
+TCGA,ICD_O_3_HISTOLOGY,8500/3,138
+TCGA,ICD_O_3_HISTOLOGY,8140/3,18
+TCGA,ICD_O_3_HISTOLOGY,8246/3,8
+TCGA,ICD_O_3_HISTOLOGY,8480/3,4
+TCGA,ICD_O_3_HISTOLOGY,8020/3,1
+TCGA,ICD_O_3_HISTOLOGY,8255/3,1
+CPTAC,hist,Pancreatic Ductal Adenocarcinoma,129
+CPTAC,hist,Adenosquamous Carcinoma,5

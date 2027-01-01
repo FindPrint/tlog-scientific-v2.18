@@ -8,3 +8,8 @@ Thumbs.db
 *.egg-info/
 dist/
 build/
+_tmp_*
+audit_*.json
+inputs_stage_b/
+.audit-replay-*
+scratch/

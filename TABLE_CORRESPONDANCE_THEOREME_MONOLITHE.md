@@ -1,6 +1,8 @@
-# Table de correspondance explicite — Théorème $T_{\log}$ ↔ Monolithe 2.17.0 ↔ Modules `src/` ↔ Tests & Résultats (v2.22.0)
+# Table de correspondance explicite — Théorème $T_{\log}$ ↔ Monolithe 2.17.0 ↔ Modules `src/` & `study_b/` ↔ Tests & Résultats (v2.23.0)
 
-Ce document relie **ligne par ligne** chaque équation du Théorème $T_{\log}$ et chaque route exécutable du Monolithe original (`monolithe/Monolithe_2_17_0_Theoreme_Tlog.py`) aux modules légers de `src/`, aux tests de non-régression automatisés et aux fichiers de résultats vérifiés.
+Ce document relie **ligne par ligne** chaque équation du Théorème $T_{\log}$, chaque route exécutable du Monolithe original (`monolithe/Monolithe_2_17_0_Theoreme_Tlog.py`) et les deux études préenregistrées de l'**Étape B** aux modules de `src/` / `study_b/`, aux tests de non-régression automatisés et aux fichiers de résultats vérifiés.
+
+> **Distinction méthodologique essentielle** : L'exécution du Monolithe CLI `--survie` (Volet C2) ajuste des modèles classiques de survie (Kaplan-Meier, Log-rank, Cox Efron, Harrell C, Brier IPCW) ; elle constitue une **analyse de survie clinique classique** exécutée via le Monolithe et **non** une validation dynamique du flot $T_{\log}$. Le **test empirique direct du flot différentiel $T_{\log}$** sur trajectoires répétées et horodatées est réalisé séparément dans l'**Étape B2** (`study_b/run_stage_b2_tlog_flow_ltstdb.py`).
 
 ---
 
@@ -29,12 +31,17 @@ monolithe/Monolithe_2_17_0_Theoreme_Tlog.py   (référence canonique intacte, 85
         │        • Protège le Monolithe contre les tableaux omiques triés (GSE71989 & |post-pre| GSE75741)
         │
         ├──▶ [Volet C] src/tlog_therapeutic_audit.py
-        │        • Audit TCGA 9 cancers (N=3 993), Open Targets/DepMap, ChEMBL et ClinicalTrials.gov
+        │        • Audit TCGA 9 cancers (N=3 993), Open Targets/DepMap, ChEMBL (recherche stricte KeyError) et ClinicalTrials.gov
         │
-        └──▶ [Volet C2 — Option 2 & Répl. ext.] src/tlog_survival_monolithe.py
-                 • Exécute DIRECTEMENT `Monolithe 2.17.0 --survie` (L. 13666) en CLI sur 4 cohortes TCGA
-                   (N=755) + réplication externe PDAC CPTAC-3 Cell 2021 (N=134) = N=889 patients avec FDR BH
-                   (m=12 log-rank, m=4 Cox) + méta-analyse PDAC (N=304) + audit structural 3D RCSB PDB (9ZL4 / 8VEY)
+        ├──▶ [Volet C2 — Option 2 & Répl. ext.] src/tlog_survival_monolithe.py
+        │        • Exécute DIRECTEMENT `Monolithe 2.17.0 --survie` (L. 13666) sur 4 cohortes TCGA (N=755) + CPTAC-3 PDAC (N=134)
+        │        • AUDIT INDÉPENDANT `audit_independent/` : sensibilité histologique TCGA+CPTAC & 4 cohortes GEO (N=353)
+        │
+        ├──▶ [Étape B1 Préenregistrée] study_b/run_stage_b1_pancreas_emtab6134.py
+        │        • Spécificité d'INHBA vs COL1A1/POSTN (stroma sans INHBA) & VAF sur cohorte vierge E-MTAB-6134 (N=309/284, Belgium réservé)
+        │
+        └──▶ [Étape B2 Préenregistrée] study_b/run_stage_b2_tlog_flow_ltstdb.py
+                 • Utilise DIRECTEMENT `mono.higuchi_fd` et le flot de Bernoulli stabilisé par `expm1` sur PhysioNet ltstdb (80 patients, Holter 24h horodaté T0→T1) + contrôle matériel pur autonomic-aging (N=30)
 ```
 
 ---
@@ -56,7 +63,10 @@ monolithe/Monolithe_2_17_0_Theoreme_Tlog.py   (référence canonique intacte, 85
 | **Ancre C6 — Sample Entropy** | `sample_entropy` (L. 1613) | `tlog_nonlinear_benchmark.py` (appel direct Monolithe) | **Direct + exact vs `ancres_classes_base` (`< 1e-12`)** | `test_voletA5_direct_monolithe_anchors_match_ancres_classes_base` | `voletA5_banc_nonlineaire_4bras_complet.csv` |
 | **Espace nul C7 (bruit blanc) & C8 (IAAFT) en Mahalanobis LOO** | Méthode LOO bloc-diagonale ($\lambda = 0.20$) | `tlog_longitudinal.py` + `tlog_nonlinear_benchmark.py` (AR(1) conditionnel) | **Même géométrie LOO, comparée aux vraies ancres (Bras 3 vs Bras 4)** | `test_voletA5_all_10_tasks_and_isospectral_positive_control` | `voletA1..A5*.csv` |
 | **Route clinique `--survie` (KM, RMST, Log-rank perm., Cox, CV-5 Harrell & Brier IPCW + FDR BH)** | `route_survie` (L. 13666), `_survie_km` (L. 12916), `_survie_logrank` (L. 12991), `_survie_cox` (L. 13033), `_survie_concordance` (L. 13202), `_survie_brier_ipcw` (L. 13239) | `tlog_survival_monolithe.py` (appel subprocess direct `--survie` + FDR BH + méta-analyse PDAC) | **Exécution CLI 100 % native du Monolithe (13 runs : 4 TCGA + CPTAC-3 PDAC externe, `N = 889`)** | `test_voletC2_monolithe_survie_tcga_cptac3_fdr_complete` | `voletC2_monolithe_survie_4cancers_tcga.csv`, `voletC2_monolithe_survie_*pdac*.json` |
+| **Stabilité `expm1` & additivité sur $D$ (96 cas)** | Solution de Bernoulli proche du point critique ($D \to R$) + $\sum_i s(D_i - R_i)\ln b$ | `tlog_monolithe_bridge.py` (`_modular_bernoulli`, `_audit_theoreme_precision_et_additivite`) | **Exacte vs Decimal 60 chiffres (`< 1e-12`, additivité `2.66e-15`)** | `test_v223_theorem_expm1_additivity_and_chembl_strict_lookup` | `volet0_theoreme_tlog_monolithe.json` |
 | **Garde anti-artefact d'ordre sur tableaux omiques** | Route `--ancres` (exige qualification d'ordre) | `tlog_omics_invariant.py` (`detect_monotonic_sort`, `detect_paired_diff_sort`) | **Extension de sécurité v2.20+ bloquant tri simple et apparié `\|post-pre\|`** | `test_sort_detection_catches_gse71989`, `test_paired_diff_sort_guard_catches_gse75741` | `voletB_omique_comparatif_ancien_vs_invariant.csv` |
+| **Étape B1 — Spécificité PDAC multicentrique vierge** | Cox Efron & Brier IPCW sans fuite multicentrique (`E-MTAB-6134`) | `study_b/run_stage_b1_pancreas_emtab6134.py` | **Préenregistrée (`N = 284` PDAC réséqués, `Belgium N = 79` réservé)** | `test_stage_b_preregistered_emtab6134_and_ltstdb_artifacts` | `study_b/results/stageB1_emtab6134_summary.json` |
+| **Étape B2 — Test empirique direct du flot $T_{\log}$ + contrôle matériel** | `higuchi_fd` (Monolithe) + flot de Bernoulli `expm1` sur échelles $b \to \{32,64\}$ et $T_0 \to T_1$ | `study_b/run_stage_b2_tlog_flow_ltstdb.py` | **Préenregistrée (`ltstdb N = 74`, `autonomic-aging N = 30`)** | `test_stage_b_preregistered_emtab6134_and_ltstdb_artifacts` | `study_b/results/stageB2_flow_and_device_summary.json` |
 
 ---
 

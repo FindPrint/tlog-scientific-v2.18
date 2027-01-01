@@ -1,14 +1,14 @@
 {
-  "title": "T_log Scientific Pipeline & Whitepaper (v2.22.0): Monolithe 2.17.0, 4-Arm Nonlinear Clinical Benchmarks (N=174 Real Subjects), Benjamini-Hochberg FDR, Permutation-Invariant Omics, Multi-Cancer TCGA + CPTAC-3 Survival (N=889) & 3D PRMT5:WDR77 Structural Audit",
+  "title": "T_log Scientific Pipeline & Audited Revision (v2.23.0): Monolithe 2.17.0, Stage A Independent Audit Reconciliations, & Preregistered Stage B Validation (E-MTAB-6134 N=309 PDAC, PhysioNet ltstdb N=80, Device Control N=30)",
   "upload_type": "software",
-  "description": "Bit-reproducible, CI-verified scientific whitepaper and benchmark suite integrating the canonical Monolithe 2.17.0 (three T_log theorems, canonical nonlinear anchors, and native --survie Cox/Kaplan-Meier/RMST/Brier engine) with real open clinical cohorts (PhysioNet BIDMC, gaitndd, chaos-heart-rate, chf2db + nsr2db; N=174 real human subjects), Benjamini-Hochberg FDR multiple-testing control, permutation-invariant omics guards (GSE71989, GSE75741), multi-cancer survival across TCGA PanCancer Atlas (N=755) plus independent CPTAC-3 PDAC replication (N=134), Open Targets/DepMap safety triage, ChEMBL, ClinicalTrials.gov, and experimental 3D crystal structure analysis of human PRMT5:WDR77 + MTA (RCSB PDB 9ZL4 1.95A and 8VEY 2.44A).",
+  "description": "Bit-reproducible, CI-verified scientific revision (v2.23.0) integrating Monolithe 2.17.0, full Stage A independent audit reconciliations (TCGA+CPTAC histology sensitivity, 4 GEO survival cohorts N=353, acquisition-grid & age/sex confounds, mathematical Theorem 1 continuity & expm1 critical-point fixes, empty-dir CI verification), and two pre-registered untouched external Stage B validations: (B1) INHBA vs COL1A1/POSTN stroma & VAF in 309 resected PDACs (E-MTAB-6134, held-out Belgium center); (B2) direct out-of-sample Bernoulli T_log differential flow forecasting on 24h Holter series (PhysioNet ltstdb, N=80) plus device-only negative control (autonomic-aging-cardiovascular, N=30).",
   "creators": [
     {
       "name": "FindPrint"
     }
   ],
   "license": "MIT",
-  "version": "2.22.0",
+  "version": "2.23.0",
   "keywords": [
     "T_log",
     "nonlinear time series",

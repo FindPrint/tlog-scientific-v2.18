@@ -1,0 +1,124 @@
+[
+  {
+    "file": "paad_tcga_pan_can_atlas_2018_PATIENT.json",
+    "url": "https://www.cbioportal.org/api/studies/paad_tcga_pan_can_atlas_2018/clinical-data?clinicalDataType=PATIENT&pageSize=100000",
+    "sha256": "97d6c4535a51678efcb7827e75095494d3d97b9140ad74496121d6a9d66256a4",
+    "bytes": 1409622,
+    "sources": [
+      {
+        "name": "cBioPortal",
+        "url": "https://www.cbioportal.org/api/studies/paad_tcga_pan_can_atlas_2018/clinical-data?clinicalDataType=PATIENT&pageSize=100000",
+        "retrieved_at": "2026-12-31T21:40:25.242043+00:00",
+        "supports_claim": true,
+        "kind": "evidence",
+        "request_url": "https://www.cbioportal.org/api/studies/paad_tcga_pan_can_atlas_2018/clinical-data?clinicalDataType=PATIENT&pageSize=100000"
+      }
+    ],
+    "checked_sources": [],
+    "records": 6852
+  },
+  {
+    "file": "paad_tcga_pan_can_atlas_2018_SAMPLE.json",
+    "url": "https://www.cbioportal.org/api/studies/paad_tcga_pan_can_atlas_2018/clinical-data?clinicalDataType=SAMPLE&pageSize=100000",
+    "sha256": "6f74f02c21cb5896502fcadfdd542954e69f995409fa7a1964c55cb6e5819a1f",
+    "bytes": 1101659,
+    "sources": [
+      {
+        "name": "cBioPortal",
+        "url": "https://www.cbioportal.org/api/studies/paad_tcga_pan_can_atlas_2018/clinical-data?clinicalDataType=SAMPLE&pageSize=100000",
+        "retrieved_at": "2026-12-31T21:40:25.158797+00:00",
+        "supports_claim": true,
+        "kind": "evidence",
+        "request_url": "https://www.cbioportal.org/api/studies/paad_tcga_pan_can_atlas_2018/clinical-data?clinicalDataType=SAMPLE&pageSize=100000"
+      }
+    ],
+    "checked_sources": [],
+    "records": 3462
+  },
+  {
+    "file": "paad_cptac_2021_PATIENT.json",
+    "url": "https://www.cbioportal.org/api/studies/paad_cptac_2021/clinical-data?clinicalDataType=PATIENT&pageSize=100000",
+    "sha256": "be18e6de19f7553c1f08882c94ea1b232f4258e6d56518c0a898dc1206614a51",
+    "bytes": 412236,
+    "sources": [
+      {
+        "name": "cBioPortal",
+        "url": "https://www.cbioportal.org/api/studies/paad_cptac_2021/clinical-data?clinicalDataType=PATIENT&pageSize=100000",
+        "retrieved_at": "2026-12-31T21:40:25.150490+00:00",
+        "supports_claim": true,
+        "kind": "evidence",
+        "request_url": "https://www.cbioportal.org/api/studies/paad_cptac_2021/clinical-data?clinicalDataType=PATIENT&pageSize=100000"
+      }
+    ],
+    "checked_sources": [],
+    "records": 2309
+  },
+  {
+    "file": "paad_cptac_2021_SAMPLE.json",
+    "url": "https://www.cbioportal.org/api/studies/paad_cptac_2021/clinical-data?clinicalDataType=SAMPLE&pageSize=100000",
+    "sha256": "531b65e1962ff115f656d9e4e27c12782b8ed3f2f0529a53693b182e698bab24",
+    "bytes": 882470,
+    "sources": [
+      {
+        "name": "cBioPortal",
+        "url": "https://www.cbioportal.org/api/studies/paad_cptac_2021/clinical-data?clinicalDataType=SAMPLE&pageSize=100000",
+        "retrieved_at": "2026-12-31T21:40:25.012708+00:00",
+        "supports_claim": true,
+        "kind": "evidence",
+        "request_url": "https://www.cbioportal.org/api/studies/paad_cptac_2021/clinical-data?clinicalDataType=SAMPLE&pageSize=100000"
+      }
+    ],
+    "checked_sources": [],
+    "records": 3480
+  },
+  {
+    "file": "GSE21501.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE21nnn/GSE21501/matrix/GSE21501_series_matrix.txt.gz",
+    "sha256": "1bbbd9d2f1a89b26b73b32ef1e781b5ad46aa2f80ebc1d8c94d0ac5dcb6d9b7b",
+    "bytes": 12575998
+  },
+  {
+    "file": "GSE71729.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71729/matrix/GSE71729_series_matrix.txt.gz",
+    "sha256": "b228789314ec4d866ec51b65724664abaa24b822577c55d3727820c867536a54",
+    "bytes": 15622315
+  },
+  {
+    "file": "GSE62452.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62452/matrix/GSE62452_series_matrix.txt.gz",
+    "sha256": "8f41d5b3f11451e653fd6bfc0c6b216c219d46711a7676d1e453dee16a078cba",
+    "bytes": 14447291
+  },
+  {
+    "file": "GSE57495.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE57nnn/GSE57495/matrix/GSE57495_series_matrix.txt.gz",
+    "sha256": "995dbeff288a14c1cc1a52489e456b7677ede5da8e287069b8298d649b532efc",
+    "bytes": 13487043
+  },
+  {
+    "file": "GPL4133.annot.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL4nnn/GPL4133/annot/GPL4133.annot.gz",
+    "sha256": "0b82bf430eb95b985d0ca1043bb9ff98678d3ead613f74cb65ec5ae0416c3f85",
+    "bytes": 9258564
+  },
+  {
+    "file": "GPL6244.annot.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/GPL6244.annot.gz",
+    "sha256": "99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc",
+    "bytes": 7193437
+  },
+  {
+    "file": "GPL15048.txt",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL15048&targ=self&form=text&view=data",
+    "sha256": "521eda8e4b4e531ae5f3157780e9d8048183df94b6a4d7ae2e42bcdd51e170c9",
+    "bytes": 2990825
+  },
+  {
+    "file": "cancers-411370-Table S1.xlsx",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6357157.1/cancers-11-00126-s001.zip",
+    "sha256": "984b975a6ee563278f44c7dba67fdac2c9bd85fb32a9309db80c6b04b99fa8de",
+    "bytes": 13625,
+    "archive_sha256": "9a91c26e11fbc434a6e4a5361f6562e9f0397b06e44c84b0b60f72f015167dfe",
+    "format": "7z, despite the ZIP suffix, extract member named as file"
+  }
+]

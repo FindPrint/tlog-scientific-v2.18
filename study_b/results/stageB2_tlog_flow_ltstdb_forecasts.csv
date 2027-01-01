@@ -1,0 +1,17 @@
+evaluation,model_a,comparator_b,n_patients,rmse_model_a,rmse_comparator_b,mae_model_a,mae_comparator_b,delta_rmse_a_minus_b,delta_rmse_ci95,calib_slope_model_a
+Site_Holdout_s2_to_s3_SameEpoch_b32_64,tlog_flow,const,14,0.05677,0.09095,0.04457,0.07237,-0.03418,"[-0.04551, -0.0207]",1.033
+Site_Holdout_s2_to_s3_SameEpoch_b32_64,tlog_flow,clin,14,0.05677,0.06433,0.04457,0.05297,-0.00756,"[-0.01604, 0.00022]",1.033
+Site_Holdout_s2_to_s3_SameEpoch_b32_64,tlog_flow,emptrend,14,0.05677,0.08397,0.04457,0.05645,-0.0272,"[-0.05549, 0.00723]",1.033
+Site_Holdout_s2_to_s3_SameEpoch_b32_64,tlog_flow,shrunktrend,14,0.05677,0.0745,0.04457,0.05448,-0.01773,"[-0.0415, 0.00715]",1.033
+Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64,tlog_flow,const,14,0.12281,0.14469,0.09434,0.11799,-0.02188,"[-0.05579, 0.01788]",-0.137
+Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64,tlog_flow,clin,14,0.12281,0.0973,0.09434,0.07654,0.02551,"[0.00883, 0.04875]",-0.137
+Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64,tlog_flow,emptrend,14,0.12281,0.16693,0.09434,0.13178,-0.04412,"[-0.08345, -0.00175]",-0.137
+Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64,tlog_flow,shrunktrend,14,0.12281,0.15316,0.09434,0.12213,-0.03035,"[-0.06209, 0.00452]",-0.137
+CV5_All_Patients_SameEpoch_b32_64,tlog_flow,const,74,0.07099,0.08507,0.05192,0.06383,-0.01408,"[-0.02213, -0.00618]",0.824
+CV5_All_Patients_SameEpoch_b32_64,tlog_flow,clin,74,0.07099,0.06735,0.05192,0.0492,0.00364,"[-0.00427, 0.01079]",0.824
+CV5_All_Patients_SameEpoch_b32_64,tlog_flow,emptrend,74,0.07099,0.09976,0.05192,0.0744,-0.02876,"[-0.04291, -0.01534]",0.824
+CV5_All_Patients_SameEpoch_b32_64,tlog_flow,shrunktrend,74,0.07099,0.08698,0.05192,0.06547,-0.01599,"[-0.02756, -0.00517]",0.824
+CV5_All_Patients_FutureT1_4_6h_b32_64,tlog_flow,const,74,0.1268,0.14601,0.10185,0.1176,-0.01921,"[-0.03612, -0.00122]",0.388
+CV5_All_Patients_FutureT1_4_6h_b32_64,tlog_flow,clin,74,0.1268,0.1195,0.10185,0.09593,0.0073,"[-0.00465, 0.0188]",0.388
+CV5_All_Patients_FutureT1_4_6h_b32_64,tlog_flow,emptrend,74,0.1268,0.14657,0.10185,0.11229,-0.01976,"[-0.03806, -0.00225]",0.388
+CV5_All_Patients_FutureT1_4_6h_b32_64,tlog_flow,shrunktrend,74,0.1268,0.14044,0.10185,0.1117,-0.01364,"[-0.02956, 0.00196]",0.388

@@ -65,12 +65,46 @@ def _modular_tau_log(D: float, R: float = 4.0, s: float = 1.0) -> float:
 
 
 def _modular_bernoulli(b: float, D: float, R: float = 4.0, s: float = 1.0, a: float = 0.5, u0: float = 0.2, b0: float = 1.0) -> float:
+    """Forme analytique stabilisée via expm1 (évite l'annulation catastrophique près du point critique D -> R)."""
     ell = math.log(b / b0)
     k = s * (R - D)
     if abs(k) < 1e-12:
         return float(u0 / (1.0 + a * u0 * ell))
-    ek = math.exp(k * ell)
-    return float((u0 * ek) / (1.0 + (a * u0 / k) * (ek - 1.0)))
+    z = -k * ell
+    return float(u0 / (math.exp(z) - (a * u0 / k) * math.expm1(z)))
+
+
+def _audit_theoreme_precision_et_additivite(mono) -> Dict[str, Any]:
+    """Vérifie l'additivité réelle en D sur 96 cas + stabilité numérique expm1 au point critique."""
+    from decimal import Decimal, localcontext
+    from itertools import product
+
+    add_errs = []
+    for b, d1, d2, s in product((0.5, 1.0, 2.0, 8.0), (-2.0, 1.5, 4.0, 6.0), (1.0, 4.0, 7.2), (-1.0, 0.7)):
+        lhs = float(mono.tlog_canonique(b, d1 + d2 - 4.0, 4.0, s))
+        rhs = float(mono.tlog_canonique(b, d1, 4.0, s)) + float(mono.tlog_canonique(b, d2, 4.0, s))
+        add_errs.append(abs(lhs - rhs))
+
+    d_crit = 4.0 - 1.5e-12
+    with localcontext() as ctx:
+        ctx.prec = 60
+        k_dec = Decimal(4) - Decimal.from_float(d_crit)
+        e_dec = (k_dec * Decimal(2).ln()).exp()
+        u_dec, a_dec = Decimal.from_float(0.2), Decimal.from_float(0.5)
+        ref_60 = float(u_dec * e_dec / (1 + a_dec * u_dec * (e_dec - 1) / k_dec))
+
+    val_mono = float(mono.flot_bernoulli_exact(2.0, d_crit))
+    val_expm1 = _modular_bernoulli(2.0, d_crit)
+    return {
+        "theoreme1_hypothese_regularite_requise": "Continuité (ou monotonie locale) de D -> F(e, D) au point R pour exclure les contre-exemples de base de Hamel",
+        "theoreme1_additivite_D_grille_cas": len(add_errs),
+        "theoreme1_additivite_D_erreur_max": float(max(add_errs)),
+        "note_monolithe_A3": "Dans Monolithe 2.17.0, theoreme_tlog_axiomes L.17042 énonce l'additivité en D et L.17068 teste l'inversion d'échelle b -> 1/b.",
+        "theoreme3_point_critique_D": d_crit,
+        "theoreme3_monolithe_erreur_abs": abs(val_mono - ref_60),
+        "theoreme3_expm1_erreur_abs": abs(val_expm1 - ref_60),
+        "separation_methodologique": "--survie ajuste Cox/KM classiques et ne constitue pas une validation du flot différentiel T_log.",
+    }
 
 
 def _load_benchmark_series(data_dir: Path, seed: int) -> List[tuple[str, str, np.ndarray]]:
@@ -267,20 +301,26 @@ def run_volet_0_monolithe_bridge(
             text=True,
         )
         ancres_cli = json.loads(ancres_cli_out.read_text(encoding="utf-8"))
-        # Sanitize absolute temp path from CLI output so JSON stays portable & bit-deterministic across OSes
+        # Sanitize EVERY local path field so JSON outputs are 100% portable & bit-identical across machines/OS
         if "contrat_route_effectif" in ancres_cli and "arguments_effectifs" in ancres_cli["contrat_route_effectif"]:
             ancres_cli["contrat_route_effectif"]["arguments_effectifs"]["--input"] = "bidmc_01_PLETH_200_600_clean.csv"
             ancres_cli["contrat_route_effectif"]["arguments_effectifs"]["--output"] = "results/volet0_monolithe_ancres_cli_bidmc01_pleth.json"
         if "fichier" in ancres_cli:
             ancres_cli["fichier"] = "bidmc_01_PLETH_200_600_clean.csv"
+        if "source" in ancres_cli:
+            ancres_cli["source"] = "results/_tmp_bidmc01_pleth_clean.csv"
         ancres_cli_out.write_bytes((json.dumps(ancres_cli, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
-        # Also sanitize --output path in volet0_theoreme_tlog_monolithe.json for cross-OS SHA-256 determinism!
         if "contrat_route_effectif" in theoreme_data and "arguments_effectifs" in theoreme_data["contrat_route_effectif"]:
             theoreme_data["contrat_route_effectif"]["arguments_effectifs"]["--output"] = "results/volet0_theoreme_tlog_monolithe.json"
+        if "source" in theoreme_data and isinstance(theoreme_data["source"], str):
+            theoreme_data["source"] = "monolithe/Monolithe_2_17_0_Theoreme_Tlog.py"
         theoreme_out.write_bytes((json.dumps(theoreme_data, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     finally:
         if clean_csv.exists():
             clean_csv.unlink()
+
+    audit_math = _audit_theoreme_precision_et_additivite(mono)
+    higuchi_gt_2 = [r["mono_C2_Higuchi_canonique"] for r in rows if isinstance(r["mono_C2_Higuchi_canonique"], (int, float)) and r["mono_C2_Higuchi_canonique"] > 2.0]
 
     return {
         "monolithe_path": "monolithe/Monolithe_2_17_0_Theoreme_Tlog.py",
@@ -299,6 +339,10 @@ def run_volet_0_monolithe_bridge(
         "theoreme_tlog_volet3_err_rk4": float(
             theoreme_data["volets"]["volet_3_flot_local"]["verification_analytique"]["erreur_max_rk4_vs_bernoulli"]
         ),
+        "audit_mathematique_v2_23": {
+            **audit_math,
+            "higuchi_estime_gt_2_support_fini": higuchi_gt_2,
+        },
         "ancres_cli_bidmc01_pleth_statut": ancres_cli.get("statut", "OK"),
         "equivalence_exacte_operateurs_partages": {
             "max_abs_diff_tlog_canonique": max_err_tlog,

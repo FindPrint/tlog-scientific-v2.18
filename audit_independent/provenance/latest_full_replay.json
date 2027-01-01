@@ -1,0 +1,18 @@
+{
+  "expected": 26,
+  "identical": 24,
+  "missing": [],
+  "extra": [],
+  "changed_sha256": {
+    "results/resultats_complets_v2_22_0.json": "10cd63b7203415366c4b079b61efc38db28e14d04b5dea41497de87fa7fa8b88",
+    "results/volet0_monolithe_ancres_cli_bidmc01_pleth.json": "002ee0b439f85c53869c67076801d8ab5cd8c5ed43902c7f102961c3f94a71c8"
+  },
+  "exact": false,
+  "source_path_relocation": true,
+  "numeric_tolerance_files": [
+    "results/resultats_complets_v2_22_0.json"
+  ],
+  "replay_policy_passed": true,
+  "changed_json_pointer": "/source",
+  "shared_redacted_sha256": "b796c39a460fcb1cc688460e0dbf91e8abda84a2d6d861b55eae45d41481656a"
+}

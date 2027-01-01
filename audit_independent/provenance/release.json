@@ -1,0 +1,56 @@
+{
+  "release_zip": {
+    "file": "tlog-scientific-v2.22.0-verified.zip",
+    "sha256": "dca0aa40ce5155a2d382fd690151ba61893b0b6375609504d9f9822529dd3941",
+    "bytes": 4037499,
+    "commit_in_zip_comment": "10e9d601cba6875623afbab882cc72b6d914ca79",
+    "all_member_crc_checked": true,
+    "results_matching": 26,
+    "expected": 301,
+    "identical": 301,
+    "missing": [],
+    "extra": [],
+    "changed_sha256": {},
+    "exact": true
+  },
+  "sidecar_matches_pinned_digest": true,
+  "standalone_assets_sha256": {
+    "SHA256SUMS.txt": "399dd00595a162488e3a59c0fe895e9f7c903aa3ba11468359edc0aa85c7209f",
+    "LIVRE_BLANC_TLOG_v2.22.0.md": "b7e186125e01ea6072a9f71af03f7d1c535ba0b8092f821aef1be37119f41382"
+  },
+  "source_zip": {
+    "file": "source.zip",
+    "sha256": "d0c266bbee27f35aa8e9ba627ff3455f485c0943dbe6e6d7449ec62e54f2ee76",
+    "bytes": 4022189,
+    "commit_in_zip_comment": "10e9d601cba6875623afbab882cc72b6d914ca79",
+    "all_member_crc_checked": true,
+    "results_matching": 26,
+    "expected": 301,
+    "identical": 301,
+    "missing": [],
+    "extra": [],
+    "changed_sha256": {},
+    "exact": true
+  },
+  "rerun_upstream_including_manifest": {
+    "expected": 275,
+    "identical": 275,
+    "missing": [],
+    "extra": [],
+    "changed_sha256": {},
+    "exact": true
+  },
+  "rerun_results": {
+    "expected": 26,
+    "identical": 25,
+    "missing": [],
+    "extra": [],
+    "changed_sha256": {
+      "results/volet0_monolithe_ancres_cli_bidmc01_pleth.json": "c9cc0ed93b807a1c3a321f98e1aac74c613f646b7c6ded867c5fe2df6f7910fb"
+    },
+    "exact": false,
+    "only_source_path_differs": true,
+    "changed_json_pointer": "/source",
+    "shared_redacted_sha256": "b796c39a460fcb1cc688460e0dbf91e8abda84a2d6d861b55eae45d41481656a"
+  }
+}

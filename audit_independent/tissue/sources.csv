@@ -1,0 +1,7 @@
+file,sha256,url
+GSE71989.gz,323a1dd877519d6721f55e483bb85df475748e7f1e01efcf4359b4dc0a2b1b95,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71989/matrix/GSE71989_series_matrix.txt.gz
+GSE62452.gz,8f41d5b3f11451e653fd6bfc0c6b216c219d46711a7676d1e453dee16a078cba,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62452/matrix/GSE62452_series_matrix.txt.gz
+GSE71729.gz,b228789314ec4d866ec51b65724664abaa24b822577c55d3727820c867536a54,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71729/matrix/GSE71729_series_matrix.txt.gz
+GPL570.annot.gz,d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394,https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz
+GPL6244.annot.gz,99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc,https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/GPL6244.annot.gz
+GSE62452_paired_sample_information.xlsx,0f16963287abb1bf7bf73dd5a2738f3bdccfb0344b2db3db72598199432ac866,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62452/suppl/GSE62452_paired_sample_information.xlsx

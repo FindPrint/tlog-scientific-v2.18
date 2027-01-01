@@ -117,7 +117,7 @@
     ],
     "aucun_verdict_regime": true
   },
-  "source": "C:\\Users\\citys\\Downloads\\GIThub archive\\tlog-scientific-v2.18\\results\\_tmp_bidmc01_pleth_clean.csv",
+  "source": "results/_tmp_bidmc01_pleth_clean.csv",
   "column": "value",
   "version": "2.17.0-universel-propre-theoreme-tlog",
   "n": 400,

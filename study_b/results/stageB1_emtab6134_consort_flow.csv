@@ -1,0 +1,8 @@
+etape,n,evenements_os
+Enregistrements bruts SDRF appariés expression,309,
+PDAC histologique confirmé,309,
+"Suivi OS valide (os.delay > 0 et os.event in {0,1})",288,181.0
+Cohorte éligible complète M0/M1 (grade & marge connus),284,177.0
+  dont Développement (Saint Antoine + Pitie Salpetriere + Ambroise Pare),205,120.0
+  dont Centre externe réservé (Belgium),79,57.0
+Sous-cohorte orthogonale M2 (+ average_vaf disponible),247,156.0
