@@ -1,0 +1,496 @@
+{
+  "plan_commit": "cf15672",
+  "seed": 20270102,
+  "n_train": 4096,
+  "n_test": 4096,
+  "folds": 4,
+  "bootstrap": 2000,
+  "scenarios": {
+    "stationary": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.8,
+        1.9,
+        1.2
+      ],
+      "fit_no_D_k_a": [
+        0.3396402799601595,
+        1.1920471730999802
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.32620498789014746,
+        0.8000000090429231,
+        1.2000000273717502
+      ],
+      "Dbar_train_measured": 1.4922437787184852,
+      "centered_fit_as_s_R_a": [
+        0.8000000090429231,
+        1.9000000089720341,
+        1.2000000273717502
+      ],
+      "scale_mse_sr": 2.485841413570908e-33,
+      "scale_mse_centered": 5.388895518242059e-19,
+      "scale_mse_no_D": 0.0037364324387157005,
+      "max_abs_test_output_difference_sr_vs_centered": 2.5710418238844568e-09,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 15.20090324578769
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 29.508895284474697
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 15.890899688605035
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 5,
+        "history_poly3": 12,
+        "history_flow": 5
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    },
+    "drift": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.8,
+        1.9,
+        1.2
+      ],
+      "fit_no_D_k_a": [
+        0.3396402799601595,
+        1.1920471730999802
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.32620498789014746,
+        0.8000000090429231,
+        1.2000000273717502
+      ],
+      "Dbar_train_measured": 1.4922437787184852,
+      "centered_fit_as_s_R_a": [
+        0.8000000090429231,
+        1.9000000089720341,
+        1.2000000273717502
+      ],
+      "scale_mse_sr": 2.485841413570908e-33,
+      "scale_mse_centered": 5.388895518242059e-19,
+      "scale_mse_no_D": 0.0037364324387157005,
+      "max_abs_test_output_difference_sr_vs_centered": 2.5710418238844568e-09,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 15.20090324578769
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 29.508895284474697
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 15.890899688605035
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 12,
+        "history_poly3": 19,
+        "history_flow": 12
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    },
+    "break": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.8,
+        1.9,
+        1.2
+      ],
+      "fit_no_D_k_a": [
+        0.3396402799601595,
+        1.1920471730999802
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.32620498789014746,
+        0.8000000090429231,
+        1.2000000273717502
+      ],
+      "Dbar_train_measured": 1.4922437787184852,
+      "centered_fit_as_s_R_a": [
+        0.8000000090429231,
+        1.9000000089720341,
+        1.2000000273717502
+      ],
+      "scale_mse_sr": 2.485841413570908e-33,
+      "scale_mse_centered": 5.388895518242059e-19,
+      "scale_mse_no_D": 0.0037364324387157005,
+      "max_abs_test_output_difference_sr_vs_centered": 2.5710418238844568e-09,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 15.20090324578769
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 29.508895284474697
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 15.890899688605035
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 5,
+        "history_poly3": 12,
+        "history_flow": 5
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    },
+    "output_noise": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.8037983258978993,
+        1.895996969568854,
+        1.1962474131855296
+      ],
+      "fit_no_D_k_a": [
+        0.3381981367016955,
+        1.1883470313008326
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.3245361496184339,
+        0.8037983347855037,
+        1.1962474401875558
+      ],
+      "Dbar_train_measured": 1.4922437787184852,
+      "centered_fit_as_s_R_a": [
+        0.8037983347855037,
+        1.8959969784623458,
+        1.1962474401875558
+      ],
+      "scale_mse_sr": 0.0003962847413092614,
+      "scale_mse_centered": 0.0003962847413092619,
+      "scale_mse_no_D": 0.0041695148067193745,
+      "max_abs_test_output_difference_sr_vs_centered": 2.540455956712151e-09,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 15.196987616956694
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 29.49556630771558
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 15.878238382352642
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 11,
+        "history_poly3": 18,
+        "history_flow": 13
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    },
+    "x_noise": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.8159666167567392,
+        1.9329458689459875,
+        1.289770726058152
+      ],
+      "fit_no_D_k_a": [
+        0.3746371541754096,
+        1.2861546535200998
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.3595982088155918,
+        0.8159666285458697,
+        1.289770765672103
+      ],
+      "Dbar_train_measured": 1.4922437787184852,
+      "centered_fit_as_s_R_a": [
+        0.8159666285458697,
+        1.932945881274358,
+        1.289770765672103
+      ],
+      "scale_mse_sr": 0.00014057981903154703,
+      "scale_mse_centered": 0.00014057981903154787,
+      "scale_mse_no_D": 0.003889890800270819,
+      "max_abs_test_output_difference_sr_vs_centered": 3.5798919384433248e-09,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 15.59166471630331
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 29.63009407241137
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 15.940266245051095
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 8,
+        "history_poly3": 15,
+        "history_flow": 10
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    },
+    "D_noise": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.6917717034099939,
+        1.97001259020997,
+        1.2053420879230037
+      ],
+      "fit_no_D_k_a": [
+        0.3396402799601595,
+        1.1920471730999802
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.3306638225976203,
+        0.6917717660050368,
+        1.2053421257598533
+      ],
+      "Dbar_train_measured": 1.4920169976147029,
+      "centered_fit_as_s_R_a": [
+        0.6917717660050368,
+        1.9700125430345385,
+        1.2053421257598533
+      ],
+      "scale_mse_sr": 0.0005148591721280838,
+      "scale_mse_centered": 0.0005148591721281215,
+      "scale_mse_no_D": 0.0037364324387157005,
+      "max_abs_test_output_difference_sr_vs_centered": 1.5569628253331302e-08,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 14.986859404658176
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 29.035965132483895
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 15.897406002905113
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 5,
+        "history_poly3": 12,
+        "history_flow": 7
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    },
+    "xD_noise": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.7054893500305649,
+        2.0074613451546486,
+        1.2939994817325293
+      ],
+      "fit_no_D_k_a": [
+        0.3746371541754096,
+        1.2861546535200998
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.363640477591382,
+        0.705489409408682,
+        1.2939994364636076
+      ],
+      "Dbar_train_measured": 1.4920169976147029,
+      "centered_fit_as_s_R_a": [
+        0.705489409408682,
+        2.007461273236322,
+        1.2939994364636076
+      ],
+      "scale_mse_sr": 0.0006545565399897492,
+      "scale_mse_centered": 0.0006545565399897777,
+      "scale_mse_no_D": 0.003889890800270819,
+      "max_abs_test_output_difference_sr_vs_centered": 2.109891894530591e-08,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 15.40980723745353
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 29.154278215743094
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 15.946982812553433
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 8,
+        "history_poly3": 15,
+        "history_flow": 10
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    },
+    "no_D": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.11415055283662089,
+        2.4999999999999996,
+        0.6914782177999458
+      ],
+      "fit_no_D_k_a": [
+        0.32,
+        1.2
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.11503592982153968,
+        0.11415055287404134,
+        0.6914782179090558
+      ],
+      "Dbar_train_measured": 1.4922437787184852,
+      "centered_fit_as_s_R_a": [
+        0.11415055287404134,
+        2.5000000000000004,
+        0.6914782179090558
+      ],
+      "scale_mse_sr": 0.0002318271305038671,
+      "scale_mse_centered": 0.00023182713050386692,
+      "scale_mse_no_D": 2.104793164808355e-33,
+      "max_abs_test_output_difference_sr_vs_centered": 1.323136045172646e-11,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 62.125459874403326
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 26.343456977713615
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 14.916384991499564
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 5,
+        "history_poly3": 12,
+        "history_flow": 7
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    },
+    "off_flow": {
+      "n_train_paths_all_models": 4096,
+      "n_test_paths": 4096,
+      "n_oof_folds": 4,
+      "oof_fold_n": 1024,
+      "fit_s_R_a": [
+        0.14032638725265642,
+        2.4999999999999996,
+        0.5326797325669262
+      ],
+      "fit_no_D_k_a": [
+        0.409909692211876,
+        1.1665180016527525
+      ],
+      "fit_centered_gamma_beta_a": [
+        0.1414147948102561,
+        0.14032639226024893,
+        0.5326797470071108
+      ],
+      "Dbar_train_measured": 1.4922437787184852,
+      "centered_fit_as_s_R_a": [
+        0.14032639226024893,
+        2.5000000000000004,
+        0.5326797470071108
+      ],
+      "scale_mse_sr": 0.0017943983948608337,
+      "scale_mse_centered": 0.0017943983948608333,
+      "scale_mse_no_D": 0.001303330180555058,
+      "max_abs_test_output_difference_sr_vs_centered": 2.217163008744194e-09,
+      "jacobian_sr": {
+        "rank": 3,
+        "condition_2": 50.83121121573586
+      },
+      "jacobian_ab": {
+        "rank": 3,
+        "condition_2": 25.19140982899909
+      },
+      "jacobian_centered": {
+        "rank": 3,
+        "condition_2": 14.21624946428478
+      },
+      "ols_ranks": {
+        "direct": 3,
+        "history_linear": 3,
+        "history_poly3": 10,
+        "history_flow": 5
+      },
+      "fit_failures": {
+        "flow": [],
+        "flow_D_free": [],
+        "centered": [],
+        "oof_flow": []
+      }
+    }
+  }
+}

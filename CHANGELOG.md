@@ -2,8 +2,10 @@
 
 ## [2.24.0-protocol-draft-r12] — 2027-01-01 (plan H3b publié avant calcul)
 
-- Publication du [plan de benchmark H3b à budget égal](study_c/H3B_PLAN_R12_FR_EN.md) avant toute nouvelle simulation. Il prévoit une base OLS polynomiale générique, des erreurs de mesure sur x et D, une extrapolation explicite de l’ancre et des paramètres centrés en D.
-- Les méthodes de prévision utilisent les mêmes 4 096 trajectoires d’apprentissage et les mêmes cibles test par scénario. Les caractéristiques TLog d’entraînement sont obtenues hors pli à quatre plis. Aucun résultat H3b n’est revendiqué dans cette entrée.
+- Publication du [plan de benchmark H3b à budget égal](study_c/H3B_PLAN_R12_FR_EN.md) avant tout nouveau calcul. Il fixe neuf scénarios, 4 096 chemins d’apprentissage et test, une base OLS polynomiale, des erreurs de mesure sur x et D, une extrapolation explicite de l’ancre, un recentrage de D et des caractéristiques TLog hors pli à quatre plis.
+- La prévision linéaire de l’ancre réduit la RMSE de 0,013977 face au flot figé sous dérive régulière, avec IC bootstrap à 95 % [−0,014206; −0,013740]. Elle ne prévoit pas la rupture aléatoire. Sous erreur de mesure sur x ou D, le flot figé perd contre la persistance, dont la RMSE est nulle dans ces scénarios stationnaires à sorties exactes.
+- Sous bruit de sortie, l’historique + TLog gagne 0,000792 contre l’historique linéaire. Une base polynomiale générique gagne déjà 0,000781. L’écart restant entre historique + TLog et polynôme est −0,000011, avec IC à 95 % [−0,000026; +0,000004].
+- Les coordonnées centrées conservent le domaine et les sorties aux tolérances de l’optimiseur. Vérifications locales : 80/80 tests passent, les 3/3 sorties H3b sont identiques à l’octet au rejeu, les 386/386 empreintes passent et Stage C reste à 3/3 sorties identiques. La CI finale Linux/Windows est lancée avec la publication de cette version. Ces simulations synthétiques ne démontrent aucune utilité clinique, aucun remède et aucune supériorité générale.
 
 ## [2.24.0-protocol-draft-r11] — 2027-01-01 (H3 scale identification and synthetic forecast benchmark)
 

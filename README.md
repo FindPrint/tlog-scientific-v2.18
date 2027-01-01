@@ -17,6 +17,7 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 > - **H2 — épisodes ST horodatés (PhysioNet LTSTDB)** : étude rétrospective exploratoire sur `80` dossiers, dont `79` scorés. TLog détecte `3/665` événements évaluables contre `1/665` pour le résidu linéaire; la différence est `+0,30` point de sensibilité (`IC95 % bootstrap [0; +0,76]` point). Le faible rappel et l'IC qui inclut zéro ne démontrent pas d'utilité prédictive clinique. Les labels sont des annotations ECG d'épisodes ST, pas des diagnostics d'infarctus. [Rapport détaillé FR/EN](study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md).
 > - **Clôture H2 r10.** L’[audit des fenêtres et des alertes](study_c/H2_AUDIT_R10_FR_EN.md) retrouve un maximum théorique de **329/665** avec connaissance du futur. Le modèle TLog détecte **3/665** avec 13 fausses alertes, le modèle linéaire **1/665** avec 7. La [correction r9](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md) documente les délais et la borne active de `R` dans 25/25 ajustements.
 > - **H3 r11 (simulations synthétiques).** À l’instant mesuré, le flot reconstruit les sorties aux autres échelles lorsque sa loi est correcte. Sa prévision temporelle égale la persistance dans les cas sans bruit, améliore l’erreur de `0,00805` sous bruit de sortie seul, et la dégrade de `0,01923` pour le générateur hors modèle. Dans le scénario sans effet de `D`, le flot perd contre le modèle sans `D` et l’OLS. [Plan publié avant calcul, preuve, résultats, limites et reproduction FR/EN](study_c/H3_RESULTS_R11_FR_EN.md). Aucun constat clinique ou remède.
+> - **H3b r12 (budget apparié).** Avec 4 096 chemins d’entraînement par méthode et 4 096 chemins de test, une ancre extrapolée améliore la RMSE de `0,01398` en dérive régulière et n’anticipe pas la rupture. La base polynomiale générique retrouve presque tout le petit gain d’une régression enrichie par TLog sous bruit. [Plan antérieur au calcul, code, comparateurs, intervalles et résultats FR/EN](study_c/H3B_RESULTS_R12_FR_EN.md).
 
 ---
 
@@ -31,7 +32,7 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 | **Contre-revue H2 r8, correction du CSV et diagnostics r9 (FR/EN)** | 👉 **[study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md)** |
 | **Clôture H2 r10, audit des fenêtres et plafond exact (FR/EN)** | [Rapport et preuve](study_c/H2_AUDIT_R10_FR_EN.md) · [Script](study_c/audit_h2_ltstdb.py) · [Résultats agrégés](study_c/design_artifacts/h2_r9_audit.json) |
 | **H3 r11, preuve, simulations, comparateurs et reproduction (FR/EN)** | [Rapport](study_c/H3_RESULTS_R11_FR_EN.md) · [Plan daté](study_c/H3_PLAN_R11_FR_EN.md) · [Preuve analytique](study_c/H3_PROOF_R11_FR_EN.md) · [Tests](tests/test_h3_synthetic.py) |
-| **H3b r12, plan du benchmark à budget égal avant calcul (FR/EN)** | [Plan publié](study_c/H3B_PLAN_R12_FR_EN.md) |
+| **H3b r12, benchmark à budget égal (FR/EN)** | [Résultats](study_c/H3B_RESULTS_R12_FR_EN.md) · [Plan publié avant calcul](study_c/H3B_PLAN_R12_FR_EN.md) · [Code](study_c/run_h3b_matched_benchmark.py) · [Tests](tests/test_h3b_matched.py) |
 | **H1 pancréas, faisabilité PRODIGE-24 / PA.6 (FR/EN)** | [Inventaire externe nécessaire](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [Demande agrégée, brouillon non envoyé](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) |
 | **Inventaire exact du périmètre des données en Git & licences** | 👉 **[data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)** |
 | **Standalone English overview** | 👉 **[ENGLISH.md](ENGLISH.md)** |
@@ -61,6 +62,8 @@ rm -rf study_b/results/* && .venv/bin/python study_b/run_stage_b1_pancreas_emtab
 .venv/bin/python -B study_c/audit_h2_ltstdb.py --check
 .venv/bin/python -B study_c/run_h3_synthetic.py --check
 .venv/bin/python -B -m pytest -q tests/test_h3_synthetic.py
+.venv/bin/python -B study_c/run_h3b_matched_benchmark.py --check
+.venv/bin/python -B -m pytest -q tests/test_h3b_matched.py
 ```
 
 ```powershell
@@ -82,6 +85,8 @@ Remove-Item -Force study_b\results\*
 .venv\Scripts\python.exe -B study_c\audit_h2_ltstdb.py --check
 .venv\Scripts\python.exe -B study_c\run_h3_synthetic.py --check
 .venv\Scripts\python.exe -B -m pytest -q tests\test_h3_synthetic.py
+.venv\Scripts\python.exe -B study_c\run_h3b_matched_benchmark.py --check
+.venv\Scripts\python.exe -B -m pytest -q tests\test_h3b_matched.py
 ```
 
 ---
