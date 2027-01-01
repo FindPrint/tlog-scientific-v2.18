@@ -1,5 +1,15 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r5] — 2027-01-01 (Plan H2 horodaté LTSTDB verrouillé avant lecture des annotations)
+### Préservation historique stricte
+- `v2.24.0-protocol-draft-r4` (`0fd4848`) et les tags précédents restent inchangés.
+
+### Révision scientifique et protocole H2
+- **Plan bilingue versionné** (`study_c/H2_LTSTDB_TIMED_ST_EPISODE_ANALYSIS_PLAN_FR_EN_v2.24.0.md`) : prédiction exploratoire des débuts d'épisodes ST ischémiques horodatés `.sta` (protocole A), fenêtres strictement causales, comparateurs HRV/linéaire/TLog, validation groupée par patient, seuil d'alerte fixé dans les plis internes et porte de faisabilité préspécifiée.
+- **Limite de statut explicite** : plan daté avant téléchargement/décodage des `.sta`, mais pas un préenregistrement prospectif indépendant, car LTSTDB et certains résumés `.cnt` ont déjà été utilisés en B2. Aucune interprétation clinique ou d'infarctus n'est visée.
+- **Correction H3** (`study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md`) : les écarts B2 sont compatibles avec la non-stationnarité, mais le retour à la moyenne, le rythme circadien et les changements d'état n'ont pas été mesurés comme causes.
+- Aucun fichier `.sta` n'a été téléchargé ou décodé dans cette révision; le plan doit être publié avant la phase de faisabilité sur les annotations temporelles.
+
 ## [2.24.0-protocol-draft-r4] — 2027-01-01 (H1 bootstrap stratifié aligné et intervalle précisé)
 ### Préservation historique stricte
 - `v2.24.0-protocol-draft-r3` (`66796bc`) et les tags antérieurs restent inchangés.
