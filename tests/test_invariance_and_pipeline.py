@@ -393,10 +393,18 @@ class TestOption1NonlinearBenchmarkAndOption2Survival3D(unittest.TestCase):
 
     def test_stage_b_preregistered_emtab6134_and_ltstdb_artifacts(self):
         b1 = json.loads((ROOT / "study_b" / "results" / "stageB1_emtab6134_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(b1["sources_sha256"]["ProcessedExpression.tsv"]["bytes"], 258465074)
+        self.assertEqual(
+            b1["sources_sha256"]["ProcessedExpression.tsv"]["sha256"],
+            "5f241ced40d474649fd660fcdc080714f88fbd2a62ffd33e97a5a93536cd048e",
+        )
+        self.assertEqual(b1["probes_present_in_matrix"], {"INHBA": 2, "COL1A1": 5, "POSTN": 5})
         cox = {r["model"]: r for r in b1["cox_models"]}
         self.assertEqual(cox["Pool_4centers_M1_Clin_StromaNoINHBA_INHBA"]["n"], 284)
-        self.assertGreater(cox["Pool_4centers_M1_Clin_StromaNoINHBA_INHBA"]["r_inhba_vs_stroma_proxy"], 0.70)
+        self.assertGreater(cox["Pool_4centers_M1_Clin_StromaNoINHBA_INHBA"]["r_inhba_vs_stroma_proxy"], 0.74)
         b1_diag = json.loads((ROOT / "study_b" / "results" / "stageB1_emtab6134_erratum_diagnostics_v2_23_1.json").read_text(encoding="utf-8"))
+        self.assertEqual(b1_diag["ebi_matrix_completeness_audit"]["canonical_v2_23_1_bytes"], 258465074)
+        self.assertEqual(b1_diag["ebi_matrix_completeness_audit"]["canonical_v2_23_1_col1a1_probes_present"], 5)
         ties = b1_diag["equal_profile_tie_diagnostic_belgium_M0"]
         self.assertEqual(ties["distinct_covariate_profiles"], 21)
         self.assertEqual(ties["unique_lp_grouped_patched"], 21)

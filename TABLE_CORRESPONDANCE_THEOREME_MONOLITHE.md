@@ -1,4 +1,4 @@
-# Table de correspondance explicite — Théorème $T_{\log}$ ↔ Monolithe 2.17.0 ↔ Modules `src/` & `study_b/` ↔ Tests & Résultats (v2.23.0)
+# Table de correspondance explicite — Théorème $T_{\log}$ ↔ Monolithe 2.17.0 ↔ Modules `src/` & `study_b/` ↔ Tests & Résultats (v2.23.1)
 
 Ce document relie **ligne par ligne** chaque équation du Théorème $T_{\log}$, chaque route exécutable du Monolithe original (`monolithe/Monolithe_2_17_0_Theoreme_Tlog.py`) et les deux études de l'**Étape B** (protocole daté `2026-12-31`, erratum `v2.23.1`) aux modules de `src/` / `study_b/`, aux tests de non-régression automatisés et aux fichiers de résultats vérifiés.
 
@@ -79,6 +79,6 @@ python monolithe/Monolithe_2_17_0_Theoreme_Tlog.py --theoreme-tlog --enable-theo
 # 2. Exécuter une analyse de survie clinique TCGA PDAC directement avec le Monolithe
 python monolithe/Monolithe_2_17_0_Theoreme_Tlog.py --survie --input data/biomed_evidence/tcga_paad_pdac_survival.csv --duree os_months --evenement os_event --groupe group_inhba --id patient_id --covariables inhba_z,mtap_homdel,kras_mut,age --folds 5 --n-perm 199 --exchangeability iid --seed 20261231
 
-# 3. Exécuter le pipeline unifié complet (Volets 0, A1–A5, B, C, C2 + 26 tests + SHA-256)
+# 3. Exécuter le pipeline unifié complet (Volets 0, A1–A5, B, C, C2 + 36 tests + SHA-256)
 python reproduce.py
 ```

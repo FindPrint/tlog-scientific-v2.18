@@ -13,8 +13,8 @@
     },
     "ProcessedExpression.tsv": {
       "url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/134/E-MTAB-6134/Files/ProcessedExpression.tsv",
-      "bytes": 204391721,
-      "sha256": "f1b8f01407daa20cc2d17d52b779ca696aaff8f6c15ecb62bdd62c0af0dd4ec1"
+      "bytes": 258465074,
+      "sha256": "5f241ced40d474649fd660fcdc080714f88fbd2a62ffd33e97a5a93536cd048e"
     }
   },
   "probes_annotated_gpl13667": {
@@ -24,7 +24,7 @@
   },
   "probes_present_in_matrix": {
     "INHBA": 2,
-    "COL1A1": 4,
+    "COL1A1": 5,
     "POSTN": 5
   },
   "consort_flow": [
@@ -74,72 +74,72 @@
       "lo95": 0.8676,
       "hi95": 1.175,
       "p": 0.901391,
-      "r_inhba_vs_stroma_proxy": 0.7416
+      "r_inhba_vs_stroma_proxy": 0.749
     },
     {
       "model": "Pool_4centers_M1_Clin_StromaNoINHBA_INHBA",
       "endpoint": "OS",
       "n": 284,
       "deaths_or_events": 177,
-      "beta_inhba_z": -0.147492,
-      "se_inhba_z": 0.120497,
-      "hr_inhba_z": 0.8629,
-      "lo95": 0.6814,
-      "hi95": 1.0927,
-      "p": 0.220943,
-      "r_inhba_vs_stroma_proxy": 0.7416
+      "beta_inhba_z": -0.113945,
+      "se_inhba_z": 0.121888,
+      "hr_inhba_z": 0.8923,
+      "lo95": 0.7027,
+      "hi95": 1.1331,
+      "p": 0.349876,
+      "r_inhba_vs_stroma_proxy": 0.749
     },
     {
       "model": "Dev_3FRcenters_M1_Clin_Stroma_INHBA",
       "endpoint": "OS",
       "n": 205,
       "deaths_or_events": 120,
-      "beta_inhba_z": -0.257266,
-      "se_inhba_z": 0.154749,
-      "hr_inhba_z": 0.7732,
-      "lo95": 0.5709,
-      "hi95": 1.0471,
-      "p": 0.096419,
-      "r_inhba_vs_stroma_proxy": 0.7753
+      "beta_inhba_z": -0.216965,
+      "se_inhba_z": 0.156361,
+      "hr_inhba_z": 0.805,
+      "lo95": 0.5925,
+      "hi95": 1.0936,
+      "p": 0.165262,
+      "r_inhba_vs_stroma_proxy": 0.7811
     },
     {
       "model": "Ext_Belgium_M1_Clin_Stroma_INHBA",
       "endpoint": "OS",
       "n": 79,
       "deaths_or_events": 57,
-      "beta_inhba_z": -0.042793,
-      "se_inhba_z": 0.21818,
-      "hr_inhba_z": 0.9581,
-      "lo95": 0.6247,
-      "hi95": 1.4694,
-      "p": 0.844503,
-      "r_inhba_vs_stroma_proxy": 0.6525
+      "beta_inhba_z": -0.026456,
+      "se_inhba_z": 0.219713,
+      "hr_inhba_z": 0.9739,
+      "lo95": 0.6331,
+      "hi95": 1.4981,
+      "p": 0.904158,
+      "r_inhba_vs_stroma_proxy": 0.6643
     },
     {
       "model": "Pool_M2_Clin_Stroma_VAF_Class_INHBA",
       "endpoint": "OS",
       "n": 247,
       "deaths_or_events": 156,
-      "beta_inhba_z": -0.172166,
-      "se_inhba_z": 0.133392,
-      "hr_inhba_z": 0.8418,
-      "lo95": 0.6482,
-      "hi95": 1.0934,
-      "p": 0.196814,
-      "r_inhba_vs_stroma_proxy": 0.7563
+      "beta_inhba_z": -0.141071,
+      "se_inhba_z": 0.134453,
+      "hr_inhba_z": 0.8684,
+      "lo95": 0.6672,
+      "hi95": 1.1303,
+      "p": 0.294076,
+      "r_inhba_vs_stroma_proxy": 0.7641
     },
     {
       "model": "Pool_DFS_M1_Clin_Stroma_INHBA",
       "endpoint": "DFS",
       "n": 284,
       "deaths_or_events": 211,
-      "beta_inhba_z": -0.040723,
-      "se_inhba_z": 0.113825,
-      "hr_inhba_z": 0.9601,
-      "lo95": 0.7681,
-      "hi95": 1.2001,
-      "p": 0.720518,
-      "r_inhba_vs_stroma_proxy": 0.7416
+      "beta_inhba_z": -0.007171,
+      "se_inhba_z": 0.114685,
+      "hr_inhba_z": 0.9929,
+      "lo95": 0.793,
+      "hi95": 1.2431,
+      "p": 0.950141,
+      "r_inhba_vs_stroma_proxy": 0.749
     }
   ],
   "per_center_heterogeneity": {
@@ -149,59 +149,59 @@
         "role": "DEV_FRENCH_CONSORTIUM",
         "n": 63,
         "deaths": 36,
-        "beta": -0.4822359196679849,
-        "se": 0.3226863759625045,
-        "hr": 0.6174,
-        "lo95": 0.328,
-        "hi95": 1.1621,
-        "p": 0.13506
+        "beta": -0.3327757886186719,
+        "se": 0.32470690951509307,
+        "hr": 0.7169,
+        "lo95": 0.3794,
+        "hi95": 1.3548,
+        "p": 0.305434
       },
       {
         "center": "Belgium",
         "role": "HELD_OUT_EXTERNAL",
         "n": 79,
         "deaths": 57,
-        "beta": -0.04279320118474131,
-        "se": 0.21818028372925846,
-        "hr": 0.9581,
-        "lo95": 0.6247,
-        "hi95": 1.4694,
-        "p": 0.844503
+        "beta": -0.02645568415794225,
+        "se": 0.2197132762362421,
+        "hr": 0.9739,
+        "lo95": 0.6331,
+        "hi95": 1.4981,
+        "p": 0.904158
       },
       {
         "center": "Pitie Salpetriere",
         "role": "DEV_FRENCH_CONSORTIUM",
         "n": 59,
         "deaths": 29,
-        "beta": -0.5871031590559241,
-        "se": 0.36731775635376096,
-        "hr": 0.5559,
-        "lo95": 0.2706,
-        "hi95": 1.1421,
-        "p": 0.109965
+        "beta": -0.5608241722878902,
+        "se": 0.3633418194812218,
+        "hr": 0.5707,
+        "lo95": 0.28,
+        "hi95": 1.1634,
+        "p": 0.122705
       },
       {
         "center": "Saint Antoine",
         "role": "DEV_FRENCH_CONSORTIUM",
         "n": 83,
         "deaths": 55,
-        "beta": 0.01927202272863532,
-        "se": 0.21942373973617607,
-        "hr": 1.0195,
-        "lo95": 0.6631,
-        "hi95": 1.5673,
-        "p": 0.930012
+        "beta": 0.03597936313681848,
+        "se": 0.22572107223741925,
+        "hr": 1.0366,
+        "lo95": 0.666,
+        "hi95": 1.6135,
+        "p": 0.873356
       }
     ],
-    "pooled_4center_hr": 0.8511,
+    "pooled_4center_hr": 0.8814,
     "pooled_4center_ci95": [
-      0.6591,
-      1.0989
+      0.6805,
+      1.1416
     ],
-    "pooled_4center_p": 0.216256,
-    "cochran_Q": 3.3052,
-    "I2_pct": 9.2,
-    "heterogeneity_p": 0.3469
+    "pooled_4center_p": 0.33886,
+    "cochran_Q": 2.5579,
+    "I2_pct": 0.0,
+    "heterogeneity_p": 0.4649
   },
   "frozen_transfer_belgium": [
     {
@@ -237,27 +237,27 @@
       "n_dev": 205,
       "n_heldout_belgium": 79,
       "deaths_heldout_belgium": 57,
-      "brier12_ref": 0.1785,
-      "brier12_plus_inhba": 0.17514,
-      "delta_brier12_primary": -0.00335,
+      "brier12_ref": 0.17857,
+      "brier12_plus_inhba": 0.17602,
+      "delta_brier12_primary": -0.00255,
       "delta_brier12_ci95": [
-        -0.01209,
-        0.0042
+        -0.01012,
+        0.00377
       ],
-      "harrell_c_ref": 0.6437,
-      "harrell_c_plus_inhba": 0.628,
-      "delta_c": -0.0157,
+      "harrell_c_ref": 0.6469,
+      "harrell_c_plus_inhba": 0.634,
+      "delta_c": -0.0129,
       "delta_c_ci95": [
-        -0.0559,
-        0.0228
+        -0.0502,
+        0.0225
       ],
       "obs_km_12m": 0.756,
-      "pred_mean_surv12_plus_inhba": 0.8058,
-      "calib_in_large_pp_diff": 4.97,
-      "ext_calib_slope": 0.937,
+      "pred_mean_surv12_plus_inhba": 0.8065,
+      "calib_in_large_pp_diff": 5.05,
+      "ext_calib_slope": 1.01,
       "ext_calib_slope_ci95": [
-        0.353,
-        1.521
+        0.397,
+        1.623
       ]
     }
   ]

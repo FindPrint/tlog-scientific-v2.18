@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Étape B1 (Préenregistrée, v2.23.0) — Spécificité pronostique d'INHBA au-delà de l'histologie,
+Étape B1 (Protocole daté 2026-12-31, erratum v2.23.1) — Spécificité pronostique d'INHBA au-delà de l'histologie,
 du stade T/N, des marges R0/R1, du grade et de mesures stromales/cellularité indépendantes
 dans la cohorte externe vierge E-MTAB-6134 (Puleo et al., Gastroenterology 2018 ; 309 PDAC réséqués).
-
-Aucune ligne individuelle patient n'est écrite dans le dépôt public : seules les statistiques
-agrégées (diagramme de flux CONSORT, modèles Cox, transfert figé vers Belgium, calibration,
-hétérogénéité inter-centres, DFS et hachages SHA-256 des sources amont) sont exportées.
 """
 
 from __future__ import annotations
@@ -60,21 +56,66 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+EXPECTED_EBI_SHAS = {
+    "E-MTAB-6134.sdrf.txt": ("30a06b50018329f7b9522932bc8f972bae370f180c0bdabffc99bbfbf39f4200", 235079),
+    "GPL13667_platform.txt": ("dcdc398a6fffcb5b427ee595237e9a3cfe771aad3107406c14cf6bf71614ff24", 160946001),
+    "ProcessedExpression.tsv": ("5f241ced40d474649fd660fcdc080714f88fbd2a62ffd33e97a5a93536cd048e", 258465074),
+}
+
+
 def _download_if_missing(url: str, dest: Path) -> Path:
+    exp = EXPECTED_EBI_SHAS.get(dest.name)
     if dest.exists() and dest.stat().st_size > 0:
-        return dest
+        if exp is None or (dest.stat().st_size == exp[1] and _sha256_file(dest) == exp[0]):
+            return dest
+        raise RuntimeError(
+            f"Cached file {dest.name} failed integrity check "
+            f"(bytes={dest.stat().st_size}, expected={exp[1]}, sha256={_sha256_file(dest)})"
+        )
     print(f"Downloading {url} -> {dest.name}...", flush=True)
-    req = urllib.request.Request(url, headers=UA)
     tmp = dest.with_suffix(dest.suffix + ".part")
-    with urllib.request.urlopen(req, timeout=120) as resp, tmp.open("wb") as out:
-        while True:
-            chunk = resp.read(1 << 18)
-            if not chunk:
-                break
-            out.write(chunk)
-    tmp.replace(dest)
-    print(f"  Saved {dest.name} ({dest.stat().st_size:,} bytes)", flush=True)
-    return dest
+    expected_len = exp[1] if exp is not None else None
+    import time
+    for attempt in range(25):
+        try:
+            cur = tmp.stat().st_size if tmp.exists() else 0
+            headers = dict(UA)
+            if cur > 0:
+                headers["Range"] = f"bytes={cur}-"
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                status = getattr(resp, "status", 200)
+                if cur > 0 and status == 206:
+                    cr = resp.headers.get("Content-Range", "")
+                    if "/" in cr and cr.rsplit("/", 1)[1].isdigit():
+                        expected_len = int(cr.rsplit("/", 1)[1])
+                    mode = "ab"
+                else:
+                    cl_hdr = resp.headers.get("Content-Length")
+                    if cl_hdr is not None and cl_hdr.isdigit():
+                        expected_len = int(cl_hdr)
+                    cur = 0
+                    mode = "wb"
+                with tmp.open(mode) as out:
+                    while True:
+                        chunk = resp.read(1 << 18)
+                        if not chunk:
+                            break
+                        out.write(chunk)
+                        cur += len(chunk)
+            if expected_len is not None and cur < expected_len:
+                raise RuntimeError(f"Partial transfer for {dest.name}: {cur}/{expected_len} bytes")
+            if exp is not None and (cur != exp[1] or _sha256_file(tmp) != exp[0]):
+                tmp.unlink(missing_ok=True)
+                raise RuntimeError(f"Integrity mismatch for {dest.name}: bytes={cur}, sha256={_sha256_file(tmp)}")
+            tmp.replace(dest)
+            print(f"  Saved {dest.name} ({dest.stat().st_size:,} bytes)", flush=True)
+            return dest
+        except Exception:
+            if attempt == 24:
+                raise
+            time.sleep(min(5.0, 0.5 * (attempt + 1)))
+    raise RuntimeError("Unreachable")
 
 
 def parse_gpl13667_probes(platform_txt: Path, genes: Tuple[str, ...]) -> Dict[str, List[str]]:
@@ -434,14 +475,12 @@ def main():
     pd.DataFrame(center_rows).to_csv(OUT_DIR / "stageB1_emtab6134_4centers_heterogeneity.csv", index=False, lineterminator="\n")
     pd.DataFrame(transfer_rows).to_csv(OUT_DIR / "stageB1_emtab6134_frozen_belgium_transfer.csv", index=False, lineterminator="\n")
 
-    # 3. Erratum v2.23.1 diagnostics (Belgium 12m counts, tie audit, DFS scope)
+    # 3. Erratum v2.23.1 diagnostics (Belgium 12m counts, deterministic patched tie audit, DFS scope)
     #    & exploratory 4-center leave-one-center-out rotation (overlapping training sets!)
     X_belg_m0 = belg[CLIN_TERMS].to_numpy(dtype=float)
-    lp_mat = (X_belg_m0 - fit_m0["means"]) @ fit_m0["beta"]
     lp_grp = _pred_linear(fit_m0, belg)
     same_cov = (X_belg_m0[:, None, :] == X_belg_m0[None, :, :]).all(axis=2)
     valid_pair = (e_ex[:, None] == 1) & (t_ex[:, None] < t_ex[None, :])
-    diff_mat = np.abs(lp_mat[:, None] - lp_mat[None, :])
     diff_grp = np.abs(lp_grp[:, None] - lp_grp[None, :])
     w_one = np.ones((1, len(t_ex)))
 
@@ -489,20 +528,42 @@ def main():
             })
     pd.DataFrame(rotation_rows).to_csv(OUT_DIR / "stageB1_emtab6134_4centers_rotation_exploratory.csv", index=False, lineterminator="\n")
 
+    m1_belg = transfer_rows[1]
+    m1_pool = cox_rows[1]
     erratum_diag = {
         "version": "2.23.1-erratum",
+        "ebi_matrix_completeness_audit": {
+            "v2_23_0_truncated_bytes": 204391721,
+            "v2_23_0_truncated_sha256": "f1b8f01407daa20cc2d17d52b779ca696aaff8f6c15ecb62bdd62c0af0dd4ec1",
+            "v2_23_0_col1a1_probes_present": 4,
+            "v2_23_0_missing_probe": "11760635_at",
+            "v2_23_0_r_inhba_vs_stroma": 0.7416,
+            "v2_23_0_m1_hr": 0.8629,
+            "v2_23_0_belgium_m1_delta_brier12": -0.00335,
+            "canonical_v2_23_1_bytes": sources_prov["ProcessedExpression.tsv"]["bytes"],
+            "canonical_v2_23_1_sha256": sources_prov["ProcessedExpression.tsv"]["sha256"],
+            "canonical_v2_23_1_col1a1_probes_present": probes_present["COL1A1"],
+            "canonical_v2_23_1_r_inhba_vs_stroma": m1_pool["r_inhba_vs_stroma_proxy"],
+            "canonical_v2_23_1_m1_hr": m1_pool["hr_inhba_z"],
+            "canonical_v2_23_1_belgium_m1_delta_brier12": m1_belg["delta_brier12_primary"],
+            "discovery_mechanism": "Caught by dual-OS clean-room CI (run 53143926634): EBI FTP closed the v2.23.0 HTTP stream cleanly at 204,391,721 bytes mid-line; HTTP Range resume + Content-Length + SHA-256 verification restores all 258,465,074 bytes and 5/5 COL1A1 probes.",
+        },
         "equal_profile_tie_diagnostic_belgium_M0": {
             "n_belgium": int(len(belg)),
             "distinct_covariate_profiles": int(len(np.unique(X_belg_m0, axis=0))),
-            "unique_lp_matrix_unpatched": int(len(np.unique(lp_mat))),
             "unique_lp_grouped_patched": int(len(np.unique(lp_grp))),
             "comparable_pairs": int(valid_pair.sum()),
             "exact_covariate_ties": int((valid_pair & same_cov).sum()),
-            "broken_ties_matrix_unpatched": int((valid_pair & same_cov & (diff_mat > 0)).sum()),
             "broken_ties_grouped_patched": int((valid_pair & same_cov & (diff_grp > 0)).sum()),
-            "max_gap_same_profile_matrix": float(diff_mat[same_cov].max()),
-            "harrell_c_matrix_unpatched": float(_harrell(t_ex, e_ex, w_one, lp_mat)[0]),
+            "max_gap_same_profile_patched": float(diff_grp[same_cov].max()),
             "harrell_c_grouped_patched": float(_harrell(t_ex, e_ex, w_one, lp_grp)[0]),
+            "historical_v2_23_0_windows_blas_unpatched_reference": {
+                "unique_lp_matrix_unpatched": 22,
+                "broken_ties_matrix_unpatched": 7,
+                "max_gap_same_profile_matrix": 1.3877787807814457e-17,
+                "harrell_c_matrix_unpatched": 0.6604191858121725,
+                "note": "Recorded from v2.23.0 Windows/OpenBLAS counter-audit; unpatched '@' tie-breaking is BLAS/OS-dependent whereas patched equal_profiles is strictly OS-invariant.",
+            },
         },
         "belgium_12m_counts": {
             "n_eval": int(len(belg)),
@@ -512,7 +573,11 @@ def main():
         },
         "dfs_scope_clarification": "DFS (n=284, events=211) was analyzed on all 4 centers pooled; no held-out external Belgium DFS validation is published.",
         "rotation_note": "Exploratory sensitivity check: leaving each center out in turn produces overlapping training sets across the 4 folds.",
-        "interpretation_v2_23_1": "Additional prognostic/predictive utility of INHBA beyond clinical covariates and the COL1A1/POSTN stroma proxy remains NOT demonstrated under the conditions studied; modest effects remain compatible with ΔBrier_12m CI95 [-0.01209, +0.00420].",
+        "interpretation_v2_23_1": (
+            "Additional prognostic/predictive utility of INHBA beyond clinical covariates and the 5/5-probe "
+            "COL1A1/POSTN stroma proxy remains NOT demonstrated under the conditions studied; modest effects "
+            f"remain compatible with ΔBrier_12m CI95 [{m1_belg['delta_brier12_ci95'][0]:+.5f}, {m1_belg['delta_brier12_ci95'][1]:+.5f}]."
+        ),
     }
     (OUT_DIR / "stageB1_emtab6134_erratum_diagnostics_v2_23_1.json").write_bytes((json.dumps(erratum_diag, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 

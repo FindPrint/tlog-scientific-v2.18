@@ -11,7 +11,7 @@
 Ce dépôt évalue de façon transparente et reproductible le cadre théorique **$T_{\log}$**, son **Monolithe canonique 2.17.0** intact, l'**audit indépendant (`audit_independent/`)** et l'**erratum correctif `v2.23.1`** issu de la contre-expertise indépendante de la `v2.23.0` (`ed74c31`).
 
 > **Conclusion claire (aucun remède ni supériorité prédictive démontrés)**
-> - **Pancréas (`E-MTAB-6134`, `284` PDAC complets / `309`, `177` décès ; `Belgium` `79`, `57` OS dont `19 ≤ 12 mois`)** : `INHBA` corrèle à `r = 0.7416` avec le stroma `COL1A1/POSTN` ; son utilité prédictive additionnelle au-delà de la clinique et du stroma reste **non démontrée dans les conditions étudiées** (`HR = 0.8629 [0.6814–1.0927], p = 0.2209` ; `ΔBrier_12m = −0.00335 [−0.01209; +0.00420]`, rotation exploratoire 4 centres : `4/4` IC95 % incluant `0`).
+> - **Pancréas (`E-MTAB-6134`, `284` PDAC complets / `309`, `177` décès ; `Belgium` `79`, `57` OS dont `19 ≤ 12 mois` ; matrice EBI canonique complète `258 Mo`, `5/5` sondes `COL1A1`)** : `INHBA` corrèle à `r = 0.7490` (`0.7416` en `v2.23.0` tronquée `4/5`) avec le stroma `COL1A1/POSTN` ; son utilité prédictive additionnelle au-delà de la clinique et du stroma reste **non démontrée dans les conditions étudiées** (`HR = 0.8923 [0.7027–1.1331], p = 0.3499` ; `ΔBrier_12m = −0.00255 [−0.01012; +0.00377]`, rotation exploratoire 4 centres : `4/4` IC95 % incluant `0`).
 > - **Flot $T_{\log}$ (`PhysioNet ltstdb`, `74` Holters 24 h)** : en prédiction future `4–6 h` sur la configuration `s3` (`3` dérivations, `n = 14`), le flot (`RMSE = 0.12281`) fait **`+0.01245 [+0.00085; +0.02544]` (`+11.3 %` d'erreur)** face à `OLS_D_u16` (`0.11035`) utilisant exactement les mêmes entrées, et `0.09730` pour `(âge, sexe, u(16))`. L'ischémie sur enregistrement entier est **`not_estimable_single_class`** sur `s3` (`14/14` positifs).
 > - **Contrôle matériel (`autonomic-aging-cardiovascular`)** : PhysioNet code **`0 = hommes`, `1 = femmes`**. La sélection originale `v2.23.0` (`Sex == 1`) portait sur **30 femmes** (`0.3556–0.5289`) ; la `v2.23.1` conserve ce groupe réétiqueté et ajoute **30 hommes** (`Sex == 0`, `0.3911–0.6267`). Aucune des 6 AUC ne dépasse `0.70`, sans exclure totalement un biais matériel (non-appariement individuel strict).
 
@@ -22,7 +22,7 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 | Besoin | Document |
 |---|---|
 | **Lire le Livre Blanc bilingue complet (FR / EN) & table maîtresse** | 👉 **[LIVRE_BLANC_TLOG_v2.23.1.md](LIVRE_BLANC_TLOG_v2.23.1.md)** |
-| **Consulter les 8 corrections, la réconciliation `v2.22 ↔ v2.23` et la feuille `v2.24.0`** | 👉 **[ERRATUM_ET_VERSIONS_v2.23.1.md](ERRATUM_ET_VERSIONS_v2.23.1.md)** |
+| **Consulter les 9 corrections (`P0–P8`), la réconciliation `v2.22 ↔ v2.23` et la feuille `v2.24.0`** | 👉 **[ERRATUM_ET_VERSIONS_v2.23.1.md](ERRATUM_ET_VERSIONS_v2.23.1.md)** |
 | **Standalone English overview** | 👉 **[ENGLISH.md](ENGLISH.md)** |
 | **Vérifier le statut daté du protocole Étape B (`3d9bbe5`)** | 👉 **[study_b/PROTOCOL_STATUS_v2.23.1.md](study_b/PROTOCOL_STATUS_v2.23.1.md)** |
 | **Vérifier le lien Théorème ↔ Monolithe 2.17.0 ↔ Code ↔ Tests** | 👉 **[TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)** |

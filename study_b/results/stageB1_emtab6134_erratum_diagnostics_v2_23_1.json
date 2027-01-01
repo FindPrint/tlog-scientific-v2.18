@@ -1,17 +1,37 @@
 {
   "version": "2.23.1-erratum",
+  "ebi_matrix_completeness_audit": {
+    "v2_23_0_truncated_bytes": 204391721,
+    "v2_23_0_truncated_sha256": "f1b8f01407daa20cc2d17d52b779ca696aaff8f6c15ecb62bdd62c0af0dd4ec1",
+    "v2_23_0_col1a1_probes_present": 4,
+    "v2_23_0_missing_probe": "11760635_at",
+    "v2_23_0_r_inhba_vs_stroma": 0.7416,
+    "v2_23_0_m1_hr": 0.8629,
+    "v2_23_0_belgium_m1_delta_brier12": -0.00335,
+    "canonical_v2_23_1_bytes": 258465074,
+    "canonical_v2_23_1_sha256": "5f241ced40d474649fd660fcdc080714f88fbd2a62ffd33e97a5a93536cd048e",
+    "canonical_v2_23_1_col1a1_probes_present": 5,
+    "canonical_v2_23_1_r_inhba_vs_stroma": 0.749,
+    "canonical_v2_23_1_m1_hr": 0.8923,
+    "canonical_v2_23_1_belgium_m1_delta_brier12": -0.00255,
+    "discovery_mechanism": "Caught by dual-OS clean-room CI (run 53143926634): EBI FTP closed the v2.23.0 HTTP stream cleanly at 204,391,721 bytes mid-line; HTTP Range resume + Content-Length + SHA-256 verification restores all 258,465,074 bytes and 5/5 COL1A1 probes."
+  },
   "equal_profile_tie_diagnostic_belgium_M0": {
     "n_belgium": 79,
     "distinct_covariate_profiles": 21,
-    "unique_lp_matrix_unpatched": 22,
     "unique_lp_grouped_patched": 21,
     "comparable_pairs": 2481,
     "exact_covariate_ties": 146,
-    "broken_ties_matrix_unpatched": 7,
     "broken_ties_grouped_patched": 0,
-    "max_gap_same_profile_matrix": 1.3877787807814457e-17,
-    "harrell_c_matrix_unpatched": 0.6604191858121725,
-    "harrell_c_grouped_patched": 0.6618299072954453
+    "max_gap_same_profile_patched": 0.0,
+    "harrell_c_grouped_patched": 0.6618299072954453,
+    "historical_v2_23_0_windows_blas_unpatched_reference": {
+      "unique_lp_matrix_unpatched": 22,
+      "broken_ties_matrix_unpatched": 7,
+      "max_gap_same_profile_matrix": 1.3877787807814457e-17,
+      "harrell_c_matrix_unpatched": 0.6604191858121725,
+      "note": "Recorded from v2.23.0 Windows/OpenBLAS counter-audit; unpatched '@' tie-breaking is BLAS/OS-dependent whereas patched equal_profiles is strictly OS-invariant."
+    }
   },
   "belgium_12m_counts": {
     "n_eval": 79,
@@ -21,5 +41,5 @@
   },
   "dfs_scope_clarification": "DFS (n=284, events=211) was analyzed on all 4 centers pooled; no held-out external Belgium DFS validation is published.",
   "rotation_note": "Exploratory sensitivity check: leaving each center out in turn produces overlapping training sets across the 4 folds.",
-  "interpretation_v2_23_1": "Additional prognostic/predictive utility of INHBA beyond clinical covariates and the COL1A1/POSTN stroma proxy remains NOT demonstrated under the conditions studied; modest effects remain compatible with ΔBrier_12m CI95 [-0.01209, +0.00420]."
+  "interpretation_v2_23_1": "Additional prognostic/predictive utility of INHBA beyond clinical covariates and the 5/5-probe COL1A1/POSTN stroma proxy remains NOT demonstrated under the conditions studied; modest effects remain compatible with ΔBrier_12m CI95 [-0.01012, +0.00377]."
 }

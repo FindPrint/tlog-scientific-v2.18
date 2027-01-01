@@ -43,8 +43,8 @@ EMTAB_SPECS: List[Tuple[str, str, str, int]] = [
     (
         "ProcessedExpression.tsv",
         "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/134/E-MTAB-6134/Files/ProcessedExpression.tsv",
-        "f1b8f01407daa20cc2d17d52b779ca696aaff8f6c15ecb62bdd62c0af0dd4ec1",
-        204391721,
+        "5f241ced40d474649fd660fcdc080714f88fbd2a62ffd33e97a5a93536cd048e",
+        258465074,
     ),
 ]
 
@@ -70,25 +70,50 @@ def download_verified(job: Tuple[str, Path, str | None]) -> str:
         if expected is None or act == expected:
             return dest.name
     dest.parent.mkdir(parents=True, exist_ok=True)
-    for attempt in range(4):
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    expected_len: int | None = None
+    for attempt in range(25):
         try:
-            tmp = dest.with_suffix(dest.suffix + ".part")
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=120) as resp, tmp.open("wb") as out:
-                while True:
-                    chunk = resp.read(1 << 19)
-                    if not chunk:
-                        break
-                    out.write(chunk)
+            cur = tmp.stat().st_size if tmp.exists() else 0
+            headers = dict(UA)
+            if cur > 0:
+                headers["Range"] = f"bytes={cur}-"
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                status = getattr(resp, "status", 200)
+                if cur > 0 and status == 206:
+                    cr = resp.headers.get("Content-Range", "")
+                    if "/" in cr and cr.rsplit("/", 1)[1].isdigit():
+                        expected_len = int(cr.rsplit("/", 1)[1])
+                    mode = "ab"
+                else:
+                    cl_hdr = resp.headers.get("Content-Length")
+                    if cl_hdr is not None and cl_hdr.isdigit():
+                        expected_len = int(cl_hdr)
+                    cur = 0
+                    mode = "wb"
+                with tmp.open(mode) as out:
+                    while True:
+                        chunk = resp.read(1 << 19)
+                        if not chunk:
+                            break
+                        out.write(chunk)
+                        cur += len(chunk)
+            if expected_len is not None and cur < expected_len:
+                raise RuntimeError(f"Partial transfer for {dest.name}: {cur}/{expected_len} bytes")
+            if expected_len is not None and cur > expected_len:
+                tmp.unlink(missing_ok=True)
+                raise RuntimeError(f"Oversized transfer for {dest.name}: {cur}>{expected_len} bytes")
             act = sha256_file(tmp)
             if expected is not None and act != expected:
+                tmp.unlink(missing_ok=True)
                 raise RuntimeError(f"SHA-256 mismatch for {dest.name}: {act} != {expected}")
             tmp.replace(dest)
             return dest.name
         except Exception:
-            if attempt == 3:
+            if attempt == 24:
                 raise
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(min(5.0, 0.5 * (attempt + 1)))
     raise RuntimeError("Unreachable")
 
 
