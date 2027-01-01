@@ -497,5 +497,129 @@ class TestOption1NonlinearBenchmarkAndOption2Survival3D(unittest.TestCase):
             self.assertGreater(dist["prmt5_to_wdr77_atom_contacts_le_4A"], 250)
 
 
+class TestV224ProspectiveH1InvarianceSizingAndH4Contract(unittest.TestCase):
+    def test_v224_verify_ci_contract_rejects_tampered_reference_sha256(self):
+        import hashlib
+        import subprocess
+        import tempfile
+        cache_root = ROOT / ".pytest_cache"
+        cache_root.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=str(cache_root)) as tmpd:
+            td = Path(tmpd)
+            target_dir = td / "target"
+            ref_dir = td / "ref"
+            target_dir.mkdir()
+            ref_dir.mkdir()
+            # Target differs from manifest, AND reference copy in --ref-dir is also tampered
+            (target_dir / "sample.json").write_text('{"x": 1.000000001}\n', encoding="utf-8")
+            (ref_dir / "sample.json").write_text('{"x": 1.000000001}\n', encoding="utf-8")
+            manifest = td / "manifest.txt"
+            exp_hash = hashlib.sha256(b'{"x": 1.0}\n').hexdigest()
+            rel_path = (target_dir / "sample.json").relative_to(ROOT).as_posix()
+            manifest.write_text(f"{exp_hash}  {rel_path}\n", encoding="utf-8")
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "verify_ci_contract.py"),
+                    "--manifest", str(manifest),
+                    "--target-dir", str(target_dir),
+                    "--ref-dir", str(ref_dir),
+                    "--skip-upstream",
+                    "--label", "TamperTest",
+                ],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("FAIL reference SHA-256 mismatch", proc.stderr)
+
+    def test_v224_h1_cox_linear_residualization_invariance_and_non_equivalence(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "h1_design", ROOT / "study_c" / "v2_24_h1_design_and_invariance.py"
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        inv = mod.verify_h1_linear_residualization_invariance()
+        eq = inv["unpenalized_cox_equivalence"]
+        self.assertTrue(eq["strict_invariance_verified_1e_11"])
+        self.assertLess(eq["max_abs_diff_surv12_val"], 1e-12)
+        self.assertLess(eq["abs_diff_brier12_val"], 1e-12)
+        self.assertLess(eq["abs_diff_harrell_c_val"], 1e-12)
+        self.assertLess(eq["max_abs_diff_theta_identity"], 1e-11)
+        neq = inv["expected_non_equivalence_controls"]
+        self.assertGreater(neq["l2_penalized_max_abs_diff_surv12"], 1e-3)
+        self.assertTrue(neq["histology_changes_predictions_beyond_reparameterization"])
+
+        saved = json.loads((ROOT / "study_c" / "design_artifacts" / "h1_cox_invariance_verification.json").read_text(encoding="utf-8"))
+        self.assertTrue(saved["unpenalized_cox_equivalence"]["strict_invariance_verified_1e_11"])
+        self.assertFalse(saved["synthetic_design"]["uses_real_patient_data"])
+
+    def test_v224_h1_riley_sample_size_and_gpl13667_probe_qc_artifacts(self):
+        sizing = json.loads((ROOT / "study_c" / "design_artifacts" / "h1_riley_sample_size_summary.json").read_text(encoding="utf-8"))
+        self.assertFalse(sizing["uses_b1_observed_effects"])
+        self.assertGreaterEqual(sizing["development_minimum"]["recommended_n_dev_min"], 500)
+        self.assertGreaterEqual(sizing["external_validation_minimum"]["n_val_for_delta_brier12_halfwidth_le_0_010"], 350)
+        df_grid = pd.read_csv(ROOT / "study_c" / "design_artifacts" / "h1_riley_sample_size_grid.csv")
+        self.assertEqual(len(df_grid), 6)
+        self.assertTrue((df_grid["se_calib_slope"].diff().dropna() < 0).all())
+
+        qc = json.loads((ROOT / "study_c" / "design_artifacts" / "gpl13667_12probes_annotation_qc.json").read_text(encoding="utf-8"))
+        self.assertTrue(qc["analytical_qc_only_no_survival_data"])
+        self.assertEqual(qc["probes_extracted"], 12)
+        by_id = {r["probe_id"]: r for r in qc["probes"]}
+        self.assertEqual(by_id["11731496_at"]["representative_public_id"], "NM_002192.2")
+        self.assertEqual(by_id["11746931_a_at"]["representative_public_id"], "M13436.1")
+        self.assertEqual(by_id["11760635_at"]["ensembl"], "---")
+
+    def test_v224_h4_data_contract_enforces_integrity_overlap_and_dual_impl(self):
+        import importlib.util
+        import tempfile
+        spec = importlib.util.spec_from_file_location("h4_mod", ROOT / "study_c" / "h4_data_contract.py")
+        h4 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(h4)
+
+        with tempfile.TemporaryDirectory() as tmpd:
+            td = Path(tmpd)
+            mat = td / "expr.tsv"
+            mat.write_text("probe\ts1\ts2\np1\t1.0\t2.0\np2\t3.0\t4.0\n", encoding="utf-8")
+            sha = h4.sha256_file(mat)
+            self.assertEqual(h4.verify_file_integrity(mat, sha, mat.stat().st_size)["status"], "VERIFIED")
+            with self.assertRaises(h4.DataContractError):
+                h4.verify_file_integrity(mat, "0" * 64, mat.stat().st_size)
+            self.assertEqual(
+                h4.verify_expression_matrix_contract(mat, 2, 2, ["p1", "p2"])["status"],
+                "CONTRACT_OK",
+            )
+            with self.assertRaises(h4.DataContractError):
+                h4.verify_expression_matrix_contract(mat, 2, 2, ["p1", "p2", "p3_missing"])
+            # Truncated trailing line without newline
+            trunc = td / "trunc.tsv"
+            trunc.write_bytes(b"probe\ts1\ts2\np1\t1.0\t2.0\np2\t3.0")
+            with self.assertRaises(h4.DataContractError):
+                h4.verify_expression_matrix_contract(trunc, 2, 2, ["p1", "p2"])
+
+        df_clin = pd.DataFrame([
+            {"pid": "P1", "sid": "S1", "sex": "F", "stroma": 0.45},
+            {"pid": "P2", "sid": "S2", "sex": "M", "stroma": 0.62},
+        ])
+        res = h4.verify_clinical_contract(df_clin, "pid", "sid", {"sex": {"F", "M"}}, ["stroma"], forbidden_overlap_ids={"TCGA-01"})
+        self.assertEqual(res["status"], "CLINICAL_CONTRACT_OK")
+        with self.assertRaises(h4.DataContractError):
+            h4.verify_clinical_contract(df_clin, "pid", "sid", {"sex": {"F", "M"}}, ["stroma"], forbidden_overlap_ids={"P2"})
+        with self.assertRaises(h4.DataContractError):
+            h4.verify_clinical_contract(df_clin, "pid", "sid", {"sex": {"F"}}, ["stroma"])
+        with self.assertRaises(h4.DataContractError):
+            h4.verify_disjoint_splits(["P1", "P2"], ["P2", "P3"])
+        self.assertEqual(h4.verify_disjoint_splits(["P1"], ["P2"])["status"], "DISJOINT_OK")
+        self.assertEqual(
+            h4.verify_dual_implementation_agreement({"n": 10, "hr": 0.8923}, {"n": 10, "hr": 0.8923 + 1e-12})["status"],
+            "DUAL_IMPL_OK",
+        )
+        with self.assertRaises(h4.DataContractError):
+            h4.verify_dual_implementation_agreement({"n": 10}, {"n": 11})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

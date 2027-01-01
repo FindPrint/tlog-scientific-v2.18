@@ -1,0 +1,32 @@
+{
+  "methodology": "Independent prospective sizing (Riley et al. Stat Med 2019 for dev; Riley et al. Stat Med 2022 PMID 34915593 simulation for survival external validation)",
+  "uses_b1_observed_effects": false,
+  "clinical_assumptions_independent_of_b1": {
+    "surv_12m_resected_pdac": 0.72,
+    "early_censoring_before_12m": 0.1,
+    "admin_censoring_months": 36.0,
+    "candidate_parameters_model_C": 8,
+    "anticipated_cox_snell_r2": 0.12,
+    "target_shrinkage_dev": 0.9,
+    "reference_model_lp_sd": 0.56,
+    "n_monte_carlo_sims_per_N": 350
+  },
+  "development_minimum": {
+    "n_dev_criterion1_shrinkage_0_90": 560,
+    "n_dev_criterion2_optimism_0_05": 203,
+    "n_dev_criterion3_risk_12m_margin_0_05": 310,
+    "recommended_n_dev_min": 560,
+    "expected_events_total_in_dev": 314
+  },
+  "external_validation_minimum": {
+    "n_val_for_calib_slope_SE_le_0_15": 250,
+    "n_val_for_OE_12m_halfwidth_le_0_10": 750,
+    "n_val_for_delta_brier12_halfwidth_le_0_010": 350,
+    "recommended_n_val_min_combined": 750
+  },
+  "proposed_minimal_useful_margin_delta": {
+    "candidate_delta_brier12": 0.01,
+    "clinical_rationale_independent_of_b1": "At baseline 12-month resected PDAC Brier ≈ 0.19 (S(12m) ≈ 0.72), a paired reduction δ = 0.010 corresponds to ≈ 5.3% relative Brier Skill Score gain — required to justify adding a standardized molecular assay on top of routine surgical pathology + histological stroma.",
+    "requires_clinician_signoff_before_lock": true
+  }
+}

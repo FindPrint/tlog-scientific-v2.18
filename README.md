@@ -3,7 +3,7 @@
 [![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/version-2.23.1-blue)
 ![Monolithe](https://img.shields.io/badge/Monolithe-2.17.0_intact-green)
-![Tests](https://img.shields.io/badge/pytest-36%2F36_passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-40%2F40_passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 **English readers**: see **[`ENGLISH.md`](ENGLISH.md)** and the bilingual white paper **[`LIVRE_BLANC_TLOG_v2.23.1.md`](LIVRE_BLANC_TLOG_v2.23.1.md)**.
@@ -23,6 +23,8 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 |---|---|
 | **Lire le Livre Blanc bilingue complet (FR / EN) & table maîtresse** | 👉 **[LIVRE_BLANC_TLOG_v2.23.1.md](LIVRE_BLANC_TLOG_v2.23.1.md)** |
 | **Consulter les 9 corrections (`P0–P8`), la réconciliation `v2.22 ↔ v2.23` et la feuille `v2.24.0`** | 👉 **[ERRATUM_ET_VERSIONS_v2.23.1.md](ERRATUM_ET_VERSIONS_v2.23.1.md)** |
+| **Programme prospectif `v2.24.0` (H1 protocole FR/EN, faisabilité, TRIPOD+AI, théorie H3, contrat H4)** | 👉 **[study_c/H1_PROTOCOL_v2.24.0_FR.md](study_c/H1_PROTOCOL_v2.24.0_FR.md)** · **[study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md](study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md)** · **[study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md](study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md)** |
+| **Inventaire exact du périmètre des données en Git & licences** | 👉 **[data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)** |
 | **Standalone English overview** | 👉 **[ENGLISH.md](ENGLISH.md)** |
 | **Vérifier le statut daté du protocole Étape B (`3d9bbe5`)** | 👉 **[study_b/PROTOCOL_STATUS_v2.23.1.md](study_b/PROTOCOL_STATUS_v2.23.1.md)** |
 | **Vérifier le lien Théorème ↔ Monolithe 2.17.0 ↔ Code ↔ Tests** | 👉 **[TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)** |
@@ -30,7 +32,9 @@ Ce dépôt évalue de façon transparente et reproductible le cadre théorique *
 
 ---
 
-## Reproduire intégralement (pipeline principal + Étape B, zéro donnée patient en Git)
+## Reproduire intégralement (pipeline principal + Étape B)
+
+> **Périmètre exact des données en Git** : les données sources individuelles des études B1/B2 (`inputs_stage_b/`) et de la future `v2.24.0` sont strictement exclues de Git. Cinq extractions publiques historiques dé-identifiées TCGA/CPTAC (`889` lignes avec identifiants d'étude) restent conservées dans `data/biomed_evidence/` pour la reproductibilité des versions `v2.21–v2.23` et sont documentées avec leurs licences dans [`DATA_SCOPE_AND_LICENSES.md`](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md).
 
 ```bash
 # Linux / macOS (.venv)
@@ -72,10 +76,11 @@ tlog-scientific-v2.18/
 ├── METHODOLOGIE_ET_LIMITES.md                   # Fondements, confusions & séparation épistémique
 ├── audit_independent/                           # Audit externe complet de la v2.22.0 (référence 10e9d60)
 ├── study_b/                                     # fetch_stage_b_sources.py, scripts B1/B2 corrigés, results/ (12), historical/
-├── scripts/verify_ci_contract.py                # Vérificateur strict (entiers/catégories exacts + max_rel_raw)
+├── study_c/                                     # Préparation prospective v2.24.0 : protocole H1 FR/EN, faisabilité, TRIPOD+AI, théorie H3, contrat H4 (zéro donnée cible ouverte)
+├── scripts/verify_ci_contract.py                # Vérificateur strict (SHA-256 de référence, entiers/catégories exacts + max_rel_raw)
 ├── monolithe/Monolithe_2_17_0_Theoreme_Tlog.py  # Monolithe 2.17.0 original intact (SHA-256 dab8ea82...)
 ├── SHA256SUMS.txt                               # Empreintes amont strictes
 ├── RESULTS_SHA256SUMS_v2.23.0.txt               # 26 sorties principales results/
 ├── STAGE_B_SHA256SUMS_v2.23.1.txt               # 12 sorties agrégées study_b/results/
-└── tests/test_invariance_and_pipeline.py        # 36 tests automatisés
+└── tests/test_invariance_and_pipeline.py        # 40 tests automatisés (Stage A/B + H1/H4)
 ```

@@ -1,5 +1,17 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft] — 2027-01-01 (Préparation prospective H1/H3/H4 — zéro nouvelle donnée de survie ouverte)
+### Préservation historique stricte
+- `v2.23.1` (`9cf7286`), `v2.23.0` (`ed74c31`), `v2.22.0` (`10e9d60`), `theoreme-tlog-archive` (`081cea8`), `Monolithe_2_17_0_Theoreme_Tlog.py`, `src/`, `results/` (`26` sorties) et `study_b/results/` (`12` sorties) demeurent strictement intacts.
+
+### Ajouté & corrigé (suite au contre-audit indépendant `TLog_ContreAudit_2231`)
+- **Durcissement H4 du vérificateur CI (`reference.patch`)** : `scripts/verify_ci_contract.py` contrôle désormais l'empreinte SHA-256 exacte de toute copie de référence avant comparaison numérique ; bibliothèque réutilisable `study_c/h4_data_contract.py` (intégrité, dimensions matrices, 100 % des sondes, unicité 1:1, rejet catégories inconnues, non-recouvrement strict, accord double implémentation).
+- **Correction exacte du périmètre Git (`data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md`)** : précision explicite que les sources individuelles de l'Étape B et de la future `v2.24.0` sont exclues de Git, tandis que les 5 extractions publiques historiques TCGA/CPTAC (`889` lignes dé-identifiées) restent documentées avec leurs sources et licences.
+- **Protocole prospectif H1 bilingue (`study_c/H1_PROTOCOL_v2.24.0_FR.md` & `_EN.md`) + TRIPOD+AI (`study_c/H1_TRIPOD_AI_CHECKLIST_v2.24.0.md`)** : preuve automatisée de l'invariance par résidualisation linéaire dans Cox non pénalisé (`max_abs_diff = 3.33e-16` sur `S(12m)`, `2.78e-17` sur `Brier_12m`), audit analytique des 12 sondes `GPL13667` (`gpl13667_12probes_annotation_qc.json`), distinction `C vs B` et `C vs A`.
+- **Étude de faisabilité & dimensionnement Riley 2019/2022 (`study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`)** : audit de 14 cohortes PDAC (métadonnées/catalogues uniquement, zéro survie ouverte) + simulation Monte Carlo (`N_dev >= 560`, `N_val >= 350–750`) → verdict honnête `NO_GO_OPEN_ACCESS_KEEP_VALIDATION_CLOSED` tant qu'aucune cohorte d'accès contrôlé ou consortium histo+RNA-seq n'est disponible.
+- **Théorie mathématique H3 avant H2 (`study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md`)** : distinction formelle $\partial u / \partial \ln b$ vs $\partial u / \partial t$, condition de compatibilité de Schwarz et cahier des charges strictement causal pour toute future étude H2.
+- **Suite étendue à `40` tests automatisés** (`+4` tests H1/H4/reference-SHA).
+
 ## [2.23.1] — 2027-01-01 (Erratum scientifique correctif suite à la contre-expertise de `v2.23.0`)
 ### Préservation historique
 - `v2.23.0` (`ed74c31`), `v2.22.0` (`10e9d60`), `theoreme-tlog-archive` (`081cea8`), `Monolithe_2_17_0_Theoreme_Tlog.py` (`dab8ea82...`), `src/` et les 26 sorties principales `results/` restent strictement inchangés.

@@ -1,0 +1,7 @@
+n_validation,mean_events_12m,mean_events_total_36m,se_calib_slope,ci95_halfwidth_slope,se_oe_12m,ci95_halfwidth_oe_12m,mean_delta_brier12_under_alt,emp_se_delta_brier12,ci95_halfwidth_delta_brier12,precision_halfwidth_le_delta_005,power_if_true_minus1p5x_delta_005,precision_halfwidth_le_delta_010,power_if_true_minus1p5x_delta_010,precision_halfwidth_le_delta_015,power_if_true_minus1p5x_delta_015,precision_halfwidth_le_delta_020,power_if_true_minus1p5x_delta_020
+150,44.7,83.5,0.1827,0.358,0.1271,0.2491,-0.00757,0.00675,0.01322,False,0.056,False,0.111,True,0.198,True,0.316
+250,74.0,138.4,0.1432,0.2807,0.0939,0.184,-0.00772,0.00554,0.01086,False,0.066,False,0.145,True,0.272,True,0.438
+350,102.9,193.4,0.1181,0.2314,0.073,0.143,-0.00738,0.00422,0.00827,False,0.086,True,0.219,True,0.428,True,0.66
+500,148.5,276.8,0.1034,0.2026,0.0679,0.133,-0.00755,0.00366,0.00717,False,0.101,True,0.276,True,0.535,True,0.78
+750,221.2,415.3,0.0811,0.159,0.051,0.1,-0.00729,0.00302,0.00591,False,0.129,True,0.381,True,0.7,True,0.912
+1000,296.7,552.8,0.0688,0.1348,0.0418,0.0819,-0.00753,0.00252,0.00495,True,0.166,True,0.509,True,0.844,True,0.977

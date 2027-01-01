@@ -1,0 +1,94 @@
+# Protocole prospectif `v2.24.0` — Étude H1 Pancréas (Version française)
+
+> **Statut : BROUILLON PROSPECTIF — PORTE DE FAISABILITÉ OUVERTE (`PROSPECTIVE_DRAFT_FEASIBILITY_GATE_OPEN`)**  
+> **Aucune nouvelle donnée de survie n'a été ouverte ni analysée.** Les résultats historiques de la [`v2.23.1`](../LIVRE_BLANC_TLOG_v2.23.1.md) (`E-MTAB-6134`, `TCGA-PAAD`, `CPTAC-3`, 4 cohortes GEO) et les sensibilités exploratoires du contre-audit `TLog_ContreAudit_2231` servent exclusivement de contexte méthodologique et ne peuvent **jamais** servir de validation confirmatoire.  
+> **Version anglaise autonome** : [`H1_PROTOCOL_v2.24.0_EN.md`](H1_PROTOCOL_v2.24.0_EN.md) · **Bilan de faisabilité & dimensionnement Riley** : [`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) · **Grille TRIPOD+AI** : [`H1_TRIPOD_AI_CHECKLIST_v2.24.0.md`](H1_TRIPOD_AI_CHECKLIST_v2.24.0.md) · **Théorie H3 (échelle vs temps)** : [`H3_SCALE_VS_TIME_THEORY_v2.24.0.md`](H3_SCALE_VS_TIME_THEORY_v2.24.0.md).
+
+---
+
+## 1. Question scientifique principale & portée épistémique
+
+> **Chez les personnes opérées d'un adénocarcinome canalaire du pancréas (PDAC), une mesure d'expression d'`INHBA` définie à l'avance améliore-t-elle la prédiction de la survie globale à 12 mois au-delà des caractéristiques cliniques et d'une mesure histologique indépendante du stroma ?**
+
+- **Sens du terme « indépendante »** : technique de mesure **distincte** de la plateforme transcriptomique (lecture histopathologique sur lames H&E ou segmentation numérique validée en aveugle de la survie et de l'ARN). Ce terme n'implique aucune indépendance statistique.
+- **Distinction stricte de deux questions (Section C du contre-audit `v2.23.1`)** :
+  1. **Question principale H1 (`C` vs `B`)** : apport individuel d'`INHBA` *après* ajustement clinique et mesure histologique indépendante du stroma.
+  2. **Question secondaire distincte (`C` vs `A` et `D_plus` vs `A`)** : apport conjoint du microenvironnement et d'`INHBA` par rapport aux seules covariables cliniques `A` (motivée par l'observation exploratoire de `TLog_ContreAudit_2231` où les 3 gènes contre `M0` présentaient quatre baisses ponctuelles de Brier sur `E-MTAB-6134` : `−0.00113`, `−0.00192`, `−0.00052`, `−0.00150`, toutes avec IC95 % incluant `0` et ensembles d'apprentissage se recouvrant).
+- **Limites épistémiques absolues** : ce protocole évalue une **prévision pronostique observationnelle** ; il **ne mesure ni efficacité thérapeutique, ni nouveau remède, ni causalité cellulaire**.
+
+---
+
+## 2. Contrôle mathématique d'invariance (Correction fondamentale de H1)
+
+Soit $X$ la matrice des covariables cliniques et stromales et $I$ l'expression continue d'`INHBA`. Si l'on forme le résidu linéaire appris en développement $R = I - \hat{a} - X\hat{b}$ et que l'on ajuste un modèle de Cox non pénalisé avec les mêmes covariables $(X, R)$, le prédicteur linéaire vérifie :
+
+$$X\theta + \gamma R = X(\theta - \gamma\hat{b}) + \gamma I - \gamma\hat{a}.$$
+
+La constante $-\gamma\hat{a}$ est absorbée par le risque cumulé de base de Breslow $H_0(t)$. La transformation linéaire étant réversible, les deux modèles de Cox non pénalisés ont **exactement le même ensemble de prédictions**.
+
+- **Vérification numérique automatisée** ([`v2_24_h1_design_and_invariance.py`](v2_24_h1_design_and_invariance.py) → [`h1_cox_invariance_verification.json`](design_artifacts/h1_cox_invariance_verification.json), sur données synthétiques sans aucun patient réel) :
+  - Écart maximal entre $(X, I)$ et $(X, R)$ sur $\hat{S}(12\text{ m})$ en validation : **`3.33 × 10⁻¹⁶`**.
+  - Écart absolu sur $\text{Brier}_{12\text{m}}$ : **`2.78 × 10⁻¹⁷`** (`strict_invariance_verified_1e_11 = true`).
+  - **Ruptures contrôlées attendues** : sous pénalisation $L_2$ ($\lambda = 10$), les prédictions divergent (`0.0153`) ; l'introduction d'une mesure histologique orthogonale $S_{\text{hist}} \notin \mathrm{span}(X)$ modifie substantiellement les prédictions (`0.2943`).
+- **Règle H1** : la résidualisation linéaire n'est **pas** l'hypothèse scientifique ; elle est conservée comme **test unitaire d'invariance mathématique**. L'information réellement nouvelle de H1 provient de la **mesure histologique indépendante $S_{\text{hist}}$** et de **cohortes indépendantes**.
+
+---
+
+## 3. Règle de mesure d'`INHBA` et audit analytique des sondes
+
+Dans le contre-audit exploratoire `v2.23.1` sur `E-MTAB-6134` (`GPL13667`), les deux sondes d'`INHBA` prises isolément produisaient des estimations ponctuelles différentes (`11731496_at` seule : `HR 0.8155 [0.6474–1.0272], p = 0.0833, ΔBrier = −0.00588` ; `11746931_a_at` seule : `HR 1.0145 [0.8069–1.2754], p = 0.9019, ΔBrier = −0.00015`, toutes deux compatibles avec le nul).
+
+L'audit purement analytique des annotations `NCBI GPL13667` ([`gpl13667_12probes_annotation_qc.json`](design_artifacts/gpl13667_12probes_annotation_qc.json), zéro survie) montre que :
+- `11731496_at` est un jeu de sondes unique (`_at`) cartographié sur le transcrit RefSeq canonique `NM_002192.2` (`Ensembl ENSG00000122641`, cluster `Hs.583348.1`, `154` séquences) ;
+- `11746931_a_at` est un jeu `_a_at` cartographié sur l'ancien clone `M13436.1` (`Hs.583348.2`, `5` séquences) ;
+- `11760635_at` (`COL1A1`, restaurée en `v2.23.1`) ne possède aucun identifiant Ensembl (`---`) dans `GPL13667`.
+
+**Règle prospective verrouillée avant ouverture des données** :
+1. **Aucune sonde n'est jamais sélectionnée d'après sa valeur $p$ ou sa performance historique.**
+2. **Assay privilégié pour H1** : quantification ARN-seq au niveau gène **`Ensembl ENSG00000122641` (`INHBA`)** en $\log_2(\text{TPM} + 1)$ (ou VST figé sur le développement), évitant l'ambiguïté inter-sondes des puces Affymetrix.
+3. Si une plateforme microarray est inévitable, la règle d'agrégation (médiane des sondes uniques `_at` cartographiées sur `NM_002192` / `ENSG00000122641`) est fixée **strictement sur annotation moléculaire** avant tout accès à la survie, avec concordance technique rapportée.
+
+---
+
+## 4. Spécification des modèles, de la population et du plan d'analyse statistique (SAP)
+
+| Modèle | Variables | Rôle |
+|---|---|---|
+| **A** | Sexe, atteinte ganglionnaire (`pN+`), catégorie tumorale (`pT3/4`), marge chirurgicale (`R1`), grade histologique (`G2`, `G3`) — codage continu avec B1 (+ âge continu si disponible des deux côtés, pré-spécifié avant verrouillage) | Référence clinique de continuité |
+| **B** | **A** + **fraction stromale histologique $S_{\text{hist}}$** mesurée indépendamment de l'ARN | **Référence principale** |
+| **C** | **B** + expression continue standardisée d'`INHBA` (paramètres $\mu, \sigma$ figés sur le développement) | **Modèle étudié principal** |
+| **D** | **A** + indicateur ARN `COL1A1/POSTN` avec (`D+`) et sans (`D0`) `INHBA` | Pont secondaire avec B1 si les 3 gènes existent |
+
+### Règles méthodologiques pré-spécifiées
+1. **Population & temps zéro ($t_0$)** : PDAC canalaire réséqué de première intention confirmé par histologie (exclusion des tumeurs neuroendocrines, acinaires, IPMN non invasifs, résections `R2`, et recensement explicite des carcinomes adénosquameux et des traitements néoadjuvants). Origine temporelle $t_0$ = date de la résection chirurgicale (avec point de repère postopératoire optionnel à $t_{\text{landmark}} = 30$ ou $90$ jours déclaré **avant** verrouillage si la mortalité péri-opératoire ou le délai de rendu moléculaire l'impose ; population encore à risque nommée explicitement). Un seul épisode index par patient.
+2. **Mesure histologique indépendante ($S_{\text{hist}}$)** : unité (% d'aire stromale sur surface tumorale totale, intervalle $[0, 1]$), protocole de lecture (anatomopathologistes ou algorithme WSI figé) **en aveugle de la survie et de l'ARN**, reproductibilité inter-lecteurs (ICC ou Bland–Altman) et règle de traitement des lames non évaluables documentées avant verrouillage.
+3. **Séparation stricte** : développement et évaluation externes issus de centres / études **strictement disjoints**, avec contrôle de non-recouvrement contre **toutes** les cohortes historiques (`TCGA-PAAD`, `CPTAC-3`, `E-MTAB-6134`, `GSE85916`, `GSE21501`, `GSE57495`, `GSE62452`, `GSE183795`, `GSE28735`, `GSE71729`, `GSE71989`) via [`h4_data_contract.py`](h4_data_contract.py). Transformations, centrages, coefficients $\hat{\beta}$, risque cumulé de base de Breslow $\hat{H}_0(12\text{ m})$, imputation/exclusion des manquants et algorithme figés sur le développement.
+4. **Critère principal unique** : différence appariée du score de Brier pondéré pour la censure (IPCW) à 12 mois sur exactement les mêmes patients :
+   $$\Delta\text{Brier}_{12\text{m}} = \text{Brier}_{12\text{m}}(C) - \text{Brier}_{12\text{m}}(B).$$
+   Un $\Delta < 0$ correspond à une réduction d'erreur. Décompte obligatoire : décès $\le 12\text{ m}$, survivants $> 12\text{ m}$, censures précoces $\le 12\text{ m}$ ; convention stricte pour les ex æquo ; distribution des poids IPCW et analyse de sensibilité conditionnelle aux facteurs liés à la censure.
+5. **Incertitude & critères secondaires** : bootstrap apparié stratifié par centre ($B = 5\,000$ tirages, graine fixe, réestimation de la distribution de censure $\hat{G}(t)$ dans chaque tirage, modèles d'apprentissage figés ; nombre de tirages valides et échecs rapportés). Critères secondaires (ne pouvant jamais redéfinir le succès) : pente de calibration, calibration globale (`O/E` à 12 m), courbe de calibration, concordance de Harrell (`equal_profiles`), contraste `C` vs `A` et `D+` vs `A`, résultats par centre.
+6. **Règle de décision & marge minimale utile $\delta$** :
+   - **Marge candidate justifiée indépendamment de B1** : **$\delta = 0.010$** sur $\Delta\text{Brier}_{12\text{m}}$ (pour un Brier de référence $\approx 0.19$ lorsque $S(12\text{ m}) \approx 0.72$, une baisse de `0.010` correspond à un gain relatif de *Brier Skill Score* $\approx 5.3\,\%$, minimum raisonnable pour justifier l'ajout d'un dosage moléculaire standardisé à l'anatomopathologie de routine — **à faire valider par des cliniciens avant verrouillage définitif**).
+   - **Gain soutenu** si et seulement si $\text{IC}_{95\%,\sup}(\Delta\text{Brier}_{12\text{m}}) < -\delta$ **ET** calibration externe conforme (`O/E` $\in [0.85, 1.15]$ et pente de calibration $\in [0.80, 1.25]$).
+   - **Gain minimal écarté** si $\text{IC}_{95\%,\inf}(\Delta\text{Brier}_{12\text{m}}) > -\delta$.
+   - **Résultat indécis** dans l'intervalle intermédiaire ; toute détérioration ($\Delta > 0$) est rapportée intégralement.
+
+---
+
+## 5. Conditions bloquantes avant passage au statut « verrouillé » (et politique d'amendement)
+
+Avant tout téléchargement de variable cible ou exécution d'analyse H1 :
+1. **Nommer** les cohortes de développement et d'évaluation répondant aux seuils de dimensionnement Riley ([`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) : $N_{\text{dev}} \ge 560$, $N_{\text{val}} \ge 350$ à $750$) avec autorisations d'accès effectives et zéro recouvrement.
+2. **Valider cliniquement** $\delta$, le point de repère $t_0$, la gestion des traitements néoadjuvants/adjuvants et les bornes de calibration.
+3. **Publier** dans un commit Git distinct horodaté et taggué (`v2.24.0-protocol-locked`) le protocole finalisé, les empreintes SHA-256 des données (ou la procédure de consignation par dépositaire indépendant dès réception) et le code de contrôle H4 **avant** toute ouverture des issues de survie.
+4. **Amendements** : toute modification ultérieure après verrouillage sera consignée dans une section datée *Amendements* en fin de document, sans jamais modifier rétroactivement le tag verrouillé.
+
+---
+
+## 6. Références méthodologiques primaires
+
+- Puleo F. et al., *Gastroenterology* 2018 ; PMID [`30165049`](https://pubmed.ncbi.nlm.nih.gov/30165049/) (cohorte historique B1 `E-MTAB-6134`).
+- Riley R. D. et al., *Statistics in Medicine* 2019 (développement de modèles de prédiction survie, `pmsampsize`).
+- Riley R. D. et al., *Statistics in Medicine* 2022 ; DOI `10.1002/sim.9275`, PMID [`34915593`](https://pubmed.ncbi.nlm.nih.gov/34915593/) (dimensionnement des validations externes de modèles de survie).
+- Collins G. S. et al., **TRIPOD+AI**, *BMJ* 2024 ; DOI [`10.1136/bmj-2023-078378`](https://www.bmj.com/lookup/doi/10.1136/bmj-2023-078378).
+- Collins G. S. et al., *Evaluation of clinical prediction models (part 1 & 2)*, *BMJ* 2024 ; DOI [`10.1136/bmj-2023-074820`](https://www.bmj.com/content/384/bmj-2023-074820).

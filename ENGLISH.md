@@ -18,10 +18,14 @@ This repository evaluates the **$T_{\log}$ framework**, its intact canonical **M
 - **Bilingual White Paper (`v2.23.1`)**: [`LIVRE_BLANC_TLOG_v2.23.1.md`](LIVRE_BLANC_TLOG_v2.23.1.md)
 - **Full Erratum, Version Reconciliation (`v2.22.0 ↔ v2.23.0 ↔ v2.23.1`) & `v2.24.0` Roadmap**: [`ERRATUM_ET_VERSIONS_v2.23.1.md`](ERRATUM_ET_VERSIONS_v2.23.1.md)
 - **Protocol Status Note (dated protocol vs public preregistration)**: [`study_b/PROTOCOL_STATUS_v2.23.1.md`](study_b/PROTOCOL_STATUS_v2.23.1.md)
+- **Prospective `v2.24.0` Package (H1 Protocol EN/FR, Feasibility & Riley Sizing, TRIPOD+AI, H3 Theory, H4 Data Contract — zero new outcomes opened)**: [`study_c/H1_PROTOCOL_v2.24.0_EN.md`](study_c/H1_PROTOCOL_v2.24.0_EN.md) · [`study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) · [`study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md`](study_c/H3_SCALE_VS_TIME_THEORY_v2.24.0.md)
+- **Exact Git Data Scope & Licenses (`889` historical TCGA/CPTAC rows vs excluded Stage B/C sources)**: [`data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md`](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)
 - **Theorem ↔ Monolithe 2.17.0 ↔ Code Mapping**: [`TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md`](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)
 - **Independent `v2.22.0` Audit**: [`audit_independent/README.md`](audit_independent/README.md)
 
-## Full Reproduction (Main + Stage B, No Person-Level Data in Git)
+## Full Reproduction (Main + Stage B)
+
+> **Exact Git Data Scope**: Individual source files for Stage B (`inputs_stage_b/`) and prospective `v2.24.0` (`study_c/`) are strictly excluded from Git. Five historical de-identified public TCGA/CPTAC survival tables (`889` study rows) remain in `data/biomed_evidence/` for `v2.21–v2.23` reproducibility and are documented with sources and reuse terms in [`data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md`](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md).
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt

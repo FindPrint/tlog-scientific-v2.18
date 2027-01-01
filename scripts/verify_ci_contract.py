@@ -204,7 +204,7 @@ def main() -> int:
     worst_rel_raw = 0.0
     worst_rel_above = 0.0
     failures = []
-    for rel, _, _ in changed:
+    for rel, expected, _ in changed:
         act_path = ROOT / rel
         if args.ref_dir is not None:
             ref_path = args.ref_dir / act_path.name
@@ -218,6 +218,9 @@ def main() -> int:
             except Exception as exc:
                 print(f"FAIL strict byte mismatch et aucune référence (--ref-dir/git HEAD): {exc}", file=sys.stderr)
                 return 1
+        if sha256_bytes(ref_bytes) != expected:
+            print(f"FAIL reference SHA-256 mismatch: {rel}", file=sys.stderr)
+            return 1
         try:
             ma, mr_raw, mr_ab = compare_artifact_pair(act_path, ref_bytes, rel_tol=1e-7, abs_tol=1e-8)
             worst_abs = max(worst_abs, ma)

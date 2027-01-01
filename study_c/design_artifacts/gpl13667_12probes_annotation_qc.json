@@ -1,0 +1,116 @@
+{
+  "platform": "NCBI GPL13667 (Affymetrix Human Genome U219 Array)",
+  "analytical_qc_only_no_survival_data": true,
+  "inhba_probe_audit_note": "11731496_at is a unique '_at' probeset mapped to canonical RefSeq NM_002192.2 (UniGene Hs.583348.1, CNT=154); 11746931_a_at is an '_a_at' probeset mapped to legacy clone M13436.1 (Hs.583348.2, CNT=5). 11760635_at (COL1A1, recovered in v2.23.1) lacks an Ensembl mapping ('---') in GPL13667. For prospective H1, gene-level RNA-seq (Ensembl ENSG00000122641, log2(TPM+1)) is preferred; no probe may ever be selected based on historical survival performance.",
+  "probes_extracted": 12,
+  "probes": [
+    {
+      "probe_id": "11715350_a_at",
+      "gene_symbol": "COL1A1",
+      "suffix_class": "a",
+      "refseq_transcript_id": "NM_000088",
+      "representative_public_id": "BC036531.2",
+      "ensembl": "ENSG00000108821",
+      "target_description": "gb:BC036531.2 /DB_XREF=gi:34193787 /GEN=COL1A1 /TID=Hs.172928.1 /CNT=3363 /FEA=FLmRNA /TIER=FL+Stack /STK=559 /LL=1277 /UG=Hs.172928 /DEF=Homo sapiens collagen, type I, alpha 1, mRNA (cDNA clone MGC:33668 IMAGE:5264710), complete cds. /PROD=collagen, type I, alpha 1 /FL=gb:BC036531.2 gb:NM_000088.3 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11715351_at",
+      "gene_symbol": "COL1A1",
+      "suffix_class": "at_unique",
+      "refseq_transcript_id": "NM_000088",
+      "representative_public_id": "NM_000088.3",
+      "ensembl": "ENSG00000108821",
+      "target_description": "gb:NM_000088.3 /DB_XREF=gi:110349771 /GEN=COL1A1 /TID=Hs.172928.1 /CNT=3363 /FEA=FLmRNA /TIER=FL+Stack /STK=220 /LL=1277 /UG=Hs.172928 /DEF=Homo sapiens collagen, type I, alpha 1 (COL1A1), mRNA. /PROD=alpha 1 type I collagen preproprotein /FL=gb:BC036531.2 gb:NM_000088.3 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11715352_x_at",
+      "gene_symbol": "COL1A1",
+      "suffix_class": "x",
+      "refseq_transcript_id": "NM_000088",
+      "representative_public_id": "NM_000088.3",
+      "ensembl": "ENSG00000108821",
+      "target_description": "gb:NM_000088.3 /DB_XREF=gi:110349771 /GEN=COL1A1 /TID=Hs.172928.1 /CNT=3363 /FEA=FLmRNA /TIER=FL+Stack /STK=220 /LL=1277 /UG=Hs.172928 /DEF=Homo sapiens collagen, type I, alpha 1 (COL1A1), mRNA. /PROD=alpha 1 type I collagen preproprotein /FL=gb:BC036531.2 gb:NM_000088.3 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11746872_a_at",
+      "gene_symbol": "COL1A1",
+      "suffix_class": "a",
+      "refseq_transcript_id": "NM_000088",
+      "representative_public_id": "AK297731.1",
+      "ensembl": "ENSG00000108821",
+      "target_description": "gb:AK297731.1 /DB_XREF=gi:221041961 /TID=Hs.172928.2 /CNT=8 /FEA=FLmRNA /TIER=FL /STK=1 /LL=1277 /UG_GENE=COL1A1 /UG=Hs.172928 /UG_TITLE=Collagen, type I, alpha 1 /DEF=Homo sapiens cDNA FLJ51252 complete cds, highly similar to Collagen alpha-1(I) chain precursor. /FL=gb:AK297731.1 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11760635_at",
+      "gene_symbol": "COL1A1",
+      "suffix_class": "at_unique",
+      "refseq_transcript_id": "NM_000088",
+      "representative_public_id": "AK297731.1",
+      "ensembl": "---",
+      "target_description": "gb:AK297731.1 /DB_XREF=gi:221041961 /TID=Hs.172928.2 /CNT=8 /FEA=FLmRNA /TIER=FL /STK=1 /LL=1277 /UG_GENE=COL1A1 /UG=Hs.172928 /UG_TITLE=Collagen, type I, alpha 1 /DEF=Homo sapiens cDNA FLJ51252 complete cds, highly similar to Collagen alpha-1(I) chain precursor. /FL=gb:AK297731.1 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11731496_at",
+      "gene_symbol": "INHBA",
+      "suffix_class": "at_unique",
+      "refseq_transcript_id": "NM_002192",
+      "representative_public_id": "NM_002192.2",
+      "ensembl": "ENSG00000122641",
+      "target_description": "gb:NM_002192.2 /DB_XREF=gi:62953137 /GEN=INHBA /TID=Hs.583348.1 /CNT=154 /FEA=FLmRNA /TIER=FL /STK=1 /LL=3624 /UG=Hs.583348 /DEF=Homo sapiens inhibin, beta A (INHBA), mRNA. /PROD=inhibin beta A precursor /FL=gb:BC007858.2 gb:AK290584.1 gb:NM_002192.2 gb:J03634.1 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11746931_a_at",
+      "gene_symbol": "INHBA",
+      "suffix_class": "a",
+      "refseq_transcript_id": "NM_002192",
+      "representative_public_id": "M13436.1",
+      "ensembl": "ENSG00000122641",
+      "target_description": "gb:M13436.1 /DB_XREF=gi:186414 /GEN=INHBA /TID=Hs.583348.2 /CNT=5 /FEA=FLmRNA /TIER=FL /STK=1 /LL=3624 /UG=Hs.583348 /UG_TITLE=Inhibin, beta A /DEF=Human ovarian beta-A inhibin mRNA, complete cds. /FL=gb:M13436.1 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11736422_s_at",
+      "gene_symbol": "POSTN",
+      "suffix_class": "s",
+      "refseq_transcript_id": "NM_001135934 /// NM_001135935 /// NM_001135936 /// NM_006475",
+      "representative_public_id": "D13665.1",
+      "ensembl": "ENSG00000133110",
+      "target_description": "gb:D13665.1 /DB_XREF=gi:393318 /GEN=osf-2 /TID=Hs.136348.1 /CNT=67 /FEA=FLmRNA /TIER=FL /STK=1 /LL=10631 /UG=Hs.136348 /DEF=Homo sapiens osf-2 mRNA for osteoblast specific factor 2 (OSF-2p1), complete cds. /PROD=osteoblast specific factor 2 /FL=gb:AK297914.1 gb:NM_001135935.1 gb:D13665.1 gb:AY140646.1 gb:NM_001135934.1 gb:BC106710.1 gb:BC106709.1 gb:EU262885.1 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11736423_a_at",
+      "gene_symbol": "POSTN",
+      "suffix_class": "a",
+      "refseq_transcript_id": "NM_001135934 /// NM_001135935 /// NM_001135936 /// NM_006475",
+      "representative_public_id": "BC106709.1",
+      "ensembl": "ENSG00000133110",
+      "target_description": "gb:BC106709.1 /DB_XREF=gi:76826929 /GEN=POSTN /TID=Hs.136348.1 /CNT=67 /FEA=FLmRNA /TIER=FL /STK=2 /LL=10631 /UG=Hs.136348 /DEF=Homo sapiens periostin, osteoblast specific factor, mRNA (cDNA clone MGC:119510 IMAGE:40007999), complete cds. /PROD=POSTN protein /FL=gb:AK297914.1 gb:NM_001135935.1 gb:D13665.1 gb:AY140646.1 gb:NM_001135934.1 gb:BC106710.1 gb:BC106709.1 gb:EU262885.1 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11747927_a_at",
+      "gene_symbol": "POSTN",
+      "suffix_class": "a",
+      "refseq_transcript_id": "NM_001135934 /// NM_001135935 /// NM_001135936 /// NM_006475",
+      "representative_public_id": "AK304640.1",
+      "ensembl": "ENSG00000133110",
+      "target_description": "gb:AK304640.1 /DB_XREF=gi:194388069 /TID=Hs.136348.4 /CNT=12 /FEA=FLmRNA /TIER=FL /STK=1 /LL=10631 /UG_GENE=POSTN /UG=Hs.136348 /UG_TITLE=Periostin, osteoblast specific factor /DEF=Homo sapiens cDNA FLJ52057 complete cds, highly similar to Periostin precursor. /FL=gb:AK304640.1 gb:EU262883.1 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11747928_x_at",
+      "gene_symbol": "POSTN",
+      "suffix_class": "x",
+      "refseq_transcript_id": "NM_001135934 /// NM_001135935 /// NM_001135936 /// NM_006475",
+      "representative_public_id": "AK304640.1",
+      "ensembl": "ENSG00000133110",
+      "target_description": "gb:AK304640.1 /DB_XREF=gi:194388069 /TID=Hs.136348.4 /CNT=12 /FEA=FLmRNA /TIER=FL /STK=1 /LL=10631 /UG_GENE=POSTN /UG=Hs.136348 /UG_TITLE=Periostin, osteoblast specific factor /DEF=Homo sapiens cDNA FLJ52057 complete cds, highly similar to Periostin precursor. /FL=gb:AK304640.1 gb:EU262883.1 /REP_ORG=H. sapiens"
+    },
+    {
+      "probe_id": "11749527_a_at",
+      "gene_symbol": "POSTN",
+      "suffix_class": "a",
+      "refseq_transcript_id": "NM_001135934 /// NM_001135935 /// NM_001135936 /// NM_006475",
+      "representative_public_id": "AK300261.1",
+      "ensembl": "ENSG00000133110",
+      "target_description": "gb:AK300261.1 /DB_XREF=gi:221043139 /TID=Hs.136348.6 /CNT=4 /FEA=FLmRNA /TIER=FL /STK=1 /LL=10631 /UG_GENE=POSTN /UG=Hs.136348 /UG_TITLE=Periostin, osteoblast specific factor /DEF=Homo sapiens cDNA FLJ50671 complete cds, highly similar to Periostin precursor. /FL=gb:AK300261.1 /REP_ORG=H. sapiens"
+    }
+  ]
+}
