@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Étape B2 (Préenregistrée, v2.23.0) — Test direct hors-échantillon du flot différentiel T_log
+Étape B2 (Protocole daté 2026-12-31, erratum v2.23.1) — Test direct hors-échantillon du flot différentiel T_log
 (du/dln(b) = s(R - D)u - a*u^2) sur séries physiologiques réellement répétées et horodatées
-(`PhysioNet ltstdb v1.0.0`, 80 patients uniques, Holters 24 h @ 250 Hz) + Contrôle négatif matériel pur
-(`PhysioNet autonomic-aging-cardiovascular v1.0.0`, 30 hommes sains appariés Device 0 vs Device 1 @ 1000 Hz).
+(`PhysioNet ltstdb v1.0.0`, 80 patients uniques, Holters 24 h @ 250 Hz, configurations s2=2 dériv. et s3=3 dériv.)
++ critère d'ischémie `.cnt` + contrôle matériel `PhysioNet autonomic-aging-cardiovascular v1.0.0`
+sur les DEUX sexes (codage officiel PhysioNet : Sex==1 femmes [sélection originale v2.23.0], Sex==0 hommes [erratum v2.23.1]).
 
 Aucune donnée brute individuelle patient n'est écrite dans Git : seules les tables de résultats agrégées
 et les empreintes SHA-256 des sources PhysioNet vérifiées sont exportées dans `study_b/results/`.
 """
 
 from __future__ import annotations
+
+import os
+
+for _env_k, _env_v in (
+    ("OPENBLAS_NUM_THREADS", "1"),
+    ("MKL_NUM_THREADS", "1"),
+    ("OMP_NUM_THREADS", "1"),
+    ("NUMEXPR_NUM_THREADS", "1"),
+    ("PYTHONUTF8", "1"),
+):
+    os.environ[_env_k] = _env_v
 
 import hashlib
 import json
@@ -229,8 +241,10 @@ def fit_predict_comparators(df_dev: pd.DataFrame, df_eval: pd.DataFrame, target_
 
     # 4. T_log Bernoulli differential flow fitted strictly on df_dev
     # Note: for T0 -> T1 follow-up, fit (s, R, a) directly against T1 targets in df_dev!
+    # A separate comparator `flow_frozen_T0` uses params strictly frozen from T0.
+    params_t0_ref = fit_flow_params(df_dev)
     if target_prefix == "u_T0_":
-        params = fit_flow_params(df_dev)
+        params = params_t0_ref
     else:
         D_arr = df_dev["D_T0"].to_numpy(float)
         u16 = df_dev["u_T0_16"].to_numpy(float)
@@ -256,6 +270,33 @@ def fit_predict_comparators(df_dev: pd.DataFrame, df_eval: pd.DataFrame, target_
         f64.append(float(np.clip(p64, 1e-5, 2.0)) if math.isfinite(p64) else float(row["u_T0_16"]))
     out["pred_tlog_flow_32"] = f32
     out["pred_tlog_flow_64"] = f64
+
+    # 5. Added v2.23.1 comparators (equal-input OLS, dev mean, same-scale persistence, T0-frozen flow)
+    targets = [f"{target_prefix}32", f"{target_prefix}64"]
+    dev_means = df_dev[targets].mean().to_numpy(float)
+    out["pred_dev_mean_32"] = dev_means[0]
+    out["pred_dev_mean_64"] = dev_means[1]
+
+    for comp_name, cols_ols in [("OLS_u16", ["u_T0_16"]), ("OLS_D_u16", ["D_T0", "u_T0_16"])]:
+        X_tr = np.column_stack([np.ones(len(df_dev)), df_dev[cols_ols].to_numpy(float)])
+        X_ev = np.column_stack([np.ones(len(df_eval)), df_eval[cols_ols].to_numpy(float)])
+        beta_ols, *_ = np.linalg.lstsq(X_tr, df_dev[targets].to_numpy(float), rcond=None)
+        preds_ols = np.clip(X_ev @ beta_ols, 1e-5, 2.0)
+        out[f"pred_{comp_name}_32"] = preds_ols[:, 0]
+        out[f"pred_{comp_name}_64"] = preds_ols[:, 1]
+
+    if target_prefix != "u_T0_":
+        out["pred_persistence_same_scale_32"] = df_eval["u_T0_32"].to_numpy(float)
+        out["pred_persistence_same_scale_64"] = df_eval["u_T0_64"].to_numpy(float)
+        ff32, ff64 = [], []
+        for _, row in df_eval.iterrows():
+            p32 = float(bernoulli_flow_expm1(32.0, row["D_T0"], params_t0_ref["R"], params_t0_ref["s"], params_t0_ref["a"], row["u_T0_16"], 16.0))
+            p64 = float(bernoulli_flow_expm1(64.0, row["D_T0"], params_t0_ref["R"], params_t0_ref["s"], params_t0_ref["a"], row["u_T0_16"], 16.0))
+            ff32.append(float(np.clip(p32, 1e-5, 2.0)) if math.isfinite(p32) else float(row["u_T0_16"]))
+            ff64.append(float(np.clip(p64, 1e-5, 2.0)) if math.isfinite(p64) else float(row["u_T0_16"]))
+        out["pred_flow_frozen_T0_32"] = ff32
+        out["pred_flow_frozen_T0_64"] = ff64
+
     return out, params
 
 
@@ -351,6 +392,11 @@ def main():
     for r in uniq_recs:
         hea_txt = _fetch_bytes(f"{LTSTDB_BASE}/{r}.hea", CACHE / "ltstdb" / f"{r}.hea", sums_lt[f"{r}.hea"]).decode("utf-8", errors="replace")
         atr_raw = _fetch_bytes(f"{LTSTDB_BASE}/{r}.atr", CACHE / "ltstdb" / f"{r}.atr", sums_lt[f"{r}.atr"])
+        cnt_txt = _fetch_bytes(f"{LTSTDB_BASE}/{r}.cnt", CACHE / "ltstdb" / f"{r}.cnt", sums_lt[f"{r}.cnt"]).decode("ascii")
+        ep_counts = re.findall(r"(?m)^Total:\s*Ischemic episodes:\s*(\d+)", cnt_txt)
+        ep_defs = re.findall(r"\.st([abc])\)", cnt_txt)
+        if len(ep_counts) != 3 or ep_defs != ["a", "b", "c"]:
+            raise RuntimeError(f"Unexpected .cnt episode format in {r}.cnt: {ep_defs}, {ep_counts}")
         lines = hea_txt.splitlines()
         fs = float(lines[0].split()[2])
         m_age = re.search(r"#Age:\s*(\d+)", hea_txt)
@@ -385,6 +431,9 @@ def main():
             "D_T1": float(mono.higuchi_fd(rr_t1)),
             "n_rr_T0": int(len(rr_t0)),
             "n_rr_T1": int(len(rr_t1)),
+            "isch_A": int(int(ep_counts[0]) > 0),
+            "isch_B": int(int(ep_counts[1]) > 0),
+            "isch_C": int(int(ep_counts[2]) > 0),
         }
         for b in ALL_SCALES:
             rec_dict[f"u_T0_{b}"] = u0[b]
@@ -415,101 +464,240 @@ def main():
     df_cv_t1 = pd.concat(oof_t1, ignore_index=True)
 
     forecast_rows = []
-    for label, df_p, s_off in [
-        ("Site_Holdout_s2_to_s3_SameEpoch_b32_64", pred_s3_t0, 1),
-        ("Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64", pred_s3_t1, 2),
-        ("CV5_All_Patients_SameEpoch_b32_64", df_cv_t0, 3),
-        ("CV5_All_Patients_FutureT1_4_6h_b32_64", df_cv_t1, 4),
+    comps_t0 = ("const", "clin", "emptrend", "shrunktrend", "dev_mean", "OLS_u16", "OLS_D_u16")
+    comps_t1 = comps_t0 + ("persistence_same_scale", "flow_frozen_T0")
+    for label, df_p, s_off, comps in [
+        ("Config_Holdout_s2_to_s3_SameEpoch_b32_64", pred_s3_t0, 1, comps_t0),
+        ("Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64", pred_s3_t1, 2, comps_t1),
+        ("CV5_All_Patients_SameEpoch_b32_64", df_cv_t0, 3, comps_t0),
+        ("CV5_All_Patients_FutureT1_4_6h_b32_64", df_cv_t1, 4, comps_t1),
     ]:
-        for comp in ("const", "clin", "emptrend", "shrunktrend"):
+        for comp in comps:
             forecast_rows.append(_paired_rmse_eval(df_p, "tlog_flow", comp, label, SEED + s_off * 100))
 
     # =========================================================================
+    # Part 1b : Whole-record ischemia discrimination (definitions A, B, C)
+    # Reports exact class counts BEFORE any AUC; NEVER substitutes 0.5 when single-class!
+    # =========================================================================
+    def _eval_flow_cols(df_in: pd.DataFrame, params: Dict[str, float]) -> pd.DataFrame:
+        out_f = df_in.copy()
+        out_f["F32"] = [float(np.clip(bernoulli_flow_expm1(32.0, r.D_T0, params["R"], params["s"], params["a"], r.u_T0_16, 16.0), 1e-5, 2.0)) for r in out_f.itertuples()]
+        out_f["F64"] = [float(np.clip(bernoulli_flow_expm1(64.0, r.D_T0, params["R"], params["s"], params["a"], r.u_T0_16, 16.0), 1e-5, 2.0)) for r in out_f.itertuples()]
+        return out_f
+
+    s2_f = _eval_flow_cols(df_s2, params_t0)
+    s3_f = _eval_flow_cols(df_s3, params_t0)
+    ischemia_holdout_rows = []
+    ischemia_internal_rows = []
+    model_specs_isch = [
+        ("age_sex", ["age", "male"]),
+        ("age_sex_inputs", ["age", "male", "D_T0", "u_T0_16"]),
+        ("age_sex_flow", ["age", "male", "F32", "F64"]),
+        ("age_sex_inputs_flow", ["age", "male", "D_T0", "u_T0_16", "F32", "F64"]),
+    ]
+    for def_lbl in ("A", "B", "C"):
+        col_y = f"isch_{def_lbl}"
+        y_tr = s2_f[col_y].to_numpy(int)
+        y_ev = s3_f[col_y].to_numpy(int)
+        n_pos_ev = int(y_ev.sum())
+        n_neg_ev = int(len(y_ev) - n_pos_ev)
+        for mname, cols in model_specs_isch:
+            if n_pos_ev == 0 or n_neg_ev == 0:
+                ischemia_holdout_rows.append({
+                    "definition": def_lbl,
+                    "model": mname,
+                    "train_positive": int(y_tr.sum()),
+                    "train_n": int(len(y_tr)),
+                    "eval_positive": n_pos_ev,
+                    "eval_negative": n_neg_ev,
+                    "eval_pairs": int(n_pos_ev * n_neg_ev),
+                    "status": "not_estimable_single_class",
+                    "auc": "",
+                })
+            else:
+                w, b, mu, sd = fit_l2_logistic(s2_f[cols].to_numpy(float), y_tr, l2=1.0)
+                p = predict_proba_l2(s3_f[cols].to_numpy(float), w, b, mu, sd)
+                credit = 0.5 + 0.5 * np.sign(p[y_ev == 1, None] - p[None, y_ev == 0])
+                ischemia_holdout_rows.append({
+                    "definition": def_lbl,
+                    "model": mname,
+                    "train_positive": int(y_tr.sum()),
+                    "train_n": int(len(y_tr)),
+                    "eval_positive": n_pos_ev,
+                    "eval_negative": n_neg_ev,
+                    "eval_pairs": int(n_pos_ev * n_neg_ev),
+                    "status": "estimated",
+                    "auc": round(float(credit.mean()), 9),
+                })
+
+        # Exploratory repeated 5-fold stratified CV strictly inside s2 (N=60, 10 repeats)
+        rng_is = np.random.default_rng(SEED)
+        y_s2 = df_s2[col_y].to_numpy(int)
+        for rep in range(10):
+            folds_s = np.empty(len(y_s2), dtype=int)
+            for cls_v in (0, 1):
+                sub_idx = rng_is.permutation(np.flatnonzero(y_s2 == cls_v))
+                folds_s[sub_idx] = np.arange(len(sub_idx)) % 5
+            n_pairs = 0
+            credits = {m[0]: 0.0 for m in model_specs_isch}
+            for f_i in range(5):
+                tr_d = df_s2[folds_s != f_i].copy()
+                va_d = df_s2[folds_s == f_i].copy()
+                p_fold = fit_flow_params(tr_d)
+                tr_d = _eval_flow_cols(tr_d, p_fold)
+                va_d = _eval_flow_cols(va_d, p_fold)
+                yt = y_s2[folds_s != f_i]
+                zv = y_s2[folds_s == f_i]
+                if len(set(zv)) < 2:
+                    raise RuntimeError(f"Stratified fold {f_i} lacks both classes")
+                n_pairs += int(zv.sum() * (len(zv) - zv.sum()))
+                for mname, cols in model_specs_isch:
+                    w, b, mu, sd = fit_l2_logistic(tr_d[cols].to_numpy(float), yt, l2=1.0)
+                    pv = predict_proba_l2(va_d[cols].to_numpy(float), w, b, mu, sd)
+                    credits[mname] += float(np.sum(0.5 + 0.5 * np.sign(pv[zv == 1, None] - pv[None, zv == 0])))
+            aucs_r = {k: v / n_pairs for k, v in credits.items()}
+            ischemia_internal_rows.append({
+                "definition": def_lbl,
+                "repeat": rep + 1,
+                "positive": int(y_s2.sum()),
+                "negative": int(len(y_s2) - y_s2.sum()),
+                "within_fold_pairs": int(n_pairs),
+                "age_sex": round(aucs_r["age_sex"], 9),
+                "inputs": round(aucs_r["age_sex_inputs"], 9),
+                "flow": round(aucs_r["age_sex_flow"], 9),
+                "inputs_flow": round(aucs_r["age_sex_inputs_flow"], 9),
+                "delta_vs_inputs": round(aucs_r["age_sex_inputs_flow"] - aucs_r["age_sex_inputs"], 9),
+            })
+
+    # =========================================================================
     # Part 2 : Device-Only Negative Control (PhysioNet autonomic-aging-cardiovascular)
-    # 15 healthy Age_group=2 Males Device=0 vs 15 Device=1 (1000 Hz)
+    # ERRATUM v2.23.1: PhysioNet documents Sex == 0 as MEN and Sex == 1 as WOMEN!
+    # We preserve the original Sex==1 (women) selection explicitly relabeled, AND add Sex==0 (men).
+    # First 15 eligible per device is NOT strict individual 1:1 matching.
     # =========================================================================
     sums_aa = _parse_sha256sums(_fetch_bytes(f"{AA_BASE}/SHA256SUMS.txt", CACHE / "aa" / "SHA256SUMS.txt").decode("utf-8"))
     sub_txt = _fetch_bytes(f"{AA_BASE}/subject-info.csv", CACHE / "aa" / "subject-info.csv", sums_aa.get("subject-info.csv")).decode("utf-8")
     import io
     df_aa_meta = pd.read_csv(io.StringIO(sub_txt))
-    pool = df_aa_meta[(df_aa_meta["Age_group"] == 2) & (df_aa_meta["Sex"] == 1) & (df_aa_meta["Length"] == 15) & (df_aa_meta["BMI"].between(21, 27))]
-    sel_0 = [f"{int(x):04d}" for x in pool[pool["Device"] == 0]["ID"].head(15)]
-    sel_1 = [f"{int(x):04d}" for x in pool[pool["Device"] == 1]["ID"].head(15)]
 
-    aa_rows = []
-    for dev_lbl, id_list in [(0, sel_0), (1, sel_1)]:
-        for sid in id_list:
-            hea = _fetch_bytes(f"{AA_BASE}/{sid}.hea", CACHE / "aa" / f"{sid}.hea", sums_aa[f"{sid}.hea"]).decode("utf-8", errors="replace")
-            dat = _fetch_bytes(f"{AA_BASE}/{sid}.dat", CACHE / "aa" / f"{sid}.dat", sums_aa[f"{sid}.dat"])
-            h0 = hea.splitlines()[0].split()
-            n_sig = int(h0[1])
-            fs_aa = float(h0[2])
-            # Decode ECG channel 0 (int16 interleaved)
-            arr = np.frombuffer(dat, dtype=np.int16).reshape(-1, n_sig)[:, 0].astype(float)
-            rr_raw = detect_rpeaks_1000hz(arr, fs=fs_aa)
-            rr = rr_raw[(rr_raw >= 0.35) & (rr_raw <= 1.80)]
-            if len(rr) < 200:
-                continue
-            u_aa = multiscale_u(rr, ALL_SCALES)
-            aa_rows.append({
-                "patient": sid,
-                "device": dev_lbl,
-                "n_beats": int(len(rr)),
-                "rr_mean": float(np.mean(rr)),
-                "rr_cv": float(np.std(rr) / (np.mean(rr) + 1e-12)),
-                "mono_C1": float(mono.c1_confinement(rr)["moins_log_ratio_ecart_type"]),
-                "mono_C2_Higuchi": float(mono.higuchi_fd(rr)),
-                "mono_C4_lag1": float(mono.c4_ralentissement(rr)["lag1"]),
-                "mono_C6_SampleEn": float(mono.sample_entropy(rr)),
-                "flow_u16": u_aa[16],
-                "flow_u32": u_aa[32],
-                "flow_u64": u_aa[64],
-            })
-
-    df_aa = pd.DataFrame(aa_rows)
-    y_dev = df_aa["device"].to_numpy(int)
-    g_dev = df_aa["patient"].to_numpy()
     dev_ctrl_rows = []
-    for cname, cols in [
-        ("Linear_RR_Base", ["rr_mean", "rr_cv", "mono_C4_lag1"]),
-        ("Monolithe_Canonical", ["mono_C1", "mono_C2_Higuchi", "mono_C4_lag1", "mono_C6_SampleEn"]),
-        ("TLog_Flow_Multiscale", ["flow_u16", "flow_u32", "flow_u64", "mono_C2_Higuchi"]),
+    aa_files_count = 0
+    for sex_code, sex_label, origin_note in [
+        (1, "women", "Original v2.23.0 selection (mislabeled as males in v2.23.0; PhysioNet Sex==1 is women)"),
+        (0, "men", "Erratum v2.23.1 recalculation (PhysioNet Sex==0 is men)"),
     ]:
-        X_c = df_aa[cols].to_numpy(float)
-        auc_v, _ = lopo_cv_auc(X_c, y_dev, g_dev, l2=1.0)
-        auc_pair = leave_pair_out_auc(X_c, y_dev, l2=1.0)
-        dev_ctrl_rows.append({
-            "feature_set": cname,
-            "n_device0": int((y_dev == 0).sum()),
-            "n_device1": int((y_dev == 1).sum()),
-            "lopo_auc_device_only": round(float(auc_v), 4),
-            "leave_pair_out_auc_unbiased": round(float(auc_pair), 4),
-            "verdict": "PASS_NO_DEVICE_BIAS" if auc_pair <= 0.70 else "FLAG_HARDWARE_SENSITIVE",
-            "note_loo": "LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)" if auc_v < 0.35 else "",
-        })
+        pool = df_aa_meta[
+            (df_aa_meta["Age_group"] == 2)
+            & (df_aa_meta["Sex"] == sex_code)
+            & (df_aa_meta["Length"] == 15)
+            & (df_aa_meta["BMI"].between(21, 27))
+        ]
+        elig0 = [f"{int(x):04d}" for x in pool[pool["Device"] == 0]["ID"]]
+        elig1 = [f"{int(x):04d}" for x in pool[pool["Device"] == 1]["ID"]]
+        sel_0 = elig0[:15]
+        sel_1 = elig1[:15]
+        aa_rows = []
+        for dev_lbl, id_list in [(0, sel_0), (1, sel_1)]:
+            for sid in id_list:
+                hea = _fetch_bytes(f"{AA_BASE}/{sid}.hea", CACHE / "aa" / f"{sid}.hea", sums_aa[f"{sid}.hea"]).decode("utf-8", errors="replace")
+                dat = _fetch_bytes(f"{AA_BASE}/{sid}.dat", CACHE / "aa" / f"{sid}.dat", sums_aa[f"{sid}.dat"])
+                aa_files_count += 2
+                h0 = hea.splitlines()[0].split()
+                n_sig = int(h0[1])
+                fs_aa = float(h0[2])
+                arr = np.frombuffer(dat, dtype=np.int16).reshape(-1, n_sig)[:, 0].astype(float)
+                rr_raw = detect_rpeaks_1000hz(arr, fs=fs_aa)
+                rr = rr_raw[(rr_raw >= 0.35) & (rr_raw <= 1.80)]
+                if len(rr) < 200:
+                    raise RuntimeError(f"Short RR series for AA subject {sid}")
+                u_aa = multiscale_u(rr, ALL_SCALES)
+                bmi_val = float(pool.loc[pool["ID"] == int(sid), "BMI"].iloc[0])
+                aa_rows.append({
+                    "patient": sid,
+                    "device": dev_lbl,
+                    "bmi": bmi_val,
+                    "n_beats": int(len(rr)),
+                    "rr_mean": float(np.mean(rr)),
+                    "rr_cv": float(np.std(rr) / (np.mean(rr) + 1e-12)),
+                    "mono_C1": float(mono.c1_confinement(rr)["moins_log_ratio_ecart_type"]),
+                    "mono_C2_Higuchi": float(mono.higuchi_fd(rr)),
+                    "mono_C4_lag1": float(mono.c4_ralentissement(rr)["lag1"]),
+                    "mono_C6_SampleEn": float(mono.sample_entropy(rr)),
+                    "flow_u16": u_aa[16],
+                    "flow_u32": u_aa[32],
+                    "flow_u64": u_aa[64],
+                })
+        df_aa = pd.DataFrame(aa_rows)
+        y_dev = df_aa["device"].to_numpy(int)
+        g_dev = df_aa["patient"].to_numpy()
+        bmi0 = float(df_aa.loc[df_aa["device"] == 0, "bmi"].mean())
+        bmi1 = float(df_aa.loc[df_aa["device"] == 1, "bmi"].mean())
+        for cname, cols in [
+            ("Linear_RR_Base", ["rr_mean", "rr_cv", "mono_C4_lag1"]),
+            ("Monolithe_Canonical", ["mono_C1", "mono_C2_Higuchi", "mono_C4_lag1", "mono_C6_SampleEn"]),
+            ("TLog_Flow_Multiscale", ["flow_u16", "flow_u32", "flow_u64", "mono_C2_Higuchi"]),
+        ]:
+            X_c = df_aa[cols].to_numpy(float)
+            auc_v, _ = lopo_cv_auc(X_c, y_dev, g_dev, l2=1.0)
+            auc_pair = leave_pair_out_auc(X_c, y_dev, l2=1.0)
+            above = bool(auc_pair > 0.70)
+            dev_ctrl_rows.append({
+                "sex_code": sex_code,
+                "sex_label": sex_label,
+                "origin": origin_note,
+                "feature_set": cname,
+                "eligible_device0": int(len(elig0)),
+                "eligible_device1": int(len(elig1)),
+                "n_device0": int((y_dev == 0).sum()),
+                "n_device1": int((y_dev == 1).sum()),
+                "bmi_mean_device0": round(bmi0, 4),
+                "bmi_mean_device1": round(bmi1, 4),
+                "lopo_auc_device_only": round(float(auc_v), 4),
+                "leave_pair_out_auc_unbiased": round(float(auc_pair), 4),
+                "above_cutoff_0_70": above,
+                "verdict": "FLAG_ABOVE_0_70_CUTOFF" if above else "BELOW_0_70_CUTOFF_NOT_EXCLUDED",
+                "note_loo": "LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)" if auc_v < 0.35 else "",
+            })
 
     pd.DataFrame(forecast_rows).to_csv(OUT_DIR / "stageB2_tlog_flow_ltstdb_forecasts.csv", index=False, lineterminator="\n")
     pd.DataFrame(dev_ctrl_rows).to_csv(OUT_DIR / "stageB2_device_negative_control_autonomic_aging.csv", index=False, lineterminator="\n")
+    pd.DataFrame(ischemia_holdout_rows).to_csv(OUT_DIR / "stageB2_ltstdb_ischemia_holdout_status.csv", index=False, lineterminator="\n")
+    pd.DataFrame(ischemia_internal_rows).to_csv(OUT_DIR / "stageB2_ltstdb_ischemia_internal_s2_exploratory.csv", index=False, lineterminator="\n")
 
     summary = {
-        "study": "Stage B2 Preregistered — Direct Out-of-Sample Test of T_log Differential Flow & Device Control",
+        "study": "Stage B2 v2.23.1 Erratum — T_log Differential Flow, Ischemia Endpoint & Both-Sex Device Control",
+        "protocol_status": "Dated protocol (2026-12-31); public Git history commits protocol and initial results together (3d9bbe5), so independent prior locking timestamp is not established from Git alone.",
         "ltstdb_flow": {
+            "configuration_description": "s2 = 2-lead ECG acquisition configuration (n=60 eligible); s3 = 3-lead ECG acquisition configuration (n=14 eligible). Not an independently documented geographic holdout.",
             "unique_patients_checked": len(uniq_recs),
             "eligible_patients_total": int(len(df_lt)),
             "eligible_s2_dev": int(len(df_s2)),
-            "eligible_s3_heldout_site": int(len(df_s3)),
+            "eligible_s3_heldout_config": int(len(df_s3)),
             "exclusions": exclusions,
-            "fitted_flow_params_s2_T0": params_t0,
-            "fitted_flow_params_s2_T1": params_t1,
+            "fitted_flow_params_s2_T0_frozen": params_t0,
+            "fitted_flow_params_s2_T1_refitted": params_t1,
             "forecast_comparisons": forecast_rows,
         },
+        "ltstdb_ischemia_whole_record": {
+            "epistemic_note": "Whole-record labels overlap T0; s3 has 14/14 positive cases for definitions A, B, and C, so holdout AUC is mathematically undefined (never substituted with 0.5). Internal s2 repeated 5-fold CV is exploratory only.",
+            "holdout_status": ischemia_holdout_rows,
+            "internal_s2_exploratory_summary": {
+                def_l: {
+                    k: round(float(np.mean([r[k] for r in ischemia_internal_rows if r["definition"] == def_l])), 5)
+                    for k in ("age_sex", "inputs", "flow", "inputs_flow", "delta_vs_inputs")
+                }
+                for def_l in ("A", "B", "C")
+            },
+        },
         "device_only_negative_control_autonomic_aging": {
-            "n_matched": int(len(df_aa)),
+            "sex_coding_source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/ (0=men, 1=women)",
+            "matching_note": "First 15 eligible individuals per device within Age_group=2, Length=15 min, BMI [21, 27]; NOT strict individual 1:1 matching. Below 0.70 does NOT exclude hardware bias.",
+            "n_per_sex_stratum": 30,
             "results": dev_ctrl_rows,
         },
         "sources_sha256_verified": {
-            "ltstdb_files_verified": int(len(uniq_recs) * 2),
-            "autonomic_aging_files_verified": int(len(df_aa) * 2),
+            "ltstdb_files_verified": int(len(uniq_recs) * 3),
+            "autonomic_aging_files_verified": int(aa_files_count),
         },
     }
     (OUT_DIR / "stageB2_flow_and_device_summary.json").write_bytes((json.dumps(summary, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))

@@ -1,0 +1,84 @@
+{
+  "version_note": "Reconciliation between historical immutable releases v2.22.0 (10e9d60) and v2.23.0 (ed74c31), explaining the 2 C8 cell shifts after v2.23.0 IAAFT/ULP stabilization.",
+  "v2_22_0_archive_sha256": "dca0aa40ce5155a2d382fd690151ba61893b0b6375609504d9f9822529dd3941",
+  "v2_23_0_archive_sha256": "247f07e881e6909757ffaf6a4ac4d2df4ccca6fd14d7a2513be04105c6880250",
+  "v2_23_0_commit": "ed74c31a7149c83b6677503e9a6a28a2f3a65add",
+  "v2_22_0_vs_v2_23_0_column_diff_counts": {
+    "A5b": {
+      "mean": 0,
+      "cv": 0,
+      "lag1": 0,
+      "spectral_entropy": 0,
+      "cusum_max": 0,
+      "dM_C7_cond": 0,
+      "dM_C8_cond": 1
+    },
+    "A5c": {
+      "mean": 0,
+      "cv": 0,
+      "lag1": 0,
+      "spectral_entropy": 0,
+      "cusum_max": 0,
+      "dM_C7_cond": 0,
+      "dM_C8_cond": 1
+    },
+    "A5d": {
+      "mean": 0,
+      "cv": 0,
+      "lag1": 0,
+      "spectral_entropy": 0,
+      "cusum_max": 0,
+      "dM_C7_cond": 0,
+      "dM_C8_cond": 0
+    }
+  },
+  "historical_audit_v2_22_vs_v2_23_effects": {
+    "gait_Lin_C78_AUC_v2_22": 0.8854166666666666,
+    "gait_Lin_C78_AUC_v2_23": 0.88671875,
+    "gait_Lin_C78_AUC_with_v2_22_C78_restored": 0.8854166666666666,
+    "cardiac_transfer_3to1_C78_AUC_v2_22": 0.32630906768837803,
+    "cardiac_transfer_3to1_C78_AUC_v2_23": 0.3269476372924649,
+    "cardiac_transfer_3to1_C78_AUC_with_v2_22_C78_restored": 0.32630906768837803,
+    "cause": "v2.23.0 stabilized iaaft_surrogate zero-mode phase and _rank_normal_z ULP tie handling (1e-11), shifting 1 dM_C8_cond cell in A5b and 1 in A5c.",
+    "counter_audit_prior_reproduction": "15/17 historical audit outputs byte-identical; 2/17 shifted strictly due to those 2 C8 cells.",
+    "counter_audit_versions_ref_summary": {
+      "b": {
+        "mean": 0,
+        "cv": 0,
+        "lag1": 0,
+        "spectral_entropy": 0,
+        "cusum_max": 0,
+        "dM_C7_cond": 0,
+        "dM_C8_cond": 1
+      },
+      "c": {
+        "mean": 0,
+        "cv": 0,
+        "lag1": 0,
+        "spectral_entropy": 0,
+        "cusum_max": 0,
+        "dM_C7_cond": 0,
+        "dM_C8_cond": 1
+      },
+      "d": {
+        "mean": 0,
+        "cv": 0,
+        "lag1": 0,
+        "spectral_entropy": 0,
+        "cusum_max": 0,
+        "dM_C7_cond": 0,
+        "dM_C8_cond": 0
+      }
+    }
+  },
+  "v2_23_0_original_study_b_results_sha256": {
+    "study_b/results/stageB1_emtab6134_4centers_heterogeneity.csv": "4069f3d20111fdbf048a98855a471aa1f9e7d898fc5441b33ddce4b5f5c24e5f",
+    "study_b/results/stageB1_emtab6134_consort_flow.csv": "f1869dd39875835e4bdf893f731a6f542a44fbea27cc3c762dbd52e53b1c24d3",
+    "study_b/results/stageB1_emtab6134_cox_models.csv": "618c8815812f6a70df2391ba5c0569482a3cb676875dab3b965901292d30a125",
+    "study_b/results/stageB1_emtab6134_frozen_belgium_transfer.csv": "d94a69d47103b61d7e277161a2ce20f72d06f82bcc57862c47f4fe6c7d031d22",
+    "study_b/results/stageB1_emtab6134_summary.json": "6ef1c677314b2a9fb7f4894135c1b2e8084078b52755f986232235ccc58da641",
+    "study_b/results/stageB2_device_negative_control_autonomic_aging.csv": "a35b3e0af8071f170d536ac7ac461db58949157f427dad852e40f9102b7d1157",
+    "study_b/results/stageB2_flow_and_device_summary.json": "2f9f59ae8ec4104b58f811f0776a5f0c420c89bbc4ab044fb3fc929aea0b7511",
+    "study_b/results/stageB2_tlog_flow_ltstdb_forecasts.csv": "e40cbc3603f071d46c3bbf3489bfb3b8510c11a1c1c804dbc553c032b708c833"
+  }
+}

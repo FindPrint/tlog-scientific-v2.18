@@ -1,4 +1,4 @@
-name: CI Reproducible Pipeline (v2.23.0)
+name: CI Reproducible Pipeline (v2.23.1)
 
 on:
   push:
@@ -7,8 +7,15 @@ on:
     branches: [ main ]
 
 jobs:
-  reproduce-test-and-verify:
-    runs-on: ubuntu-latest
+  main-pipeline-and-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,22 +29,89 @@ jobs:
       - name: Install dependencies in isolated venv & log exact versions
         run: |
           python -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip
-          .venv/bin/pip install -r requirements.txt
-          .venv/bin/python -c "import sys, platform, numpy, pandas, scipy, pytest; print(platform.platform(), 'Python', sys.version.split()[0], 'numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'pytest', pytest.__version__)"
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" -m pip install --upgrade pip
+          "$PY" -m pip install -r requirements.txt
+          "$PY" -c "import sys, platform, numpy, pandas, scipy, pytest; print(platform.platform(), 'Python', sys.version.split()[0], 'numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__, 'pytest', pytest.__version__)"
 
       - name: Verify upstream SHA256SUMS.txt strictly before replay
         run: sha256sum -c SHA256SUMS.txt
 
       - name: Empty results/ and run full deterministic pipeline from scratch
         run: |
-          mkdir -p /tmp/ref_results
-          cp -r results/* /tmp/ref_results/
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          mkdir -p "$RUNNER_TEMP/ref_results"
+          cp -r results/* "$RUNNER_TEMP/ref_results/"
           rm -rf results/*
-          .venv/bin/python reproduce.py
+          "$PY" reproduce.py
 
-      - name: Run pytest verbose suite (Stage A + Stage B contracts)
-        run: .venv/bin/pytest -v
+      - name: Run pytest verbose suite (Stage A + Audit + B1/B2 Erratum)
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" -m pytest -v
 
-      - name: Verify 26-file empty-dir contract, zero path leaks, byte score, and numeric parity
-        run: .venv/bin/python scripts/verify_ci_contract.py --ref-dir /tmp/ref_results
+      - name: Verify 26-file contract, zero path leaks, byte score, exact ints/cats, and raw max_rel
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" scripts/verify_ci_contract.py --manifest RESULTS_SHA256SUMS_v2.23.0.txt --target-dir results --ref-dir "$RUNNER_TEMP/ref_results" --label "MainResults"
+
+  stage-b-clean-recompute:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies in isolated venv & log exact versions
+        run: |
+          python -m venv .venv
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" -m pip install --upgrade pip
+          "$PY" -m pip install -r requirements.txt
+          "$PY" -c "import sys, platform, numpy, pandas, scipy; print(platform.platform(), 'Python', sys.version.split()[0], 'numpy', numpy.__version__, 'pandas', pandas.__version__, 'scipy', scipy.__version__)"
+
+      - name: Cache verified public Stage B inputs (never committed to Git)
+        uses: actions/cache@v4
+        with:
+          path: inputs_stage_b
+          key: stage-b-inputs-${{ hashFiles('study_b/fetch_stage_b_sources.py') }}
+
+      - name: Fetch and SHA-256 verify all Stage B public sources (EBI/NCBI/PhysioNet)
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" study_b/fetch_stage_b_sources.py
+
+      - name: Empty study_b/results/ and recompute B1 + B2 from scratch
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          mkdir -p "$RUNNER_TEMP/ref_stage_b"
+          cp -r study_b/results/* "$RUNNER_TEMP/ref_stage_b/"
+          rm -rf study_b/results/*
+          "$PY" study_b/run_stage_b1_pancreas_emtab6134.py
+          "$PY" study_b/run_stage_b2_tlog_flow_ltstdb.py
+
+      - name: Verify 12-file Stage B contract, exact ints/cats, byte score, and raw max_rel
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" scripts/verify_ci_contract.py --manifest STAGE_B_SHA256SUMS_v2.23.1.txt --target-dir study_b/results --ref-dir "$RUNNER_TEMP/ref_stage_b" --label "StageB"

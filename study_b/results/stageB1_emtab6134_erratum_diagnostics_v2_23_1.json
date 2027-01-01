@@ -1,0 +1,25 @@
+{
+  "version": "2.23.1-erratum",
+  "equal_profile_tie_diagnostic_belgium_M0": {
+    "n_belgium": 79,
+    "distinct_covariate_profiles": 21,
+    "unique_lp_matrix_unpatched": 22,
+    "unique_lp_grouped_patched": 21,
+    "comparable_pairs": 2481,
+    "exact_covariate_ties": 146,
+    "broken_ties_matrix_unpatched": 7,
+    "broken_ties_grouped_patched": 0,
+    "max_gap_same_profile_matrix": 1.3877787807814457e-17,
+    "harrell_c_matrix_unpatched": 0.6604191858121725,
+    "harrell_c_grouped_patched": 0.6618299072954453
+  },
+  "belgium_12m_counts": {
+    "n_eval": 79,
+    "events_total": 57,
+    "died_by_12m": 19,
+    "censored_by_12m": 4
+  },
+  "dfs_scope_clarification": "DFS (n=284, events=211) was analyzed on all 4 centers pooled; no held-out external Belgium DFS validation is published.",
+  "rotation_note": "Exploratory sensitivity check: leaving each center out in turn produces overlapping training sets across the 4 folds.",
+  "interpretation_v2_23_1": "Additional prognostic/predictive utility of INHBA beyond clinical covariates and the COL1A1/POSTN stroma proxy remains NOT demonstrated under the conditions studied; modest effects remain compatible with ΔBrier_12m CI95 [-0.01209, +0.00420]."
+}

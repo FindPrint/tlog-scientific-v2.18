@@ -1,29 +1,31 @@
 {
-  "study": "Stage B2 Preregistered — Direct Out-of-Sample Test of T_log Differential Flow & Device Control",
+  "study": "Stage B2 v2.23.1 Erratum — T_log Differential Flow, Ischemia Endpoint & Both-Sex Device Control",
+  "protocol_status": "Dated protocol (2026-12-31); public Git history commits protocol and initial results together (3d9bbe5), so independent prior locking timestamp is not established from Git alone.",
   "ltstdb_flow": {
+    "configuration_description": "s2 = 2-lead ECG acquisition configuration (n=60 eligible); s3 = 3-lead ECG acquisition configuration (n=14 eligible). Not an independently documented geographic holdout.",
     "unique_patients_checked": 80,
     "eligible_patients_total": 74,
     "eligible_s2_dev": 60,
-    "eligible_s3_heldout_site": 14,
+    "eligible_s3_heldout_config": 14,
     "exclusions": {
       "missing_age_sex": 5,
       "short_T0": 1,
       "short_T1": 0,
       "nan_scale": 0
     },
-    "fitted_flow_params_s2_T0": {
+    "fitted_flow_params_s2_T0_frozen": {
       "s": 0.5509911923806668,
       "R": 2.4999999999999996,
       "a": 0.8549654018728906
     },
-    "fitted_flow_params_s2_T1": {
+    "fitted_flow_params_s2_T1_refitted": {
       "s": 1.668456706105609,
       "R": 2.49999999999997,
       "a": 2.6741815413246943
     },
     "forecast_comparisons": [
       {
-        "evaluation": "Site_Holdout_s2_to_s3_SameEpoch_b32_64",
+        "evaluation": "Config_Holdout_s2_to_s3_SameEpoch_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "const",
         "n_patients": 14,
@@ -39,7 +41,7 @@
         "calib_slope_model_a": 1.033
       },
       {
-        "evaluation": "Site_Holdout_s2_to_s3_SameEpoch_b32_64",
+        "evaluation": "Config_Holdout_s2_to_s3_SameEpoch_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "clin",
         "n_patients": 14,
@@ -55,7 +57,7 @@
         "calib_slope_model_a": 1.033
       },
       {
-        "evaluation": "Site_Holdout_s2_to_s3_SameEpoch_b32_64",
+        "evaluation": "Config_Holdout_s2_to_s3_SameEpoch_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "emptrend",
         "n_patients": 14,
@@ -71,7 +73,7 @@
         "calib_slope_model_a": 1.033
       },
       {
-        "evaluation": "Site_Holdout_s2_to_s3_SameEpoch_b32_64",
+        "evaluation": "Config_Holdout_s2_to_s3_SameEpoch_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "shrunktrend",
         "n_patients": 14,
@@ -87,7 +89,55 @@
         "calib_slope_model_a": 1.033
       },
       {
-        "evaluation": "Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "evaluation": "Config_Holdout_s2_to_s3_SameEpoch_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "dev_mean",
+        "n_patients": 14,
+        "rmse_model_a": 0.05677,
+        "rmse_comparator_b": 0.09772,
+        "mae_model_a": 0.04457,
+        "mae_comparator_b": 0.08383,
+        "delta_rmse_a_minus_b": -0.04095,
+        "delta_rmse_ci95": [
+          -0.07466,
+          -0.00828
+        ],
+        "calib_slope_model_a": 1.033
+      },
+      {
+        "evaluation": "Config_Holdout_s2_to_s3_SameEpoch_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "OLS_u16",
+        "n_patients": 14,
+        "rmse_model_a": 0.05677,
+        "rmse_comparator_b": 0.06066,
+        "mae_model_a": 0.04457,
+        "mae_comparator_b": 0.04974,
+        "delta_rmse_a_minus_b": -0.00389,
+        "delta_rmse_ci95": [
+          -0.01278,
+          0.00426
+        ],
+        "calib_slope_model_a": 1.033
+      },
+      {
+        "evaluation": "Config_Holdout_s2_to_s3_SameEpoch_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "OLS_D_u16",
+        "n_patients": 14,
+        "rmse_model_a": 0.05677,
+        "rmse_comparator_b": 0.06156,
+        "mae_model_a": 0.04457,
+        "mae_comparator_b": 0.0504,
+        "delta_rmse_a_minus_b": -0.00479,
+        "delta_rmse_ci95": [
+          -0.01434,
+          0.00391
+        ],
+        "calib_slope_model_a": 1.033
+      },
+      {
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "const",
         "n_patients": 14,
@@ -103,7 +153,7 @@
         "calib_slope_model_a": -0.137
       },
       {
-        "evaluation": "Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "clin",
         "n_patients": 14,
@@ -119,7 +169,7 @@
         "calib_slope_model_a": -0.137
       },
       {
-        "evaluation": "Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "emptrend",
         "n_patients": 14,
@@ -135,7 +185,7 @@
         "calib_slope_model_a": -0.137
       },
       {
-        "evaluation": "Site_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "shrunktrend",
         "n_patients": 14,
@@ -147,6 +197,86 @@
         "delta_rmse_ci95": [
           -0.06209,
           0.00452
+        ],
+        "calib_slope_model_a": -0.137
+      },
+      {
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "dev_mean",
+        "n_patients": 14,
+        "rmse_model_a": 0.12281,
+        "rmse_comparator_b": 0.09757,
+        "mae_model_a": 0.09434,
+        "mae_comparator_b": 0.06861,
+        "delta_rmse_a_minus_b": 0.02524,
+        "delta_rmse_ci95": [
+          -0.00622,
+          0.06248
+        ],
+        "calib_slope_model_a": -0.137
+      },
+      {
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "OLS_u16",
+        "n_patients": 14,
+        "rmse_model_a": 0.12281,
+        "rmse_comparator_b": 0.09905,
+        "mae_model_a": 0.09434,
+        "mae_comparator_b": 0.07927,
+        "delta_rmse_a_minus_b": 0.02376,
+        "delta_rmse_ci95": [
+          0.00605,
+          0.04577
+        ],
+        "calib_slope_model_a": -0.137
+      },
+      {
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "OLS_D_u16",
+        "n_patients": 14,
+        "rmse_model_a": 0.12281,
+        "rmse_comparator_b": 0.11035,
+        "mae_model_a": 0.09434,
+        "mae_comparator_b": 0.08641,
+        "delta_rmse_a_minus_b": 0.01245,
+        "delta_rmse_ci95": [
+          0.00085,
+          0.02544
+        ],
+        "calib_slope_model_a": -0.137
+      },
+      {
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "persistence_same_scale",
+        "n_patients": 14,
+        "rmse_model_a": 0.12281,
+        "rmse_comparator_b": 0.13569,
+        "mae_model_a": 0.09434,
+        "mae_comparator_b": 0.10863,
+        "delta_rmse_a_minus_b": -0.01288,
+        "delta_rmse_ci95": [
+          -0.03348,
+          0.00942
+        ],
+        "calib_slope_model_a": -0.137
+      },
+      {
+        "evaluation": "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "flow_frozen_T0",
+        "n_patients": 14,
+        "rmse_model_a": 0.12281,
+        "rmse_comparator_b": 0.12397,
+        "mae_model_a": 0.09434,
+        "mae_comparator_b": 0.09783,
+        "delta_rmse_a_minus_b": -0.00116,
+        "delta_rmse_ci95": [
+          -0.02302,
+          0.02591
         ],
         "calib_slope_model_a": -0.137
       },
@@ -215,6 +345,54 @@
         "calib_slope_model_a": 0.824
       },
       {
+        "evaluation": "CV5_All_Patients_SameEpoch_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "dev_mean",
+        "n_patients": 74,
+        "rmse_model_a": 0.07099,
+        "rmse_comparator_b": 0.09602,
+        "mae_model_a": 0.05192,
+        "mae_comparator_b": 0.07859,
+        "delta_rmse_a_minus_b": -0.02503,
+        "delta_rmse_ci95": [
+          -0.04069,
+          -0.00931
+        ],
+        "calib_slope_model_a": 0.824
+      },
+      {
+        "evaluation": "CV5_All_Patients_SameEpoch_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "OLS_u16",
+        "n_patients": 74,
+        "rmse_model_a": 0.07099,
+        "rmse_comparator_b": 0.06682,
+        "mae_model_a": 0.05192,
+        "mae_comparator_b": 0.04901,
+        "delta_rmse_a_minus_b": 0.00417,
+        "delta_rmse_ci95": [
+          -0.00366,
+          0.0113
+        ],
+        "calib_slope_model_a": 0.824
+      },
+      {
+        "evaluation": "CV5_All_Patients_SameEpoch_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "OLS_D_u16",
+        "n_patients": 74,
+        "rmse_model_a": 0.07099,
+        "rmse_comparator_b": 0.06948,
+        "mae_model_a": 0.05192,
+        "mae_comparator_b": 0.05122,
+        "delta_rmse_a_minus_b": 0.00152,
+        "delta_rmse_ci95": [
+          -0.00596,
+          0.00761
+        ],
+        "calib_slope_model_a": 0.824
+      },
+      {
         "evaluation": "CV5_All_Patients_FutureT1_4_6h_b32_64",
         "model_a": "tlog_flow",
         "comparator_b": "const",
@@ -277,43 +455,360 @@
           0.00196
         ],
         "calib_slope_model_a": 0.388
+      },
+      {
+        "evaluation": "CV5_All_Patients_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "dev_mean",
+        "n_patients": 74,
+        "rmse_model_a": 0.1268,
+        "rmse_comparator_b": 0.1231,
+        "mae_model_a": 0.10185,
+        "mae_comparator_b": 0.09664,
+        "delta_rmse_a_minus_b": 0.0037,
+        "delta_rmse_ci95": [
+          -0.01268,
+          0.02046
+        ],
+        "calib_slope_model_a": 0.388
+      },
+      {
+        "evaluation": "CV5_All_Patients_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "OLS_u16",
+        "n_patients": 74,
+        "rmse_model_a": 0.1268,
+        "rmse_comparator_b": 0.11982,
+        "mae_model_a": 0.10185,
+        "mae_comparator_b": 0.09793,
+        "delta_rmse_a_minus_b": 0.00699,
+        "delta_rmse_ci95": [
+          -0.00516,
+          0.01834
+        ],
+        "calib_slope_model_a": 0.388
+      },
+      {
+        "evaluation": "CV5_All_Patients_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "OLS_D_u16",
+        "n_patients": 74,
+        "rmse_model_a": 0.1268,
+        "rmse_comparator_b": 0.12283,
+        "mae_model_a": 0.10185,
+        "mae_comparator_b": 0.10043,
+        "delta_rmse_a_minus_b": 0.00398,
+        "delta_rmse_ci95": [
+          -0.00633,
+          0.01321
+        ],
+        "calib_slope_model_a": 0.388
+      },
+      {
+        "evaluation": "CV5_All_Patients_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "persistence_same_scale",
+        "n_patients": 74,
+        "rmse_model_a": 0.1268,
+        "rmse_comparator_b": 0.12589,
+        "mae_model_a": 0.10185,
+        "mae_comparator_b": 0.10042,
+        "delta_rmse_a_minus_b": 0.00092,
+        "delta_rmse_ci95": [
+          -0.01343,
+          0.01539
+        ],
+        "calib_slope_model_a": 0.388
+      },
+      {
+        "evaluation": "CV5_All_Patients_FutureT1_4_6h_b32_64",
+        "model_a": "tlog_flow",
+        "comparator_b": "flow_frozen_T0",
+        "n_patients": 74,
+        "rmse_model_a": 0.1268,
+        "rmse_comparator_b": 0.12706,
+        "mae_model_a": 0.10185,
+        "mae_comparator_b": 0.10166,
+        "delta_rmse_a_minus_b": -0.00026,
+        "delta_rmse_ci95": [
+          -0.00928,
+          0.00914
+        ],
+        "calib_slope_model_a": 0.388
       }
     ]
   },
+  "ltstdb_ischemia_whole_record": {
+    "epistemic_note": "Whole-record labels overlap T0; s3 has 14/14 positive cases for definitions A, B, and C, so holdout AUC is mathematically undefined (never substituted with 0.5). Internal s2 repeated 5-fold CV is exploratory only.",
+    "holdout_status": [
+      {
+        "definition": "A",
+        "model": "age_sex",
+        "train_positive": 43,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "A",
+        "model": "age_sex_inputs",
+        "train_positive": 43,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "A",
+        "model": "age_sex_flow",
+        "train_positive": 43,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "A",
+        "model": "age_sex_inputs_flow",
+        "train_positive": 43,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "B",
+        "model": "age_sex",
+        "train_positive": 42,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "B",
+        "model": "age_sex_inputs",
+        "train_positive": 42,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "B",
+        "model": "age_sex_flow",
+        "train_positive": 42,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "B",
+        "model": "age_sex_inputs_flow",
+        "train_positive": 42,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "C",
+        "model": "age_sex",
+        "train_positive": 40,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "C",
+        "model": "age_sex_inputs",
+        "train_positive": 40,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "C",
+        "model": "age_sex_flow",
+        "train_positive": 40,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      },
+      {
+        "definition": "C",
+        "model": "age_sex_inputs_flow",
+        "train_positive": 40,
+        "train_n": 60,
+        "eval_positive": 14,
+        "eval_negative": 0,
+        "eval_pairs": 0,
+        "status": "not_estimable_single_class",
+        "auc": ""
+      }
+    ],
+    "internal_s2_exploratory_summary": {
+      "A": {
+        "age_sex": 0.78401,
+        "inputs": 0.77823,
+        "flow": 0.78163,
+        "inputs_flow": 0.77687,
+        "delta_vs_inputs": -0.00136
+      },
+      "B": {
+        "age_sex": 0.76645,
+        "inputs": 0.73355,
+        "flow": 0.75263,
+        "inputs_flow": 0.73224,
+        "delta_vs_inputs": -0.00132
+      },
+      "C": {
+        "age_sex": 0.71688,
+        "inputs": 0.65937,
+        "flow": 0.68938,
+        "inputs_flow": 0.65813,
+        "delta_vs_inputs": -0.00125
+      }
+    }
+  },
   "device_only_negative_control_autonomic_aging": {
-    "n_matched": 30,
+    "sex_coding_source": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/ (0=men, 1=women)",
+    "matching_note": "First 15 eligible individuals per device within Age_group=2, Length=15 min, BMI [21, 27]; NOT strict individual 1:1 matching. Below 0.70 does NOT exclude hardware bias.",
+    "n_per_sex_stratum": 30,
     "results": [
       {
+        "sex_code": 1,
+        "sex_label": "women",
+        "origin": "Original v2.23.0 selection (mislabeled as males in v2.23.0; PhysioNet Sex==1 is women)",
         "feature_set": "Linear_RR_Base",
+        "eligible_device0": 16,
+        "eligible_device1": 24,
         "n_device0": 15,
         "n_device1": 15,
+        "bmi_mean_device0": 23.0667,
+        "bmi_mean_device1": 22.5333,
         "lopo_auc_device_only": 0.1911,
         "leave_pair_out_auc_unbiased": 0.3556,
-        "verdict": "PASS_NO_DEVICE_BIAS",
+        "above_cutoff_0_70": false,
+        "verdict": "BELOW_0_70_CUTOFF_NOT_EXCLUDED",
         "note_loo": "LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)"
       },
       {
+        "sex_code": 1,
+        "sex_label": "women",
+        "origin": "Original v2.23.0 selection (mislabeled as males in v2.23.0; PhysioNet Sex==1 is women)",
         "feature_set": "Monolithe_Canonical",
+        "eligible_device0": 16,
+        "eligible_device1": 24,
         "n_device0": 15,
         "n_device1": 15,
+        "bmi_mean_device0": 23.0667,
+        "bmi_mean_device1": 22.5333,
         "lopo_auc_device_only": 0.4756,
         "leave_pair_out_auc_unbiased": 0.5289,
-        "verdict": "PASS_NO_DEVICE_BIAS",
+        "above_cutoff_0_70": false,
+        "verdict": "BELOW_0_70_CUTOFF_NOT_EXCLUDED",
         "note_loo": ""
       },
       {
+        "sex_code": 1,
+        "sex_label": "women",
+        "origin": "Original v2.23.0 selection (mislabeled as males in v2.23.0; PhysioNet Sex==1 is women)",
         "feature_set": "TLog_Flow_Multiscale",
+        "eligible_device0": 16,
+        "eligible_device1": 24,
         "n_device0": 15,
         "n_device1": 15,
+        "bmi_mean_device0": 23.0667,
+        "bmi_mean_device1": 22.5333,
         "lopo_auc_device_only": 0.32,
         "leave_pair_out_auc_unbiased": 0.4489,
-        "verdict": "PASS_NO_DEVICE_BIAS",
+        "above_cutoff_0_70": false,
+        "verdict": "BELOW_0_70_CUTOFF_NOT_EXCLUDED",
+        "note_loo": "LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)"
+      },
+      {
+        "sex_code": 0,
+        "sex_label": "men",
+        "origin": "Erratum v2.23.1 recalculation (PhysioNet Sex==0 is men)",
+        "feature_set": "Linear_RR_Base",
+        "eligible_device0": 16,
+        "eligible_device1": 22,
+        "n_device0": 15,
+        "n_device1": 15,
+        "bmi_mean_device0": 23.0,
+        "bmi_mean_device1": 22.8,
+        "lopo_auc_device_only": 0.5467,
+        "leave_pair_out_auc_unbiased": 0.6267,
+        "above_cutoff_0_70": false,
+        "verdict": "BELOW_0_70_CUTOFF_NOT_EXCLUDED",
+        "note_loo": ""
+      },
+      {
+        "sex_code": 0,
+        "sex_label": "men",
+        "origin": "Erratum v2.23.1 recalculation (PhysioNet Sex==0 is men)",
+        "feature_set": "Monolithe_Canonical",
+        "eligible_device0": 16,
+        "eligible_device1": 22,
+        "n_device0": 15,
+        "n_device1": 15,
+        "bmi_mean_device0": 23.0,
+        "bmi_mean_device1": 22.8,
+        "lopo_auc_device_only": 0.4356,
+        "leave_pair_out_auc_unbiased": 0.5333,
+        "above_cutoff_0_70": false,
+        "verdict": "BELOW_0_70_CUTOFF_NOT_EXCLUDED",
+        "note_loo": ""
+      },
+      {
+        "sex_code": 0,
+        "sex_label": "men",
+        "origin": "Erratum v2.23.1 recalculation (PhysioNet Sex==0 is men)",
+        "feature_set": "TLog_Flow_Multiscale",
+        "eligible_device0": 16,
+        "eligible_device1": 22,
+        "n_device0": 15,
+        "n_device1": 15,
+        "bmi_mean_device0": 23.0,
+        "bmi_mean_device1": 22.8,
+        "lopo_auc_device_only": 0.2978,
+        "leave_pair_out_auc_unbiased": 0.3911,
+        "above_cutoff_0_70": false,
+        "verdict": "BELOW_0_70_CUTOFF_NOT_EXCLUDED",
         "note_loo": "LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)"
       }
     ]
   },
   "sources_sha256_verified": {
-    "ltstdb_files_verified": 160,
-    "autonomic_aging_files_verified": 60
+    "ltstdb_files_verified": 240,
+    "autonomic_aging_files_verified": 120
   }
 }

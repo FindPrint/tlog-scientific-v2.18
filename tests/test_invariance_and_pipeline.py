@@ -396,15 +396,85 @@ class TestOption1NonlinearBenchmarkAndOption2Survival3D(unittest.TestCase):
         cox = {r["model"]: r for r in b1["cox_models"]}
         self.assertEqual(cox["Pool_4centers_M1_Clin_StromaNoINHBA_INHBA"]["n"], 284)
         self.assertGreater(cox["Pool_4centers_M1_Clin_StromaNoINHBA_INHBA"]["r_inhba_vs_stroma_proxy"], 0.70)
+        b1_diag = json.loads((ROOT / "study_b" / "results" / "stageB1_emtab6134_erratum_diagnostics_v2_23_1.json").read_text(encoding="utf-8"))
+        ties = b1_diag["equal_profile_tie_diagnostic_belgium_M0"]
+        self.assertEqual(ties["distinct_covariate_profiles"], 21)
+        self.assertEqual(ties["unique_lp_grouped_patched"], 21)
+        self.assertEqual(ties["broken_ties_grouped_patched"], 0)
+        self.assertEqual(b1_diag["belgium_12m_counts"]["died_by_12m"], 19)
+        self.assertEqual(b1_diag["belgium_12m_counts"]["censored_by_12m"], 4)
+        df_rot = pd.read_csv(ROOT / "study_b" / "results" / "stageB1_emtab6134_4centers_rotation_exploratory.csv")
+        self.assertEqual(len(df_rot), 8)
+        for _, r in df_rot[df_rot["base"] == "M1"].iterrows():
+            self.assertLess(r["Brier_lo"], 0.0)
+            self.assertGreater(r["Brier_hi"], 0.0)
+
         b2 = json.loads((ROOT / "study_b" / "results" / "stageB2_flow_and_device_summary.json").read_text(encoding="utf-8"))
         self.assertEqual(b2["ltstdb_flow"]["eligible_patients_total"], 74)
-        self.assertEqual(b2["device_only_negative_control_autonomic_aging"]["n_matched"], 30)
-        for row in b2["device_only_negative_control_autonomic_aging"]["results"]:
-            self.assertEqual(row["verdict"], "PASS_NO_DEVICE_BIAS")
+        dev_rows = b2["device_only_negative_control_autonomic_aging"]["results"]
+        self.assertEqual(len(dev_rows), 6)
+        self.assertEqual({(r["sex_code"], r["sex_label"]) for r in dev_rows}, {(1, "women"), (0, "men")})
+        for row in dev_rows:
+            self.assertEqual(row["verdict"], "BELOW_0_70_CUTOFF_NOT_EXCLUDED")
+            self.assertFalse(row["above_cutoff_0_70"])
+
+        df_fc = pd.read_csv(ROOT / "study_b" / "results" / "stageB2_tlog_flow_ltstdb_forecasts.csv")
+        self.assertEqual(len(df_fc), 32)
+        ols_d = df_fc[(df_fc["evaluation"] == "Config_Holdout_s2_to_s3_FutureT1_4_6h_b32_64") & (df_fc["comparator_b"] == "OLS_D_u16")].iloc[0]
+        self.assertGreater(ols_d["delta_rmse_a_minus_b"], 0.0)
+        self.assertIn("flow_frozen_T0", set(df_fc["comparator_b"]))
+
+        df_is = pd.read_csv(ROOT / "study_b" / "results" / "stageB2_ltstdb_ischemia_holdout_status.csv")
+        self.assertEqual(len(df_is), 12)
+        self.assertTrue((df_is["status"] == "not_estimable_single_class").all())
+        self.assertTrue((df_is["eval_negative"] == 0).all())
+        self.assertTrue(df_is["auc"].isna().all())
+
+        df_int = pd.read_csv(ROOT / "study_b" / "results" / "stageB2_ltstdb_ischemia_internal_s2_exploratory.csv")
+        self.assertEqual(len(df_int), 30)
+
+    def test_v2231_b1_pred_linear_equal_profiles_and_row_permutation_invariance(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("b1_mod", ROOT / "study_b" / "run_stage_b1_pancreas_emtab6134.py")
+        b1_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(b1_mod)
+        fit = {
+            "terms": ["a", "b", "c"],
+            "means": np.array([0.31, 0.47, 0.19]),
+            "beta": np.array([0.123456789012345, -0.234567890123456, 0.345678901234567]),
+        }
+        df = pd.DataFrame([
+            {"a": 1.0, "b": 0.0, "c": 1.0},
+            {"a": 0.0, "b": 1.0, "c": 0.0},
+            {"a": 1.0, "b": 0.0, "c": 1.0},
+            {"a": 0.0, "b": 1.0, "c": 1.0},
+            {"a": 1.0, "b": 0.0, "c": 1.0},
+        ])
+        lp = b1_mod._pred_linear(fit, df)
+        self.assertEqual(lp[0], lp[2])
+        self.assertEqual(lp[0], lp[4])
+        perm = np.array([4, 1, 0, 3, 2])
+        lp_perm = b1_mod._pred_linear(fit, df.iloc[perm].reset_index(drop=True))
+        np.testing.assert_array_equal(lp_perm, lp[perm])
+
+    def test_v2231_verify_ci_contract_reports_raw_max_rel_and_strict_int(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("vc_mod", ROOT / "scripts" / "verify_ci_contract.py")
+        vc_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(vc_mod)
+        st = {"max_abs": 0.0, "max_rel_raw": 0.0, "max_rel_above_abs_tol": 0.0}
+        vc_mod._compare_values(1e-10, 2e-10, "tiny", 1e-7, 1e-8, st)
+        self.assertAlmostEqual(st["max_abs"], 1e-10, places=20)
+        self.assertAlmostEqual(st["max_rel_raw"], 0.5, places=12)
+        self.assertEqual(st["max_rel_above_abs_tol"], 0.0)
+        with self.assertRaises(AssertionError):
+            vc_mod._compare_values(10, 11, "count", 0.5, 5.0, st)
+        with self.assertRaises(AssertionError):
+            vc_mod._compare_values(True, 1, "flag", 1.0, 1.0, st)
 
     def test_zenodo_metadata_valid_json(self):
         z = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(z["version"], "2.23.0")
+        self.assertEqual(z["version"], "2.23.1")
         self.assertEqual(z["license"], "MIT")
 
     def test_pdb_3d_structural_audit_prmt5_wdr77(self):

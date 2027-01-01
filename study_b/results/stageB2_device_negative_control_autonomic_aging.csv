@@ -1,4 +1,7 @@
-feature_set,n_device0,n_device1,lopo_auc_device_only,leave_pair_out_auc_unbiased,verdict,note_loo
-Linear_RR_Base,15,15,0.1911,0.3556,PASS_NO_DEVICE_BIAS,LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)
-Monolithe_Canonical,15,15,0.4756,0.5289,PASS_NO_DEVICE_BIAS,
-TLog_Flow_Multiscale,15,15,0.32,0.4489,PASS_NO_DEVICE_BIAS,LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)
+sex_code,sex_label,origin,feature_set,eligible_device0,eligible_device1,n_device0,n_device1,bmi_mean_device0,bmi_mean_device1,lopo_auc_device_only,leave_pair_out_auc_unbiased,above_cutoff_0_70,verdict,note_loo
+1,women,Original v2.23.0 selection (mislabeled as males in v2.23.0; PhysioNet Sex==1 is women),Linear_RR_Base,16,24,15,15,23.0667,22.5333,0.1911,0.3556,False,BELOW_0_70_CUTOFF_NOT_EXCLUDED,LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)
+1,women,Original v2.23.0 selection (mislabeled as males in v2.23.0; PhysioNet Sex==1 is women),Monolithe_Canonical,16,24,15,15,23.0667,22.5333,0.4756,0.5289,False,BELOW_0_70_CUTOFF_NOT_EXCLUDED,
+1,women,Original v2.23.0 selection (mislabeled as males in v2.23.0; PhysioNet Sex==1 is women),TLog_Flow_Multiscale,16,24,15,15,23.0667,22.5333,0.32,0.4489,False,BELOW_0_70_CUTOFF_NOT_EXCLUDED,LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)
+0,men,Erratum v2.23.1 recalculation (PhysioNet Sex==0 is men),Linear_RR_Base,16,22,15,15,23.0,22.8,0.5467,0.6267,False,BELOW_0_70_CUTOFF_NOT_EXCLUDED,
+0,men,Erratum v2.23.1 recalculation (PhysioNet Sex==0 is men),Monolithe_Canonical,16,22,15,15,23.0,22.8,0.4356,0.5333,False,BELOW_0_70_CUTOFF_NOT_EXCLUDED,
+0,men,Erratum v2.23.1 recalculation (PhysioNet Sex==0 is men),TLog_Flow_Multiscale,16,22,15,15,23.0,22.8,0.2978,0.3911,False,BELOW_0_70_CUTOFF_NOT_EXCLUDED,LOO < 0.5 sur N=30 équilibré reflète le biais d'anti-corrélation LOO (voir leave_pair_out_auc)

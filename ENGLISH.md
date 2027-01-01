@@ -1,0 +1,37 @@
+# T_log Scientific Pipeline — Corrective Erratum `v2.23.1` (English Overview)
+
+[![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
+![Version](https://img.shields.io/badge/version-2.23.1-blue)
+![Monolithe](https://img.shields.io/badge/Monolithe-2.17.0_intact-green)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+This repository evaluates the **$T_{\log}$ framework**, its intact canonical **Monolithe 2.17.0** (`SHA-256 dab8ea82...`), the **independent `v2.22.0` audit ([`audit_independent/`](audit_independent/README.md))**, and the **Stage B validation studies ([`study_b/`](study_b/))** — now corrected in **`v2.23.1`** following the independent counter-audit of `v2.23.0` (`ed74c31`).
+
+> **Bottom line (No Clinical Cure or Forecasting Superiority Established)**
+> - **Pancreatic cancer (`E-MTAB-6134`, `n = 284` complete / `309`, `177` OS deaths; held-out `Belgium` `n = 79`, `57` OS deaths including `19` by 12 months)**: `INHBA` correlates strongly with the independent `COL1A1/POSTN` stroma proxy (`r = 0.7416`). Additional prognostic/predictive utility beyond clinical covariates and stroma remains **not demonstrated under the conditions studied** (`M1 HR = 0.8629 [0.6814–1.0927], p = 0.2209`; `ΔBrier_12m = −0.00335 [−0.01209, +0.00420]`; exploratory 4-center rotation: `4/4` 95% CIs include `0`).
+> - **$T_{\log}$ differential flow (`PhysioNet ltstdb`, `n = 74` eligible 24 h Holters)**: forecasting `4–6 h` future `u(32, 64)` on the 3-lead `s3` acquisition configuration (`n = 14`), the flow (`RMSE = 0.12281`) performs **`+0.01245 [+0.00085, +0.02544]` (`+11.3%` higher error)** worse than linear OLS on the exact same `(D, u(16))` inputs (`0.11035`), and worse than `(age, sex, u(16))` (`0.09730`). Whole-record ischemia discrimination on `s3` is **`not_estimable_single_class`** (`14/14` positive for definitions A, B, and C).
+> - **Hardware control (`PhysioNet autonomic-aging-cardiovascular`)**: PhysioNet codes **`0 = men`**, **`1 = women`**. The original `v2.23.0` filter (`Sex == 1`) analyzed **30 women** (`pair-out AUC = 0.3556–0.5289`); `v2.23.1` preserves and relabels women and adds **30 men** (`Sex == 0`, `0.3911–0.6267`). All six AUCs are below `0.70`, which **does not fully exclude hardware bias** (first 15 eligible per device is not strict 1:1 matching).
+> - **Immutable historical references**: [`v2.23.0` (`ed74c31`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.23.0), [`v2.22.0` (`10e9d60`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.22.0), and [`theoreme-tlog-archive` (`081cea8`)](https://github.com/FindPrint/theoreme-tlog-archive) remain untouched.
+
+## Quick Navigation
+- **French README**: [`README.md`](README.md)
+- **Bilingual White Paper (`v2.23.1`)**: [`LIVRE_BLANC_TLOG_v2.23.1.md`](LIVRE_BLANC_TLOG_v2.23.1.md)
+- **Full Erratum, Version Reconciliation (`v2.22.0 ↔ v2.23.0 ↔ v2.23.1`) & `v2.24.0` Roadmap**: [`ERRATUM_ET_VERSIONS_v2.23.1.md`](ERRATUM_ET_VERSIONS_v2.23.1.md)
+- **Protocol Status Note (dated protocol vs public preregistration)**: [`study_b/PROTOCOL_STATUS_v2.23.1.md`](study_b/PROTOCOL_STATUS_v2.23.1.md)
+- **Theorem ↔ Monolithe 2.17.0 ↔ Code Mapping**: [`TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md`](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)
+- **Independent `v2.22.0` Audit**: [`audit_independent/README.md`](audit_independent/README.md)
+
+## Full Reproduction (Main + Stage B, No Person-Level Data in Git)
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+sha256sum -c SHA256SUMS.txt
+rm -rf results/* && .venv/bin/python reproduce.py && .venv/bin/pytest -v
+.venv/bin/python scripts/verify_ci_contract.py --manifest RESULTS_SHA256SUMS_v2.23.0.txt --target-dir results --label MainResults
+.venv/bin/python study_b/fetch_stage_b_sources.py
+rm -rf study_b/results/* && .venv/bin/python study_b/run_stage_b1_pancreas_emtab6134.py && .venv/bin/python study_b/run_stage_b2_tlog_flow_ltstdb.py
+.venv/bin/python scripts/verify_ci_contract.py --manifest STAGE_B_SHA256SUMS_v2.23.1.txt --target-dir study_b/results --label StageB
+```
+
+## Key Scientific Attribution & Data Licenses
+BioStudies/ArrayExpress `E-MTAB-6134` (Puleo et al., *Gastroenterology* 2018, PMID `30165049`), NCBI GEO (`GPL13667`, `GSE71989`, `GSE75741`), PhysioNet (`ltstdb v1.0.0`, `autonomic-aging-cardiovascular v1.0.0`, `BIDMC v1.0.0`, `gaitndd v1.0.0`, `chaos-heart-rate`, `chf2db`, `nsr2db`), cBioPortal TCGA/CPTAC, Open Targets/DepMap, ChEMBL, ClinicalTrials.gov (snapshot `2026-12-31`), and RCSB PDB (`9ZL4`, `8VEY`).

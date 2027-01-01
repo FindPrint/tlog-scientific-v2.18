@@ -12,6 +12,17 @@ hétérogénéité inter-centres, DFS et hachages SHA-256 des sources amont) son
 
 from __future__ import annotations
 
+import os
+
+for _env_k, _env_v in (
+    ("OPENBLAS_NUM_THREADS", "1"),
+    ("MKL_NUM_THREADS", "1"),
+    ("OMP_NUM_THREADS", "1"),
+    ("NUMEXPR_NUM_THREADS", "1"),
+    ("PYTHONUTF8", "1"),
+):
+    os.environ[_env_k] = _env_v
+
 import gzip
 import hashlib
 import json
@@ -181,7 +192,11 @@ def cox_efron(d: pd.DataFrame, terms: List[str], time_col: str = "os_months", ev
 
 
 def _pred_linear(fit, df: pd.DataFrame) -> np.ndarray:
-    return (df[fit["terms"]].to_numpy(dtype=float) - fit["means"]) @ fit["beta"]
+    # Keep equal clinical profiles tied, irrespective of BLAS reduction order.
+    X = df[fit["terms"]].to_numpy(dtype=float)
+    profiles, inv = np.unique(X, axis=0, return_inverse=True)
+    values = np.asarray([math.fsum((x - fit["means"]) * fit["beta"]) for x in profiles])
+    return values[inv.ravel()]
 
 
 def _pred_surv(fit, df: pd.DataFrame, horizon: float) -> np.ndarray:
@@ -418,6 +433,88 @@ def main():
     pd.DataFrame(cox_rows).to_csv(OUT_DIR / "stageB1_emtab6134_cox_models.csv", index=False, lineterminator="\n")
     pd.DataFrame(center_rows).to_csv(OUT_DIR / "stageB1_emtab6134_4centers_heterogeneity.csv", index=False, lineterminator="\n")
     pd.DataFrame(transfer_rows).to_csv(OUT_DIR / "stageB1_emtab6134_frozen_belgium_transfer.csv", index=False, lineterminator="\n")
+
+    # 3. Erratum v2.23.1 diagnostics (Belgium 12m counts, tie audit, DFS scope)
+    #    & exploratory 4-center leave-one-center-out rotation (overlapping training sets!)
+    X_belg_m0 = belg[CLIN_TERMS].to_numpy(dtype=float)
+    lp_mat = (X_belg_m0 - fit_m0["means"]) @ fit_m0["beta"]
+    lp_grp = _pred_linear(fit_m0, belg)
+    same_cov = (X_belg_m0[:, None, :] == X_belg_m0[None, :, :]).all(axis=2)
+    valid_pair = (e_ex[:, None] == 1) & (t_ex[:, None] < t_ex[None, :])
+    diff_mat = np.abs(lp_mat[:, None] - lp_mat[None, :])
+    diff_grp = np.abs(lp_grp[:, None] - lp_grp[None, :])
+    w_one = np.ones((1, len(t_ex)))
+
+    rotation_rows = []
+    for held in sorted(elig["center"].unique()):
+        tr_m = elig["center"] != held
+        d_rot = elig.copy()
+        for raw_col, z_col in [("INHBA", "inhba_z"), ("COL1A1", "col1a1_z"), ("POSTN", "postn_z")]:
+            mu = float(d_rot.loc[tr_m, raw_col].mean())
+            sd = float(d_rot.loc[tr_m, raw_col].std(ddof=1)) + 1e-12
+            d_rot[z_col] = (d_rot[raw_col] - mu) / sd
+        d_rot["sp_raw"] = 0.5 * (d_rot["col1a1_z"] + d_rot["postn_z"])
+        d_rot["stroma_col1a1_postn_z"] = (d_rot["sp_raw"] - float(d_rot.loc[tr_m, "sp_raw"].mean())) / (float(d_rot.loc[tr_m, "sp_raw"].std(ddof=1)) + 1e-12)
+        a_rot, b_rot = d_rot.loc[tr_m].copy(), d_rot.loc[~tr_m].copy()
+        t_r = b_rot["os_months"].to_numpy(dtype=float)
+        e_r = b_rot["os_event"].to_numpy(dtype=int)
+        w_r = np.vstack((np.ones(len(t_r)), np.random.default_rng(SEED).multinomial(len(t_r), np.full(len(t_r), 1.0 / len(t_r)), size=N_BOOT)))
+        for bname, cols_r in [("M0", CLIN_TERMS), ("M1", CLIN_TERMS + ["stroma_col1a1_postn_z"])]:
+            f_ref = cox_efron(a_rot, cols_r)
+            f_pls = cox_efron(a_rot, cols_r + ["inhba_z"])
+            lp_0, lp_1 = _pred_linear(f_ref, b_rot), _pred_linear(f_pls, b_rot)
+            s_0, s_1 = _pred_surv(f_ref, b_rot, 12.0), _pred_surv(f_pls, b_rot, 12.0)
+            c_0, c_1 = _harrell(t_r, e_r, w_r, lp_0), _harrell(t_r, e_r, w_r, lp_1)
+            br_0, br_1 = _brier_ipcw(t_r, e_r, w_r, s_0, 12.0), _brier_ipcw(t_r, e_r, w_r, s_1, 12.0)
+            db = br_1 - br_0
+            dc = c_1 - c_0
+            rotation_rows.append({
+                "heldout": held,
+                "base": bname,
+                "n_train": int(len(a_rot)),
+                "n_eval": int(len(b_rot)),
+                "events": int(e_r.sum()),
+                "died_by12": int(((t_r <= 12.0) & (e_r == 1)).sum()),
+                "censored_by12": int(((t_r <= 12.0) & (e_r == 0)).sum()),
+                "Brier_ref": round(float(br_0[0]), 10),
+                "Brier_plus": round(float(br_1[0]), 10),
+                "delta_Brier": round(float(db[0]), 10),
+                "Brier_lo": round(float(np.quantile(db[1:], 0.025)), 10),
+                "Brier_hi": round(float(np.quantile(db[1:], 0.975)), 10),
+                "C_ref": round(float(c_0[0]), 10),
+                "C_plus": round(float(c_1[0]), 10),
+                "delta_C": round(float(dc[0]), 10),
+                "C_lo": round(float(np.quantile(dc[1:], 0.025)), 10),
+                "C_hi": round(float(np.quantile(dc[1:], 0.975)), 10),
+            })
+    pd.DataFrame(rotation_rows).to_csv(OUT_DIR / "stageB1_emtab6134_4centers_rotation_exploratory.csv", index=False, lineterminator="\n")
+
+    erratum_diag = {
+        "version": "2.23.1-erratum",
+        "equal_profile_tie_diagnostic_belgium_M0": {
+            "n_belgium": int(len(belg)),
+            "distinct_covariate_profiles": int(len(np.unique(X_belg_m0, axis=0))),
+            "unique_lp_matrix_unpatched": int(len(np.unique(lp_mat))),
+            "unique_lp_grouped_patched": int(len(np.unique(lp_grp))),
+            "comparable_pairs": int(valid_pair.sum()),
+            "exact_covariate_ties": int((valid_pair & same_cov).sum()),
+            "broken_ties_matrix_unpatched": int((valid_pair & same_cov & (diff_mat > 0)).sum()),
+            "broken_ties_grouped_patched": int((valid_pair & same_cov & (diff_grp > 0)).sum()),
+            "max_gap_same_profile_matrix": float(diff_mat[same_cov].max()),
+            "harrell_c_matrix_unpatched": float(_harrell(t_ex, e_ex, w_one, lp_mat)[0]),
+            "harrell_c_grouped_patched": float(_harrell(t_ex, e_ex, w_one, lp_grp)[0]),
+        },
+        "belgium_12m_counts": {
+            "n_eval": int(len(belg)),
+            "events_total": int(e_ex.sum()),
+            "died_by_12m": int(((t_ex <= 12.0) & (e_ex == 1)).sum()),
+            "censored_by_12m": int(((t_ex <= 12.0) & (e_ex == 0)).sum()),
+        },
+        "dfs_scope_clarification": "DFS (n=284, events=211) was analyzed on all 4 centers pooled; no held-out external Belgium DFS validation is published.",
+        "rotation_note": "Exploratory sensitivity check: leaving each center out in turn produces overlapping training sets across the 4 folds.",
+        "interpretation_v2_23_1": "Additional prognostic/predictive utility of INHBA beyond clinical covariates and the COL1A1/POSTN stroma proxy remains NOT demonstrated under the conditions studied; modest effects remain compatible with ΔBrier_12m CI95 [-0.01209, +0.00420].",
+    }
+    (OUT_DIR / "stageB1_emtab6134_erratum_diagnostics_v2_23_1.json").write_bytes((json.dumps(erratum_diag, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
     summary = {
         "study": "Stage B1 Preregistered — INHBA Specificity in E-MTAB-6134 Multicenter Resected PDAC",

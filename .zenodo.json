@@ -1,14 +1,14 @@
 {
-  "title": "T_log Scientific Pipeline & Audited Revision (v2.23.0): Monolithe 2.17.0, Stage A Independent Audit Reconciliations, & Preregistered Stage B Validation (E-MTAB-6134 N=309 PDAC, PhysioNet ltstdb N=80, Device Control N=30)",
+  "title": "T_log Scientific Pipeline — Corrective Erratum v2.23.1: Monolithe 2.17.0, Equal-Profile Cox Fix (B1), Both-Sex Device Control & Extended Comparators/Ischemia Audit (B2), Version Reconciliation (v2.22–v2.23) & Dual-OS Verification",
   "upload_type": "software",
-  "description": "Bit-reproducible, CI-verified scientific revision (v2.23.0) integrating Monolithe 2.17.0, full Stage A independent audit reconciliations (TCGA+CPTAC histology sensitivity, 4 GEO survival cohorts N=353, acquisition-grid & age/sex confounds, mathematical Theorem 1 continuity & expm1 critical-point fixes, empty-dir CI verification), and two pre-registered untouched external Stage B validations: (B1) INHBA vs COL1A1/POSTN stroma & VAF in 309 resected PDACs (E-MTAB-6134, held-out Belgium center); (B2) direct out-of-sample Bernoulli T_log differential flow forecasting on 24h Holter series (PhysioNet ltstdb, N=80) plus device-only negative control (autonomic-aging-cardiovascular, N=30).",
+  "description": "Bit-reproducible corrective erratum (v2.23.1) preserving v2.23.0 (ed74c31) and v2.22.0 (10e9d60). Resolves all 8 counter-audit priorities: dedicated Stage B SHA-256 manifest and source fetcher; raw max_rel reporting in CI verifier; equal-profile tie fix in E-MTAB-6134 Cox concordance (5/5 B1 exact byte match, exploratory 4-center rotation, 19 Belgian deaths by 12m); PhysioNet autonomic-aging Sex coding fix (0=men, 1=women; both sexes reported, non-strict matching caveat); added LTSTDB comparators (OLS_D_u16, OLS_u16, dev_mean, persistence_same_scale, flow_frozen_T0) and .cnt ischemia audit (14/14 s3 single-class, not estimable + exploratory s2 10x5 CV); v2.22 vs v2.23 C8 version reconciliation; dated-protocol traceability disclosure; bilingual FR/EN reports.",
   "creators": [
     {
       "name": "FindPrint"
     }
   ],
   "license": "MIT",
-  "version": "2.23.0",
+  "version": "2.23.1",
   "keywords": [
     "T_log",
     "nonlinear time series",

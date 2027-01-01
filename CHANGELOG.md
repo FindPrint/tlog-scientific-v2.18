@@ -1,5 +1,19 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.23.1] — 2027-01-01 (Erratum scientifique correctif suite à la contre-expertise de `v2.23.0`)
+### Préservation historique
+- `v2.23.0` (`ed74c31`), `v2.22.0` (`10e9d60`), `theoreme-tlog-archive` (`081cea8`), `Monolithe_2_17_0_Theoreme_Tlog.py` (`dab8ea82...`), `src/` et les 26 sorties principales `results/` restent strictement inchangés.
+
+### Corrigé & ajouté (Priorités 1 à 8 de `TLog_ContreAudit_223`)
+- **P1 — Manifestes & CI double OS (`ubuntu-latest` + `windows-latest`)** : ajout de `STAGE_B_SHA256SUMS_v2.23.1.txt` (`12` sorties `study_b/results/`), `study_b/fetch_stage_b_sources.py` (EBI/NCBI/PhysioNet SHA-256), exécution CI propre depuis dossier vide pour B1 + B2, égalité stricte des entiers/catégories et rapport séparé de `max_rel_raw` vs `max_rel_above_abs_tol` dans `scripts/verify_ci_contract.py`.
+- **P2 — Correctif numérique B1 (`equal_profiles`)** : calcul d'un unique score `math.fsum` par profil clinique distinct dans `_pred_linear` (`0` égalité brisée sur `146` paires exactes ; `C_ref = 0.661830` ; `5/5` sorties B1 centrales identiques à l'octet à `grouped.json`).
+- **P3 — Erreur de codage `Sex` (`autonomic-aging-cardiovascular`)** : PhysioNet code `0 = hommes`, `1 = femmes` ; le groupe `v2.23.0` (`Sex == 1`) est conservé et réétiqueté `women` (`0.3556–0.5289`), le groupe `Sex == 0` `men` est ajouté (`0.3911–0.6267`). Verdict remplacé par `BELOW_0_70_CUTOFF_NOT_EXCLUDED` (non-appariement individuel strict).
+- **P4 — Pancréas (`B1`)** : formulation corrigée (« utilité prédictive additionnelle non démontrée dans les conditions étudiées »), `19` décès belges (`4` censurés) à 12 mois explicités, portée regroupée de la DFS clarifiée, rotation exploratoire des 4 centres ajoutée (`4/4` IC95 % incluant `0`).
+- **P5 — Comparateurs `B2` (`ltstdb`)** : ajout de `dev_mean`, `OLS_u16`, `OLS_D_u16` (`0.11035` vs `tlog_flow 0.12281` à `4–6 h`, `Δ = +0.01245 [+0.00085; +0.02544]`), `persistence_same_scale`, et `flow_frozen_T0` (`0.12397`). `s2`/`s3` qualifiés de configurations à `2` et `3` signaux ECG.
+- **P6 — Critère d'ischémie `.cnt` (`ltstdb`)** : `80` fichiers `.cnt` vérifiés SHA-256 ; `s3` contient `14/14` positifs (`0` négatif) pour A/B/C → `not_estimable_single_class`, AUC vide (jamais `0.5`). CV interne exploratoire `10 × 5-fold` sur `s2` ajoutée.
+- **P7 & P8 — Réconciliation historique & statut du protocole** : `study_b/historical/versions_reconciliation_v2_22_v2_23.json` documente les `2` cellules `dM_C8_cond` modifiées entre `v2.22.0` et `v2.23.0` (`A5b`, `A5c`) ; `study_b/PROTOCOL_STATUS_v2.23.1.md` précise le statut de « protocole daté » (commit `3d9bbe5`).
+- **Bilingue FR/EN** : ajout de `ENGLISH.md`, `LIVRE_BLANC_TLOG_v2.23.1.md`, `ERRATUM_ET_VERSIONS_v2.23.1.md`, et `36` tests automatisés.
+
 ## [2.23.0] — 2026-12-31 (Révision scientifique auditée « Rien Caché » + Étape B préenregistrée sur cohortes vierges)
 ### Étape A — Intégration intégrale de l'audit indépendant (`audit_independent/`)
 - **Préservation historique stricte** : la Release [`v2.22.0`](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.22.0) (`10e9d60`) et `monolithe/Monolithe_2_17_0_Theoreme_Tlog.py` (`SHA-256 dab8ea82...`) restent strictement immuables.

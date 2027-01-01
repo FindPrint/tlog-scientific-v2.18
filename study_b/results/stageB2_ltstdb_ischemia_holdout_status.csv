@@ -1,0 +1,13 @@
+definition,model,train_positive,train_n,eval_positive,eval_negative,eval_pairs,status,auc
+A,age_sex,43,60,14,0,0,not_estimable_single_class,
+A,age_sex_inputs,43,60,14,0,0,not_estimable_single_class,
+A,age_sex_flow,43,60,14,0,0,not_estimable_single_class,
+A,age_sex_inputs_flow,43,60,14,0,0,not_estimable_single_class,
+B,age_sex,42,60,14,0,0,not_estimable_single_class,
+B,age_sex_inputs,42,60,14,0,0,not_estimable_single_class,
+B,age_sex_flow,42,60,14,0,0,not_estimable_single_class,
+B,age_sex_inputs_flow,42,60,14,0,0,not_estimable_single_class,
+C,age_sex,40,60,14,0,0,not_estimable_single_class,
+C,age_sex_inputs,40,60,14,0,0,not_estimable_single_class,
+C,age_sex_flow,40,60,14,0,0,not_estimable_single_class,
+C,age_sex_inputs_flow,40,60,14,0,0,not_estimable_single_class,

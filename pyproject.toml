@@ -1,7 +1,7 @@
 [project]
 name = "tlog-scientific-pipeline"
-version = "2.23.0"
-description = "Audited scientific revision (v2.23.0) of T_log (Monolithe 2.17.0): independent audit reconciliations (TCGA+CPTAC histology sensitivity, 4 GEO survival cohorts N=353, confounds/controls), plus preregistered Stage B validation (E-MTAB-6134 N=309 PDAC, PhysioNet ltstdb N=80 T_log flow, autonomic-aging device control)."
+version = "2.23.1"
+description = "Corrective scientific erratum (v2.23.1) of T_log (Monolithe 2.17.0): preserves v2.23.0 & v2.22.0, fixes B1 equal-profile ties (5/5 parity), corrects autonomic-aging Sex coding (both women & men), adds missing B2 comparators & ischemia .cnt audit, adds Stage B SHA-256 manifest, dual-OS CI, and full FR/EN documentation."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
