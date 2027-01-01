@@ -184,6 +184,7 @@ def main() -> int:
     # 4. Field-by-field numeric parity check against reference (--ref-dir or git HEAD)
     worst_abs = 0.0
     worst_rel = 0.0
+    failures = []
     for rel, _, _ in changed:
         act_path = ROOT / rel
         if args.ref_dir is not None:
@@ -202,9 +203,14 @@ def main() -> int:
             ma, mr = compare_artifact_pair(act_path, ref_bytes, rel_tol=1e-7, abs_tol=1e-8)
             worst_abs = max(worst_abs, ma)
             worst_rel = max(worst_rel, mr)
+            print(f"  PARITY OK ({rel}): max_abs={ma:.3e}, max_rel={mr:.3e}")
         except AssertionError as exc:
-            print(f"FAIL tolerance check: {exc}", file=sys.stderr)
-            return 1
+            failures.append(str(exc))
+            print(f"  PARITY DIFF ({rel}): {exc}")
+
+    if failures:
+        print(f"FAIL tolerance check ({len(failures)} file(s) outside rel<=1e-7, abs<=1e-8).", file=sys.stderr)
+        return 1
 
     print(
         f"Results exhaustive numeric/schema parity (rel<=1e-7, abs<=1e-8) : "
