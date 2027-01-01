@@ -146,13 +146,21 @@ class TestLongitudinalAndLOPO(unittest.TestCase):
         self.assertTrue(0.0 < res["p_C8"] <= 1.0)
 
     def test_iaaft_surrogate_discrete_zero_mode_stable(self):
-        from tlog_longitudinal import iaaft_surrogate
+        from tlog_longitudinal import iaaft_surrogate, _rank_normal_z
         # Discrete 3-level series resembling BIDMC integer HR_1Hz plateaus
         x = np.array(([81.0] * 30 + [82.0] * 30 + [83.0] * 20) * 3, dtype=float)
         s1 = iaaft_surrogate(x, np.random.default_rng(42), n_iter=12)
         s2 = iaaft_surrogate(x, np.random.default_rng(42), n_iter=12)
         np.testing.assert_array_equal(s1, s2)
         np.testing.assert_array_equal(np.sort(s1), np.sort(x))
+
+    def test_rank_normal_z_ulp_tie_invariance(self):
+        from tlog_longitudinal import _rank_normal_z
+        obs = np.array([-0.018471127696608317, 0.9315204184544049])
+        nulls_a = np.array([[-0.018471127696608317, 0.9315204184544049], [0.1, 0.5]])
+        nulls_b = np.array([[-0.018471127696608310, 0.9315204184544055], [0.1, 0.5]])
+        pol = np.array([1.0, 1.0])
+        np.testing.assert_array_equal(_rank_normal_z(obs, nulls_a, pol), _rank_normal_z(obs, nulls_b, pol))
 
 
 class TestCompleteOutputsAndTherapeuticAudit(unittest.TestCase):

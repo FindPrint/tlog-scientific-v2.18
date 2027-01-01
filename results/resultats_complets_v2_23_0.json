@@ -69,10 +69,10 @@
       "HR_1Hz": {
         "n_series": 12,
         "taux_C7_sig_0_05": 0.8333,
-        "taux_C8_sig_0_05": 0.4167,
+        "taux_C8_sig_0_05": 0.3333,
         "taux_non_stat_flag": 0.5833,
         "dM_C7_moy": 3.2183,
-        "dM_C8_moy": 2.8058,
+        "dM_C8_moy": 2.9388,
         "spectral_entropy_moy": 0.5859,
         "cusum_max_moy": 3.1961
       },
@@ -109,10 +109,10 @@
       "RESP_1Hz": {
         "n_series": 12,
         "taux_C7_sig_0_05": 0.6667,
-        "taux_C8_sig_0_05": 0.5833,
+        "taux_C8_sig_0_05": 0.6667,
         "taux_non_stat_flag": 0.6667,
         "dM_C7_moy": 3.1553,
-        "dM_C8_moy": 2.6757,
+        "dM_C8_moy": 2.7372,
         "spectral_entropy_moy": 0.4504,
         "cusum_max_moy": 3.1019
       }
@@ -169,15 +169,15 @@
       "n_patients": 12,
       "n_positifs": 12,
       "n_controles": 12,
-      "auc_lopo_C7_C8_seul": 0.4444,
+      "auc_lopo_C7_C8_seul": 0.3958,
       "auc_lopo_baselines_seules": 0.5764,
       "auc_lopo_combine": 0.6111,
       "delta_auc_combine_minus_base": 0.0347,
       "ci95_delta_auc": [
-        -0.1286,
-        0.1528
+        -0.1042,
+        0.1597
       ],
-      "p_boot_delta_auc": 0.884,
+      "p_boot_delta_auc": 0.888,
       "taux_non_stat_raw": 0.625,
       "taux_non_stat_apres_preblanchiment": 0.2917,
       "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"
@@ -190,15 +190,15 @@
       "n_patients": 12,
       "n_positifs": 12,
       "n_controles": 12,
-      "auc_lopo_C7_C8_seul": 0.7014,
+      "auc_lopo_C7_C8_seul": 0.6944,
       "auc_lopo_baselines_seules": 0.5764,
-      "auc_lopo_combine": 0.6528,
-      "delta_auc_combine_minus_base": 0.0764,
+      "auc_lopo_combine": 0.6597,
+      "delta_auc_combine_minus_base": 0.0833,
       "ci95_delta_auc": [
-        -0.0556,
-        0.2745
+        -0.0486,
+        0.2818
       ],
-      "p_boot_delta_auc": 0.304,
+      "p_boot_delta_auc": 0.3,
       "taux_non_stat_raw": 0.625,
       "taux_non_stat_apres_preblanchiment": 0.2917,
       "verdict": "GAIN_NUMERIQUE_NON_SIGNIFICATIF"

@@ -158,7 +158,12 @@ def _rank_normal_z(obs: np.ndarray, nulls: np.ndarray, pol: np.ndarray) -> np.nd
     m, k = nulls.shape
     z = np.zeros(k, dtype=float)
     for j in range(k):
-        r = float(np.sum(nulls[:, j] < obs[j]) + 0.5 * np.sum(nulls[:, j] == obs[j]))
+        col = nulls[:, j]
+        val = float(obs[j])
+        # Reconnaît les égalités mathématiques à 1e-11 près (bruit ULP FMA/libm sur séries discrètes)
+        eq = np.isclose(col, val, rtol=1e-11, atol=1e-11)
+        lt = (col < val) & (~eq)
+        r = float(np.sum(lt) + 0.5 * np.sum(eq))
         u = float(np.clip((r + 0.5) / (m + 1.0), 1e-4, 1.0 - 1e-4))
         z[j] = pol[j] * stats.norm.ppf(u)
     return z
