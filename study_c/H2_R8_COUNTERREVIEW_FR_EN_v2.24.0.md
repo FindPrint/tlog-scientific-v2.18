@@ -14,7 +14,7 @@ Le recalcul r9 confirme notamment `27,37` minutes pour TLog au pli externe 2 (de
 
 ### 2. Diagnostics des résidualiseurs et des plis
 
-Le résumé JSON expose les ajustements du résidualiseur linéaire et TLog qui alimentent les prédictions externes : quatre ajustements cross-fittés et un ajustement d’évaluation par pli externe. Il conserve le pli, le sous-pli, le nombre de patients et de fenêtres, les paramètres TLog, l’état actif des bornes, le coût et l’optimalité de l’optimiseur, ainsi que la RMSE pondérée d’apprentissage sur `u(32)` et `u(64)`. Cette RMSE est mesurée sur les fenêtres utilisées pour ajuster le résidualiseur; ce n’est pas une erreur hors-échantillon.
+Le résumé JSON expose les ajustements du résidualiseur linéaire et TLog qui alimentent les prédictions externes : quatre ajustements cross-fittés et un ajustement d’évaluation par pli externe. Il conserve le pli, le sous-pli, le nombre de patients et de fenêtres, les paramètres TLog, l’état actif des bornes et la RMSE pondérée d’apprentissage sur `u(32)` et `u(64)`. La RMSE est mesurée sur les fenêtres utilisées pour ajuster le résidualiseur; ce n’est pas une erreur hors-échantillon. Les métriques d’arrêt de l’optimiseur ne sont pas publiées, car elles varient légèrement entre plateformes sans changer les estimations.
 
 Dans les 25 ajustements TLog r9, `R` est à la borne supérieure `2,5` à une tolérance absolue de `10⁻⁸` dans **25/25** cas : les cinq ajustements finaux des plis externes et les vingt ajustements cross-fittés. Cette tolérance explicite rend le drapeau de saturation reproductible entre plateformes. Les valeurs d’apprentissage et les limites de `R` sont des diagnostics, pas une preuve que le paramètre est bien identifié. Le résidualiseur n’a pas été reparamétré dans cette révision; toute nouvelle paramétrisation doit être évaluée dans un protocole distinct, avec validation externe.
 
@@ -66,7 +66,7 @@ The r9 recomputation confirms `27.37` minutes for TLog in outer fold 2 (two dete
 
 ### 2. Residualizer and fold diagnostics
 
-The JSON summary exposes the linear and TLog residualizer fits that feed outer predictions: four cross-fitted fits and one evaluation fit per outer fold. It records the outer and residual fold, patient and window counts, TLog parameters, active bounds, optimizer cost and optimality, and training weighted RMSE for `u(32)` and `u(64)`. This RMSE is computed on the windows used to fit each residualizer; it is not an out-of-sample error.
+The JSON summary exposes the linear and TLog residualizer fits that feed outer predictions: four cross-fitted fits and one evaluation fit per outer fold. It records the outer and residual fold, patient and window counts, TLog parameters, active bounds, and training weighted RMSE for `u(32)` and `u(64)`. The RMSE is computed on the windows used to fit each residualizer; it is not an out-of-sample error. Optimizer stopping metrics are omitted because they vary slightly across platforms without changing the estimates.
 
 In the 25 r9 TLog fits, `R` is at its upper bound of `2.5` within an absolute tolerance of `10⁻⁸` in **25/25** cases: the five final outer-fold fits and twenty cross-fitted fits. This explicit tolerance makes the saturation flag reproducible across platforms. Training values and the active bound are diagnostics, not evidence that the parameter is identified. This revision does not reparameterize the residualizer; any new parameterization should be assessed under a separate protocol with external validation.
 

@@ -598,8 +598,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7757480179990894,
-        "optimizer_optimality": 0.00032262839309903123,
         "outer_fold": 0,
         "parameters_s_R_a": [
           0.9195200953478592,
@@ -619,8 +617,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.6337717757272112,
-        "optimizer_optimality": 0.00037151824195948185,
         "outer_fold": 0,
         "parameters_s_R_a": [
           0.9823710456399012,
@@ -640,8 +636,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7467130181863919,
-        "optimizer_optimality": 8.809449257096263e-06,
         "outer_fold": 0,
         "parameters_s_R_a": [
           0.9808060394239474,
@@ -661,8 +655,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7482965334479345,
-        "optimizer_optimality": 7.423573395620737e-05,
         "outer_fold": 0,
         "parameters_s_R_a": [
           0.9399071530210086,
@@ -682,8 +674,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.9687355835011505,
-        "optimizer_optimality": 6.138812160121207e-05,
         "outer_fold": 0,
         "parameters_s_R_a": [
           0.9552964329576944,
@@ -702,8 +692,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.6770515137980808,
-        "optimizer_optimality": 5.221336815930526e-05,
         "outer_fold": 1,
         "parameters_s_R_a": [
           0.9447201193474777,
@@ -723,8 +711,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.5820614278475519,
-        "optimizer_optimality": 4.67367980668373e-05,
         "outer_fold": 1,
         "parameters_s_R_a": [
           0.9926313631454381,
@@ -744,8 +730,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7551272068077728,
-        "optimizer_optimality": 5.9544097695298985e-05,
         "outer_fold": 1,
         "parameters_s_R_a": [
           0.9781357900040029,
@@ -765,8 +749,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.6893014422399182,
-        "optimizer_optimality": 8.582448916387603e-05,
         "outer_fold": 1,
         "parameters_s_R_a": [
           0.9709001943660363,
@@ -786,8 +768,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.9013846019830507,
-        "optimizer_optimality": 0.00011745634888661606,
         "outer_fold": 1,
         "parameters_s_R_a": [
           0.971643128689538,
@@ -806,8 +786,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7711591697491768,
-        "optimizer_optimality": 8.925392739678948e-05,
         "outer_fold": 2,
         "parameters_s_R_a": [
           0.9719204616491549,
@@ -827,8 +805,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.6992297678076506,
-        "optimizer_optimality": 0.00010950049865053077,
         "outer_fold": 2,
         "parameters_s_R_a": [
           1.0124223646675992,
@@ -848,8 +824,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7545285800614057,
-        "optimizer_optimality": 2.5288271702747336e-05,
         "outer_fold": 2,
         "parameters_s_R_a": [
           1.01363093374685,
@@ -869,8 +843,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7513354404393641,
-        "optimizer_optimality": 0.0001521942682712624,
         "outer_fold": 2,
         "parameters_s_R_a": [
           0.9873355522581687,
@@ -890,8 +862,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.9933459914772118,
-        "optimizer_optimality": 4.8636302349732856e-05,
         "outer_fold": 2,
         "parameters_s_R_a": [
           0.9985272651834152,
@@ -910,8 +880,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7797455907978987,
-        "optimizer_optimality": 4.542392845416212e-05,
         "outer_fold": 3,
         "parameters_s_R_a": [
           0.9327999613876183,
@@ -931,8 +899,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.5093846031944259,
-        "optimizer_optimality": 4.051787913296767e-05,
         "outer_fold": 3,
         "parameters_s_R_a": [
           0.9344026893346922,
@@ -952,8 +918,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.717375309805523,
-        "optimizer_optimality": 0.0001290846200174591,
         "outer_fold": 3,
         "parameters_s_R_a": [
           0.9364320185200391,
@@ -973,8 +937,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.69215975995071,
-        "optimizer_optimality": 0.000132780344011175,
         "outer_fold": 3,
         "parameters_s_R_a": [
           0.9659687340696944,
@@ -994,8 +956,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.9001186384054642,
-        "optimizer_optimality": 4.686365040850361e-05,
         "outer_fold": 3,
         "parameters_s_R_a": [
           0.9443885717614435,
@@ -1014,8 +974,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7476965655141254,
-        "optimizer_optimality": 7.476178632148729e-05,
         "outer_fold": 4,
         "parameters_s_R_a": [
           0.8762462232618179,
@@ -1035,8 +993,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.6780669427200868,
-        "optimizer_optimality": 4.363591422800319e-05,
         "outer_fold": 4,
         "parameters_s_R_a": [
           0.9629407943059762,
@@ -1056,8 +1012,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7895210416946454,
-        "optimizer_optimality": 8.387508546196906e-05,
         "outer_fold": 4,
         "parameters_s_R_a": [
           0.9409218804272796,
@@ -1077,8 +1031,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.7718387705042888,
-        "optimizer_optimality": 6.672102699297235e-05,
         "outer_fold": 4,
         "parameters_s_R_a": [
           0.9388599001012732,
@@ -1098,8 +1050,6 @@
         "R_upper_bound_tolerance": 1e-08,
         "kind": "tlog",
         "model": "tlog",
-        "optimizer_cost": 0.9964276618413872,
-        "optimizer_optimality": 7.107873610162251e-05,
         "outer_fold": 4,
         "parameters_s_R_a": [
           0.9316649409163543,

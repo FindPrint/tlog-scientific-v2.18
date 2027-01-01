@@ -518,7 +518,6 @@ def _fit_residualizer(
             "R_upper_bound_tolerance": TLOG_R_BOUND_TOLERANCE,
             "R_upper_bound_active": bool(abs(TLOG_R_UPPER_BOUND - fit.x[1]) <= TLOG_R_BOUND_TOLERANCE),
             "training_wrmse_u32": float(wrmse[0]), "training_wrmse_u64": float(wrmse[1]),
-            "optimizer_cost": float(fit.cost), "optimizer_optimality": float(fit.optimality),
         })
     return model
 
