@@ -47,9 +47,11 @@ A fixed linear temporal model regresses each path’s anchor on the four measure
 
 Alongside k=s(R−D), fit k=γ−β(D−D̄), where D̄ is the mean measured training D. Set β=s and γ=s(R−D̄). Preserve the exact feasible region:
 
-0.001 ≤ β ≤ 5  
-(1−D̄)β ≤ γ ≤ (2.5−D̄)β  
-0.0001 ≤ a ≤ 20
+$$
+0.001 ≤ β ≤ 5,quad
+(1−D̄)β ≤ γ ≤ (2.5−D̄)β,quad
+0.0001 ≤ a ≤ 20.
+$$
 
 Report parameter agreement, maximum prediction difference, rank and spectral condition number at each fitted solution. This is a change of coordinates and must not silently enlarge the model. Compare conditioning within each coordinate system. No claim is based on condition numbers alone.
 
