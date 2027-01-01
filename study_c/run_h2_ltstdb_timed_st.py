@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Reproduce H2 LTSTDB analysis under v2.24.0 r5 plan, r6 amendment and r8 reporting.
+"""Reproduce H2 LTSTDB analysis under r5/r6/r7 and the r9 r8-counter-review.
 
 Raw PhysioNet inputs are verified and kept under inputs_stage_b (Git-ignored).
 Only aggregate feasibility and model metrics are written under study_c/results.
@@ -29,6 +29,7 @@ import scipy
 import wfdb
 from scipy import optimize
 from scipy.special import expit
+from scipy.stats import rankdata
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "inputs_stage_b" / "physionet_stage_b" / "ltstdb"
@@ -47,6 +48,8 @@ SCALES = (2, 4, 8, 16, 32, 64)
 OUTER_FOLDS = 5
 INNER_FOLDS = 4
 MAX_FALSE_ALERTS_PER_24H = 1.0
+TLOG_R_UPPER_BOUND = 2.5
+TLOG_R_BOUND_TOLERANCE = 1e-8
 START_RE = re.compile(r"^\((rt)?st([0-2])(?:[+-]\d+)?$")
 END_RE = re.compile(r"^(rt)?st([0-2])(?:[+-]\d+)?\)$")
 
@@ -449,7 +452,12 @@ def _patient_weights(frame: pd.DataFrame) -> np.ndarray:
     return 1.0 / counts
 
 
-def _fit_residualizer(frame: pd.DataFrame, kind: str) -> dict[str, Any]:
+def _fit_residualizer(
+    frame: pd.DataFrame,
+    kind: str,
+    diagnostics: list[dict[str, Any]] | None = None,
+    context: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     if frame["patient"].nunique() < 3:
         raise NonEstimableError(f"Too few patients for {kind} residualizer")
     X = frame[["D", "u16"]].to_numpy(float)
@@ -458,7 +466,16 @@ def _fit_residualizer(frame: pd.DataFrame, kind: str) -> dict[str, Any]:
     if kind == "linear":
         design = np.column_stack([np.ones(len(frame)), X])
         beta, *_ = np.linalg.lstsq(design * np.sqrt(sw)[:, None], Y * np.sqrt(sw)[:, None], rcond=None)
-        return {"kind": kind, "beta": beta}
+        model = {"kind": kind, "beta": beta}
+        if diagnostics is not None:
+            residuals = _predict_residual(model, frame)
+            wrmse = np.sqrt(np.sum(sw[:, None] * residuals ** 2, axis=0) / np.sum(sw))
+            diagnostics.append({
+                **(context or {}), "kind": kind,
+                "patients": int(frame["patient"].nunique()), "windows": int(len(frame)),
+                "training_wrmse_u32": float(wrmse[0]), "training_wrmse_u64": float(wrmse[1]),
+            })
+        return model
     if kind != "tlog":
         raise ValueError(kind)
 
@@ -484,12 +501,26 @@ def _fit_residualizer(frame: pd.DataFrame, kind: str) -> dict[str, Any]:
 
     fit = optimize.least_squares(
         residual, x0=np.array([0.8, 1.5, 0.5]),
-        bounds=(np.array([0.001, 1.0, 0.0001]), np.array([5.0, 2.5, 20.0])),
+        bounds=(np.array([0.001, 1.0, 0.0001]), np.array([5.0, TLOG_R_UPPER_BOUND, 20.0])),
         max_nfev=400,
     )
     if not fit.success or not np.all(np.isfinite(fit.x)):
         raise NonEstimableError(f"TLog residualizer failed: {fit.message}")
-    return {"kind": kind, "params": fit.x}
+    model = {"kind": kind, "params": fit.x}
+    if diagnostics is not None:
+        residuals = _predict_residual(model, frame)
+        wrmse = np.sqrt(np.sum(sw[:, None] * residuals ** 2, axis=0) / np.sum(sw))
+        diagnostics.append({
+            **(context or {}), "kind": kind,
+            "patients": int(frame["patient"].nunique()), "windows": int(len(frame)),
+            "parameters_s_R_a": [float(value) for value in fit.x],
+            "R_upper_bound": TLOG_R_UPPER_BOUND,
+            "R_upper_bound_tolerance": TLOG_R_BOUND_TOLERANCE,
+            "R_upper_bound_active": bool(abs(TLOG_R_UPPER_BOUND - fit.x[1]) <= TLOG_R_BOUND_TOLERANCE),
+            "training_wrmse_u32": float(wrmse[0]), "training_wrmse_u64": float(wrmse[1]),
+            "optimizer_cost": float(fit.cost), "optimizer_optimality": float(fit.optimality),
+        })
+    return model
 
 
 def _predict_residual(model: dict[str, Any], frame: pd.DataFrame) -> np.ndarray:
@@ -514,7 +545,12 @@ def _predict_residual(model: dict[str, Any], frame: pd.DataFrame) -> np.ndarray:
     return Y - pred
 
 
-def _crossfit_residuals(frame: pd.DataFrame, kind: str) -> np.ndarray:
+def _crossfit_residuals(
+    frame: pd.DataFrame,
+    kind: str,
+    diagnostics: list[dict[str, Any]] | None = None,
+    context: dict[str, Any] | None = None,
+) -> np.ndarray:
     result = np.full((len(frame), 2), np.nan, dtype=float)
     folds = np.asarray([_fold(str(p), "TLOG-H2-RESID-v1|", INNER_FOLDS) for p in frame["patient"]])
     for fold in range(INNER_FOLDS):
@@ -524,7 +560,8 @@ def _crossfit_residuals(frame: pd.DataFrame, kind: str) -> np.ndarray:
             continue
         if frame.loc[train, "patient"].nunique() < 3:
             raise NonEstimableError(f"Residual cross-fit {kind} has too few training patients")
-        model = _fit_residualizer(frame.loc[train], kind)
+        fit_context = {**(context or {}), "stage": "residual_crossfit", "residual_fold": fold}
+        model = _fit_residualizer(frame.loc[train], kind, diagnostics, fit_context if diagnostics is not None else None)
         result[valid] = _predict_residual(model, frame.loc[valid])
     if not np.all(np.isfinite(result)):
         raise NonEstimableError(f"Missing cross-fitted residuals for {kind}")
@@ -547,12 +584,19 @@ def _base_features(train: pd.DataFrame, evaluate: pd.DataFrame) -> tuple[np.ndar
     return matrix(train), matrix(evaluate)
 
 
-def _design_matrices(train: pd.DataFrame, evaluate: pd.DataFrame, kind: str) -> tuple[np.ndarray, np.ndarray]:
+def _design_matrices(
+    train: pd.DataFrame,
+    evaluate: pd.DataFrame,
+    kind: str,
+    diagnostics: list[dict[str, Any]] | None = None,
+    context: dict[str, Any] | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
     base_train, base_eval = _base_features(train, evaluate)
     if kind == "base":
         return base_train, base_eval
-    train_resid = _crossfit_residuals(train, kind)
-    eval_model = _fit_residualizer(train, kind)
+    train_resid = _crossfit_residuals(train, kind, diagnostics, context)
+    eval_context = {**(context or {}), "stage": "outer_training_fit_for_evaluation"}
+    eval_model = _fit_residualizer(train, kind, diagnostics, eval_context if diagnostics is not None else None)
     eval_resid = _predict_residual(eval_model, evaluate)
     return np.column_stack([base_train, train_resid]), np.column_stack([base_eval, eval_resid])
 
@@ -687,6 +731,28 @@ def _average_precision(y: np.ndarray, score: np.ndarray) -> float:
     return float(np.sum(precision * ys) / positives)
 
 
+def _roc_auc(y: np.ndarray, score: np.ndarray) -> float | None:
+    """Unweighted Mann–Whitney ROC AUC, with average ranks for tied scores."""
+    y = np.asarray(y, dtype=int)
+    score = np.asarray(score, dtype=float)
+    positives = int(y.sum())
+    negatives = int(len(y) - positives)
+    if positives == 0 or negatives == 0:
+        return None
+    ranks = rankdata(score, method="average")
+    return float((np.sum(ranks[y == 1]) - positives * (positives + 1) / 2.0) / (positives * negatives))
+
+
+def _median_lead_minutes(patient_metrics: dict[str, dict[str, Any]]) -> float:
+    leads = [lead for metrics in patient_metrics.values() for lead in metrics["lead_times"]]
+    return float(np.median(leads) / 60.0) if leads else float("nan")
+
+
+def _weighted_window_prevalence(frame: pd.DataFrame) -> float:
+    weights = _patient_weights(frame)
+    return float(np.average(frame["y"].to_numpy(dtype=float), weights=weights))
+
+
 def _bootstrap_primary(
     patient_metrics: dict[str, dict[str, dict[str, Any]]],
     patient_scores: dict[str, dict[str, tuple[np.ndarray, np.ndarray]]] | None = None,
@@ -770,6 +836,7 @@ def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any],
     scored: dict[str, list[pd.DataFrame]] = {m: [] for m in models}
     thresholds_by_fold: dict[str, dict[int, float]] = {m: {} for m in models}
     inner_diagnostics: dict[str, dict[int, dict[str, float]]] = {m: {} for m in models}
+    residualizer_diagnostics: dict[str, list[dict[str, Any]]] = {m: [] for m in models}
 
     for outer in range(OUTER_FOLDS):
         outer_train = frame[frame["outer_fold"] != outer].reset_index(drop=True)
@@ -803,7 +870,11 @@ def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any],
             threshold, diagnostics = _select_threshold(inner_oof, outer_record_map)
             thresholds_by_fold[model][outer] = threshold
             inner_diagnostics[model][outer] = diagnostics
-            Xtr, Xte = _design_matrices(outer_train, outer_test, model)
+            fit_context = {"outer_fold": outer, "model": model}
+            Xtr, Xte = _design_matrices(
+                outer_train, outer_test, model,
+                diagnostics=residualizer_diagnostics[model], context=fit_context,
+            )
             fit = _fit_weighted_logistic(Xtr, outer_train["y"].to_numpy(int), outer_train["patient"].to_numpy(str))
             pred = _predict_logistic(Xte, fit)
             scored_part = outer_test[["patient", "site", "time_s", "y"]].copy()
@@ -837,7 +908,6 @@ def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any],
             detected = sum(x["detected"] for x in pm_site.values())
             fp = sum(x["false_alarms"] for x in pm_site.values())
             hours = sum(x["hours"] for x in pm_site.values())
-            leads = [lead for x in pm_site.values() for lead in x["lead_times"]]
             score_rows.append({
                 "model": model, "configuration": site, "patients": len(ids),
                 "evaluable_events": events, "detected_events": detected,
@@ -845,7 +915,7 @@ def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any],
                 "false_alarms": fp, "eligible_patient_hours": hours,
                 "false_alarms_per_24h": fp / hours * 24.0 if hours else 0.0,
                 "ppv": detected / (detected + fp) if detected + fp else 0.0,
-                "median_lead_minutes": float(np.median(leads) / 60.0) if leads else 0.0,
+                "median_lead_minutes": _median_lead_minutes(pm_site),
                 "window_level_pr_auc_descriptive": _average_precision(
                     sub["y"].to_numpy(int), sub["score"].to_numpy(float)
                 ),
@@ -865,7 +935,7 @@ def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any],
                 "false_alarms": fp, "eligible_patient_hours": hours,
                 "false_alarms_per_24h": fp / hours * 24.0 if hours else 0.0,
                 "ppv": detected / (detected + fp) if detected + fp else 0.0,
-                "median_lead_minutes": 0.0,
+                "median_lead_minutes": _median_lead_minutes(mfold),
                 "window_level_pr_auc_descriptive": _average_precision(
                     sub["y"].to_numpy(int), sub["score"].to_numpy(float)
                 ),
@@ -882,6 +952,29 @@ def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any],
     }
     cis = _bootstrap_primary(patient_metrics, bootstrap_scores)
     delta = aggregate["tlog"]["sensitivity"] - aggregate["linear"]["sensitivity"]
+    outer_fold_scoring_diagnostics: dict[str, dict[str, dict[str, float | int | None]]] = {
+        model: {} for model in models
+    }
+    for model in models:
+        score_frame = all_scores[model]
+        for fold in range(OUTER_FOLDS):
+            train = frame[frame["outer_fold"] != fold]
+            test = score_frame[score_frame["outer_fold"] == fold]
+            y_test = test["y"].to_numpy(dtype=int)
+            score_test = test["score"].to_numpy(dtype=float)
+            outer_fold_scoring_diagnostics[model][str(fold)] = {
+                "training_patients": int(train["patient"].nunique()),
+                "test_patients": int(test["patient"].nunique()),
+                "train_window_prevalence": float(train["y"].mean()),
+                "train_patient_weighted_prevalence": _weighted_window_prevalence(train),
+                "test_window_prevalence": float(np.mean(y_test)),
+                "test_patient_weighted_prevalence": _weighted_window_prevalence(test),
+                "test_mean_score": float(np.mean(score_test)),
+                "test_max_score": float(np.max(score_test)),
+                "test_roc_auc_descriptive": _roc_auc(y_test, score_test),
+                "test_pr_auc_descriptive": _average_precision(y_test, score_test),
+            }
+
     summary = {
         "status": "ESTIMABLE_EXPLORATORY_RETROSPECTIVE",
         "primary_contrast": "TLog minus linear-scale residual event sensitivity at each model's inner-selected <=1 false alert/24 eligible hours threshold",
@@ -900,6 +993,11 @@ def _run_cv(frame: pd.DataFrame, records: list[Record]) -> tuple[dict[str, Any],
             for m, values in thresholds_by_fold.items()
         },
         "inner_threshold_diagnostics": inner_diagnostics,
+        "outer_fold_scoring_diagnostics": outer_fold_scoring_diagnostics,
+        "outer_fold_residualizer_diagnostics": {
+            model: fit_rows for model, fit_rows in residualizer_diagnostics.items()
+            if model != "base"
+        },
         "outer_fold_assignment": "int(SHA256(prefix + patient_id)[:8],16) mod 5",
         "inner_fold_assignment": "int(SHA256(prefix + patient_id)[:8],16) mod 4",
         "bootstrap_replicates": BOOTSTRAPS,

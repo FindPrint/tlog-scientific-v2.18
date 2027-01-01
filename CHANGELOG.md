@@ -1,5 +1,17 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r9] — 2027-01-01 (contre-revue H2 r8, correction CSV et diagnostics)
+### Préservation historique
+- Le tag `v2.24.0-protocol-draft-r8` et le commit `db4a21975116f5b08e78487c1ee41753f7f29c13` restent la référence historique r8; aucune réécriture de l’historique.
+
+### Corrections et transparence H2
+- **CSV corrigé** (`study_c/results/h2_ltstdb_timed_st_by_configuration.csv`) : `median_lead_minutes` est calculé dans les plis externes; la cellule est vide quand aucun événement n’est détecté. Recalcul : TLog pli 2 `27,37` min; chaque modèle pli 4 `37,97` min.
+- **Diagnostic d’ajustement ajouté** au JSON : `25/25` ajustements TLog placent `R` à `2,5` (tolérance absolue `10⁻⁸`; 5 ajustements externes et 20 ajustements de cross-fit). La RMSE d’apprentissage TLog est moins bonne que la linéaire dans `5/5` plis sur `u(32)` et `4/5` sur `u(64)`. Aucun paramètre ni seuil n’a été changé.
+- **Diagnostics par pli ajoutés** : prévalence fenêtre et pondérée par patient, moyenne et maximum des scores, ROC-AUC et PR-AUC descriptives. Ils montrent une forte hétérogénéité inter-plis; la note ne revendique pas un paradoxe de Simpson formel.
+- **Reproductibilité CI** : `study_c/results/` est vidé avant le recalcul Stage C afin d’éviter des sorties résiduelles.
+- **Note de contre-revue bilingue** : `study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md` décrit la correction, les diagnostics vérifiés, les limites et la reproduction.
+- **Interprétation inchangée** : TLog détecte `3/665` contre `1/665`; IC primaire `[0,00; +0,76]` point, avec `13` fausses alertes contre `7`. Aucune utilité clinique, diagnostic ou efficacité thérapeutique n’est démontré.
+
 ## [2.24.0-protocol-draft-r8] — 2027-01-01 (H2 LTSTDB résultats horodatés, bootstrap patient & CI Stage C)
 ### Préservation historique stricte
 - Les tags r5, r6 et r7 restent inchangés; r5 précède le décodage des `.sta` et r7 précède l'ajustement du modèle.

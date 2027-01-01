@@ -153,6 +153,11 @@ jobs:
           path: inputs_stage_b/physionet_stage_b/ltstdb
           key: stage-c-ltstdb-${{ hashFiles('study_c/run_h2_ltstdb_timed_st.py') }}
 
+      - name: Clear Stage C outputs before clean recompute
+        run: |
+          mkdir -p study_c/results
+          rm -rf study_c/results/*
+
       - name: Recompute timed H2 analysis from verified PhysioNet sources
         run: |
           PY=".venv/bin/python"

@@ -2,7 +2,8 @@ import numpy as np
 import pandas as pd
 
 from study_c.run_h2_ltstdb_timed_st import (
-    Record, _bootstrap_primary, _metric_at_threshold, _parse_st_intervals, _predict_residual,
+    Record, _bootstrap_primary, _median_lead_minutes, _metric_at_threshold,
+    _parse_st_intervals, _predict_residual, _roc_auc,
 )
 
 
@@ -100,3 +101,10 @@ def test_patient_bootstrap_reports_paired_intervals_for_all_h2_metrics():
     assert result["valid_replicates"]["tlog"]["window_level_pr_auc_descriptive"] == 5000
     assert result["metrics"]["tlog"]["window_level_pr_auc_descriptive"] == [0.0, 1.0]
     assert result["paired_delta"]["window_level_pr_auc_descriptive"]["tlog_minus_linear"] == [0.0, 0.0]
+
+
+def test_fold_diagnostics_helpers_report_auc_and_missing_lead_as_nan():
+    assert _roc_auc(np.asarray([0, 1, 0, 1]), np.asarray([0.1, 0.8, 0.8, 0.9])) == 0.875
+    assert _roc_auc(np.asarray([0, 0]), np.asarray([0.1, 0.8])) is None
+    assert _median_lead_minutes({"p1": {"lead_times": [1200.0, 2400.0]}, "p2": {"lead_times": []}}) == 30.0
+    assert np.isnan(_median_lead_minutes({"p1": {"lead_times": []}}))
