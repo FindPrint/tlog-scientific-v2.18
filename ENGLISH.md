@@ -13,6 +13,7 @@ This repository evaluates the **$T_{\log}$ framework**, its intact canonical **M
 > - **Hardware control (`PhysioNet autonomic-aging-cardiovascular`)**: PhysioNet codes **`0 = men`**, **`1 = women`**. The original `v2.23.0` filter (`Sex == 1`) analyzed **30 women** (`pair-out AUC = 0.3556–0.5289`); `v2.23.1` preserves and relabels women and adds **30 men** (`Sex == 0`, `0.3911–0.6267`). All six AUCs are below `0.70`, which **does not fully exclude hardware bias** (first 15 eligible per device is not strict 1:1 matching).
 > - **H2 — timed ST episodes (PhysioNet LTSTDB)**: retrospective exploratory analysis of `80` records, with `79` scored. TLog detected `3/665` evaluable events versus `1/665` for the linear residual; the difference is `+0.30` percentage points in sensitivity (`95% patient-bootstrap CI [0, +0.76] points`). The very low recall and interval including zero do not establish clinical predictive utility. Labels are ECG ST-episode annotations, not myocardial infarction diagnoses. [Full bilingual report](study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md).
 > - **H2 closeout in r10.** The [window and alarm audit](study_c/H2_AUDIT_R10_FR_EN.md#english) gives a ceiling of **329/665** with perfect foresight. TLog detected **3/665** with 13 false alerts and the linear comparator **1/665** with 7. The [r9 correction](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md) documents lead times and the active upper bound on `R` in 25/25 fits.
+> - **H3 r11 (synthetic simulations).** At the observed time, the flow reconstructs outputs at other scales when its law holds. Its temporal forecast equals persistence in noiseless scenarios, reduces error by `0.00805` under output noise alone and increases error by `0.01923` for the off-model generator. With no effect of `D`, it loses to both the D-free model and OLS. [Plan published before computation, proof, results, limitations and reproduction](study_c/H3_RESULTS_R11_FR_EN.md). No clinical finding or remedy follows.
 > - **Immutable historical references**: [`v2.23.0` (`ed74c31`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.23.0), [`v2.22.0` (`10e9d60`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.22.0), and [`theoreme-tlog-archive` (`081cea8`)](https://github.com/FindPrint/theoreme-tlog-archive) remain untouched.
 
 ## Quick Navigation
@@ -24,6 +25,8 @@ This repository evaluates the **$T_{\log}$ framework**, its intact canonical **M
 - **Retrospective H2 LTSTDB timed ST episode results & reproduction**: [`study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md`](study_c/H2_LTSTDB_TIMED_ST_RESULTS_FR_EN_v2.24.0.md) · [`study_c/run_h2_ltstdb_timed_st.py`](study_c/run_h2_ltstdb_timed_st.py)
 - **H2 r8 counter-review, CSV correction and r9 diagnostics (FR/EN)**: [`study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md`](study_c/H2_R8_COUNTERREVIEW_FR_EN_v2.24.0.md)
 - **H2 r10 closeout** — [Report and proof](study_c/H2_AUDIT_R10_FR_EN.md#english) · [Script](study_c/audit_h2_ltstdb.py) · [Aggregate results](study_c/design_artifacts/h2_r9_audit.json)
+- **H3 r11, proof, simulations, comparator results and reproduction (FR/EN)** — [Report](study_c/H3_RESULTS_R11_FR_EN.md) · [dated plan](study_c/H3_PLAN_R11_FR_EN.md) · [analytic proof](study_c/H3_PROOF_R11_FR_EN.md) · [tests](tests/test_h3_synthetic.py)
+- **H1 pancreatic cancer, PRODIGE-24 / PA.6 feasibility (FR/EN)** — [required external inventory](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [aggregate request draft, not sent](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md)
 - **Exact Git Data Scope & Licenses (`889` historical TCGA/CPTAC rows vs excluded Stage B/C sources)**: [`data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md`](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)
 - **Theorem ↔ Monolithe 2.17.0 ↔ Code Mapping**: [`TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md`](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)
 - **Independent `v2.22.0` Audit**: [`audit_independent/README.md`](audit_independent/README.md)
@@ -44,6 +47,8 @@ rm -rf study_b/results/* && .venv/bin/python study_b/run_stage_b1_pancreas_emtab
 .venv/bin/python study_c/run_h2_ltstdb_timed_st.py
 .venv/bin/python scripts/verify_ci_contract.py --manifest STAGE_C_SHA256SUMS_v2.24.0.txt --target-dir study_c/results --label StageC
 .venv/bin/python -B study_c/audit_h2_ltstdb.py --check
+.venv/bin/python -B study_c/run_h3_synthetic.py --check
+.venv/bin/python -B -m pytest -q tests/test_h3_synthetic.py
 ```
 
 ## Key Scientific Attribution & Data Licenses

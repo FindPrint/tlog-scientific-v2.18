@@ -1,5 +1,13 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r11] — 2027-01-01 (H3 scale identification and synthetic forecast benchmark)
+
+- Plan H3 publié dans Git (commit `6466c64`) avant le premier calcul. La preuve C² construit deux trajectoires avec même passé et mêmes coefficients, mais futurs différents. La borne minimax absolue `1/12` concerne cette paire.
+- Ajout de l’identification H3, de 155 profils de coût, de diagnostics de rang et de conditionnement, de trois lots par scénario, d’un bootstrap apparié de 2 000 tirages et de comparateurs avec persistance et OLS. Sept scénarios, quatre artefacts numériques et une figure facultative.
+- Résultat central : reconstruction correcte sous le générateur nominal. En prévision temporelle, le flot égale la persistance sans bruit, réduit son erreur avec du bruit de sortie et la perd dans le cas hors modèle. Dans le scénario `no_D`, le flot améliore la persistance, mais perd face au contrôle sans D et à l’OLS. Aucun gain universel ni usage médical n’est établi.
+- Neuf tests H3 couvrent la solution du Monolithe 2.17.0, les jacobiennes, les coordonnées couplées, la dimension constante, les masques, la séparation des cibles et la reproduction des artefacts. Les 63 tests locaux passent. Le rejeu de référence correspond à l’octet; un rejeu avec une autre configuration de calcul respecte les tolérances explicites.
+- Ajout du rapport et de la navigation bilingues, de l’étape H3 hors ligne en CI et d’une note de faisabilité H1 distinguant les 309 tumeurs publiées avec RNA/HES du nombre de personnes réellement admissibles. Le brouillon de demande d’inventaire reste non envoyé.
+
 ## [2.24.0-protocol-draft-r10] — 2027-01-01 (clôture de H2)
 
 - [Audit bilingue et preuve](study_c/H2_AUDIT_R10_FR_EN.md) des cinq comptages restés ouverts en r9. Le [script hors ligne](study_c/audit_h2_ltstdb.py) retrouve les 5 634 fenêtres et contrôle les 240 fichiers source. La [référence agrégée](study_c/design_artifacts/h2_r9_audit.json) est vérifiée dans les deux jobs Stage C après recalcul.

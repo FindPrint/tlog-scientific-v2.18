@@ -48,7 +48,13 @@ jobs:
           rm -rf results/*
           "$PY" reproduce.py
 
-      - name: Run pytest verbose suite (Stage A + Audit + B1/B2 Erratum)
+      - name: Replay synthetic H3 identification and forecasting offline
+        run: |
+          PY=".venv/bin/python"
+          if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
+          "$PY" -B study_c/run_h3_synthetic.py --check
+
+      - name: Run pytest verbose suite (Stage A, audit, Stage B, H1, H2 and H3)
         run: |
           PY=".venv/bin/python"
           if [ ! -f "$PY" ]; then PY=".venv/Scripts/python.exe"; fi
