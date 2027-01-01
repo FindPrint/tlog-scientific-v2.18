@@ -74,7 +74,7 @@ Purely analytical inspection of `NCBI GPL13667` annotations ([`gpl13667_12probes
    - **Useful gain supported** iff $\text{CI}_{95\%,\text{upper}}(\Delta\text{Brier}_{12\text{m}}) < -\delta$ **AND** external calibration meets prespecified bounds (`O/E` $\in [0.85, 1.15]$, calibration slope $\in [0.80, 1.25]$).
    - **Minimal useful gain ruled out** if $\text{CI}_{95\%,\text{lower}}(\Delta\text{Brier}_{12\text{m}}) > -\delta$.
    - **Inconclusive** otherwise; any deterioration ($\Delta > 0$) must be reported in full.
-   - **Power warning (`r2`)**: in our project-specific Monte Carlo simulation (informed by Riley et al. 2022 precision principles, `1,000` replicates per cell), `N_val = 350` and `750` are **exploratory precision floors**, **not** adequate power sizing (`20.0%` power at `N=750` under $\Delta_{\text{true}} = -0.015$; `83.7%` power reached at `N=1,500` only under $\Delta_{\text{true}} = -0.020$).
+   - **Power warning (`r3`)**: the project-specific Monte Carlo simulation (informed by Riley et al. 2022 precision principles, `1,000` replicates per cell) now includes the composite-null boundary `Δ_true = −δ = −0.010`; the empirical false-success rate under the Wald interval is `2.0–3.0%` for Brier alone across N. `N_val = 350` and `750` remain **exploratory precision floors**, not adequate power sizing (`20.0%` power at `N=750` under $\Delta_{\text{true}} = -0.015$; `83.7%` power reached at `N=1,500` only under $\Delta_{\text{true}} = -0.020$). Because this simulation uses a normal/Wald interval while the SAP specifies a center-stratified bootstrap, its power values are not the final sample-size justification.
 
 ---
 

@@ -1,5 +1,14 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r3] — 2027-01-01 (Frontière du nul composite H1 & transparence Wald/Bootstrap)
+### Préservation historique stricte
+- `v2.24.0-protocol-draft-r2` (`b390df6`) et les tags antérieurs restent inchangés.
+
+### Révision scientifique (aucune donnée individuelle ouverte, aucune demande envoyée)
+- **Scénario à la frontière du nul composite ajouté** : `Δ_true = −δ = −0.010` pour évaluer le taux empirique de faux succès de la règle `IC95% sup(ΔBrier) < −δ`, en plus des scénarios nul exact, sous-marge et bénéfices `−0.015` / `−0.020`. Sur `1 000` répétitions par cellule, faux succès Wald Brier seul `2.0–3.0 %` et règle conjointe `0.9–2.5 %` selon N.
+- **Limite d'inférence explicitée dans les artefacts et protocoles FR/EN** : la simulation utilise un intervalle normal/Wald sur contributions IPCW appariées; le SAP prévoit un bootstrap stratifié par centre avec réestimation de `G(t)`. Les valeurs de puissance sont exploratoires et ne constituent pas le dimensionnement final tant qu'une simulation bootstrap compatible n'est pas faite ou que le SAP n'est pas modifié avant verrouillage.
+- Tests de contrat étendus aux `50` lignes de simulation (5 scénarios × 10 tailles), avec contrôle du scénario frontière.
+
 ## [2.24.0-protocol-draft-r2] — 2027-01-01 (Contre-revue H1 `TLog_224_Revue` : puissance vs précision, PRODIGE-24 & estimand)
 ### Préservation historique stricte
 - `v2.24.0-protocol-draft` (`29fe581`), `v2.23.1` (`9cf7286`), `v2.23.0` (`ed74c31`), `v2.22.0` (`10e9d60`), `theoreme-tlog-archive` (`081cea8`), `Monolithe_2_17_0_Theoreme_Tlog.py`, `src/`, `results/` (`26`) et `study_b/results/` (`12`) demeurent strictement intacts.

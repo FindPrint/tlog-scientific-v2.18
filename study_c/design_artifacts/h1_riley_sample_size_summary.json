@@ -1,5 +1,10 @@
 {
   "methodology": "Development: analytical formulas of Riley et al. (Stat Med 2019, PMID 30357870) giving total participants n. External validation: project-specific Monte Carlo simulation informed by the external validation precision principles of Riley et al. (Stat Med 2022, PMID 34915593); not a direct reproduction of a published Riley 2022 formula.",
+  "validation_inference_method": {
+    "used_in_power_simulation": "Normal/Wald upper interval using the estimated paired IPCW influence-contribution standard error.",
+    "planned_protocol_analysis": "Paired bootstrap stratified by centre, with censoring distribution re-estimated within each bootstrap sample.",
+    "alignment_status": "NOT_YET_ALIGNED; simulation power values are exploratory and are not the final bootstrap-based sample-size justification."
+  },
   "uses_b1_observed_effects": false,
   "clinical_assumptions_independent_of_b1": {
     "surv_12m_resected_pdac": 0.72,
@@ -62,6 +67,15 @@
       "h0_12_c": 0.328504,
       "asymptotic_c_model_B": 0.6429,
       "asymptotic_c_model_C": 0.7055
+    },
+    "margin_boundary_minus_0_0100": {
+      "target_delta_brier12": -0.01,
+      "calibrated_sigma_add": 0.40286,
+      "asymptotic_delta_brier12": -0.01,
+      "h0_12_b": 0.341083,
+      "h0_12_c": 0.328504,
+      "asymptotic_c_model_B": 0.6469,
+      "asymptotic_c_model_C": 0.6747
     }
   },
   "development_minimum": {
@@ -132,6 +146,13 @@
     "null_type1_error_at_1000_brier_only": 0.0,
     "null_type1_error_at_1000_joint_calib": 0.0,
     "null_prob_rule_out_at_1000": 1.0,
+    "composite_null_boundary_delta_true_minus_0_0100": {
+      "definition": "Least-favourable boundary of H0: ΔBrier_12m >= -δ for the success rule requiring the two-sided 95% CI upper endpoint < -δ.",
+      "type1_error_at_1000_brier_only": 0.025,
+      "type1_error_at_1000_joint_calib": 0.025,
+      "max_type1_error_over_grid_brier_only": 0.03,
+      "max_type1_error_over_grid_joint_calib": 0.025
+    },
     "prodige24_n309_snapshot_under_1p5x_delta": {
       "n_validation": 309,
       "ci95_halfwidth_delta_brier12": 0.01248,

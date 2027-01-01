@@ -75,7 +75,7 @@ L'audit purement analytique des annotations `NCBI GPL13667` ([`gpl13667_12probes
    - **Gain soutenu** si et seulement si $\text{IC}_{95\%,\sup}(\Delta\text{Brier}_{12\text{m}}) < -\delta$ **ET** calibration externe conforme (`O/E` $\in [0.85, 1.15]$ et pente de calibration $\in [0.80, 1.25]$).
    - **Gain minimal écarté** si $\text{IC}_{95\%,\inf}(\Delta\text{Brier}_{12\text{m}}) > -\delta$.
    - **Résultat indécis** dans l'intervalle intermédiaire ; toute détérioration ($\Delta > 0$) est rapportée intégralement.
-   - **Avertissement puissance (`r2`)** : d'après la simulation propre au projet (informée par les principes de précision de Riley et al. 2022, `1 000` réplications / cellule), `N_val = 350` et `750` sont des **planchers exploratoires de précision** et **non** un dimensionnement suffisant en puissance (`20.0 %` à `N=750` sous $\Delta_{\text{true}} = -0.015$ ; `83.7 %` à `N=1 500` seulement sous $\Delta_{\text{true}} = -0.020$).
+   - **Avertissement puissance (`r3`)** : la simulation propre au projet (informée par les principes de précision de Riley et al. 2022, `1 000` réplications / cellule) inclut maintenant la frontière du nul composite `Δ_true = −δ = −0.010`; le taux empirique de faux succès sous l'intervalle Wald est de `2.0–3.0 %` pour Brier seul selon N. `N_val = 350` et `750` restent des **planchers exploratoires de précision**, non une puissance suffisante (`20.0 %` à `N=750` sous $\Delta_{\text{true}} = -0.015$ ; `83.7 %` à `N=1 500` seulement sous $\Delta_{\text{true}} = -0.020$). Comme cette simulation emploie un IC normal/Wald tandis que le SAP prévoit un bootstrap stratifié par centre, ses puissances ne constituent pas le dimensionnement final.
 
 ---
 

@@ -26,13 +26,15 @@ La formule du critère 1 ($n = p / ((S - 1)\ln(1 - R^2_{\text{CS}}/S))$) donne d
 > **Attribution méthodologique exacte** : les résultats ci-dessous proviennent d'une **simulation Monte Carlo propre au projet, informée par les principes de précision de validation externe de Riley et al. (*Stat Med* 2022, PMID [`34915593`](https://pubmed.ncbi.nlm.nih.gov/34915593/))** — et **non** d'une reproduction directe d'une formule publiée de Riley 2022.
 
 Exécutée par [`v2_24_h1_design_and_invariance.py`](v2_24_h1_design_and_invariance.py) → [`h1_riley_sample_size_grid.csv`](design_artifacts/h1_riley_sample_size_grid.csv) & [`h1_riley_sample_size_summary.json`](design_artifacts/h1_riley_sample_size_summary.json) :
-- **Design enrichi** : `1 000` réplications par cellule × `10` tailles `N_val ∈ {150, 250, 309, 350, 500, 750, 1000, 1500, 2000, 2500}` × **`4` scénarios calibrés par bissection déterministe** (`N_ref = 100 000`), `K = 6` centres équilibrés avec hétérogénéité du risque de base ($\sigma_{\text{centre}} = 0.12$), Modèle B marginalement calibré (absorbant la variance omise $\sigma_{\text{add}}^2$).
+- **Design enrichi** : `1 000` réplications par cellule × `10` tailles `N_val ∈ {150, 250, 309, 350, 500, 750, 1000, 1500, 2000, 2500}` × **`5` scénarios calibrés par bissection déterministe** (`N_ref = 100 000`), `K = 6` centres équilibrés avec hétérogénéité du risque de base ($\sigma_{\text{centre}} = 0.12$), Modèle B marginalement calibré (absorbant la variance omise $\sigma_{\text{add}}^2$).
+- **Méthode d'inférence simulée** : l'IC utilisé pour la puissance est l'intervalle normal/Wald construit à partir de l'erreur-type appariée des contributions Brier IPCW. Le SAP prévoit un bootstrap apparié stratifié par centre (`5 000` tirages) avec réestimation de $\hat G(t)$ à chaque tirage. **Ces deux procédures ne sont pas identiques** : les résultats de puissance restent exploratoires et ne constituent pas le dimensionnement final tant qu'une simulation compatible avec le bootstrap n'a pas été faite, ou que le SAP n'a pas été modifié avant verrouillage.
 - **Scénarios calibrés** :
   - `null_0_000` : $\sigma_{\text{add}} = 0.000$, $\Delta_{\text{true}} = 0.000$ ($C_B = C_C = 0.6515$) ;
+  - `margin_boundary_minus_0_0100` : frontière du nul composite $H_0: \Delta_{\text{Brier}} \ge -\delta$, $\sigma_{\text{add}} = 0.40286$, $\Delta_{\text{true}} = -0.0100$ (`C_B = 0.6469`, `C_C = 0.6747`) ;
   - `submargin_minus_0_0075` : $\sigma_{\text{add}} = 0.34177$, $\Delta_{\text{true}} = -0.0075$ (`-0.75δ`, $C: 0.6439 \to 0.6696$) ;
   - `target_1p5x_minus_0_0150` : $\sigma_{\text{add}} = 0.49214$, $\Delta_{\text{true}} = -0.0150$ (`-1.5δ`, $C: 0.6350 \to 0.6844$) ;
   - `strong_2p0x_minus_0_0200` : $\sigma_{\text{add}} = 0.57663$, $\Delta_{\text{true}} = -0.0200$ (`-2.0δ`, $C: 0.6429 \to 0.7055$).
-- **Validation de la SE appariée** : le ratio `mean_paired_se / emp_se` est compris entre `0.945` et `1.070` sur les `40` cellules (autour de `1.00`), confirmant que la SE appariée intra-échantillon reflète fidèlement la variabilité IPCW simulée.
+- **Validation de la SE appariée** : le ratio `mean_paired_se / emp_se` est compris entre `0.945` et `1.070` sur les `50` cellules (autour de `1.00`), confirmant que la SE appariée intra-échantillon reflète fidèlement la variabilité IPCW simulée dans les scénarios considérés.
 
 ### 2.1. Tableau A — Planchers exploratoires de précision sous hypothèses (`target_1p5x_minus_0_0150`)
 
@@ -50,25 +52,26 @@ Exécutée par [`v2_24_h1_design_and_invariance.py`](v2_24_h1_design_and_invaria
 
 Règle Brier seule : `ΔBrier_12m + 1.96 × SE_paired < −0.010`. Règle conjointe : idem **ET** `O/E ∈ [0.85, 1.15]` **ET** `pente ∈ [0.80, 1.25]`.
 
-| `N_val` | Décès moy. $\le 12\text{ m}$ (`-0.015`) | Demi-larg. IC95 % `ΔBrier` (`-0.015`) | Puissance `Δ_true = -0.015` (Brier / conj.) | Puissance `Δ_true = -0.020` (Brier / conj.) | Faux positifs `Δ_true = 0.000` (Brier / conj.) | Prob. écarter `-0.010` si `Δ_true = 0.000` |
+| `N_val` | Décès moy. $\le 12\text{ m}$ (`-0.015`) | Demi-larg. IC95 % `ΔBrier` (`-0.015`) | Puissance `Δ_true = -0.015` (Brier / conj.) | Puissance `Δ_true = -0.020` (Brier / conj.) | Faux succès frontière `Δ_true = -0.010` (Brier / conj.) | Faux positifs `Δ_true = 0.000` (Brier / conj.) |
 |---:|---:|---:|---:|---:|---:|---:|
-| `150` | `45.4` | `±0.01729` | `7.5 %` / `5.3 %` | `16.7 %` / `10.7 %` | `0.0 %` / `0.0 %` | `100.0 %` |
-| `250` | `75.8` | `±0.01427` | `9.5 %` / `7.9 %` | `22.2 %` / `18.5 %` | `0.0 %` / `0.0 %` | `100.0 %` |
-| **`309`** *(PRODIGE-24)* | **`94.0`** | **`±0.01248`** | **`10.2 %` / `8.6 %`** | `27.8 %` / `24.9 %` | `0.0 %` / `0.0 %` | `100.0 %` |
-| `350` | `106.0` | `±0.01184` | `12.7 %` / `11.6 %` | `30.7 %` / `29.3 %` | `0.0 %` / `0.0 %` | `100.0 %` |
-| `500` | `151.6` | `±0.01013` | `15.5 %` / `15.2 %` | `40.2 %` / `39.6 %` | `0.0 %` / `0.0 %` | `100.0 %` |
-| `750` | `227.9` | `±0.00840` | `20.0 %` / `20.0 %` | `55.4 %` / `55.1 %` | `0.0 %` / `0.0 %` | `100.0 %` |
-| `1000` | `303.7` | `±0.00674` | `25.0 %` / `25.0 %` | `68.4 %` / `68.4 %` | `0.0 %` / `0.0 %` | `100.0 %` |
-| **`1500`** | `455.8` | `±0.00567` | `36.5 %` / `36.5 %` | **`83.7 %` / `83.7 %`** | `0.0 %` / `0.0 %` | `100.0 %` |
-| `2000` | `607.2` | `±0.00488` | `46.4 %` / `46.4 %` | `92.4 %` / `92.4 %` | `0.0 %` / `0.0 %` | `100.0 %` |
-| **`2500`** | `757.7` | `±0.00437` | **`52.4 %` / `52.4 %`** | `96.7 %` / `96.7 %` | `0.0 %` / `0.0 %` | `100.0 %` |
+| `150` | `45.4` | `±0.01729` | `7.5 %` / `5.3 %` | `16.7 %` / `10.7 %` | `2.2 %` / `0.9 %` | `0.0 %` / `0.0 %` |
+| `250` | `75.8` | `±0.01427` | `9.5 %` / `7.9 %` | `22.2 %` / `18.5 %` | `3.0 %` / `2.2 %` | `0.0 %` / `0.0 %` |
+| **`309`** *(PRODIGE-24)* | **`94.0`** | **`±0.01248`** | **`10.2 %` / `8.6 %`** | `27.8 %` / `24.9 %` | `2.5 %` / `1.7 %` | `0.0 %` / `0.0 %` |
+| `350` | `106.0` | `±0.01184` | `12.7 %` / `11.6 %` | `30.7 %` / `29.3 %` | `2.6 %` / `2.2 %` | `0.0 %` / `0.0 %` |
+| `500` | `151.6` | `±0.01013` | `15.5 %` / `15.2 %` | `40.2 %` / `39.6 %` | `2.6 %` / `2.4 %` | `0.0 %` / `0.0 %` |
+| `750` | `227.9` | `±0.00840` | `20.0 %` / `20.0 %` | `55.4 %` / `55.1 %` | `2.0 %` / `2.0 %` | `0.0 %` / `0.0 %` |
+| `1000` | `303.7` | `±0.00674` | `25.0 %` / `25.0 %` | `68.4 %` / `68.4 %` | `2.5 %` / `2.5 %` | `0.0 %` / `0.0 %` |
+| **`1500`** | `455.8` | `±0.00567` | `36.5 %` / `36.5 %` | **`83.7 %` / `83.7 %`** | `2.0 %` / `2.0 %` | `0.0 %` / `0.0 %` |
+| `2000` | `607.2` | `±0.00488` | `46.4 %` / `46.4 %` | `92.4 %` / `92.4 %` | `2.4 %` / `2.4 %` | `0.0 %` / `0.0 %` |
+| **`2500`** | `757.7` | `±0.00437` | **`52.4 %` / `52.4 %`** | `96.7 %` / `96.7 %` | `2.0 %` / `2.0 %` | `0.0 %` / `0.0 %` |
 
 **Enseignement majeur pour H1** :
-- L'erreur de type I sous le scénario nul (`Δ_true = 0.000`) est parfaitement contrôlée (`0.0 %`, et `0.0–1.4 %` sous `submargin_minus_0_0075`).
+- À la frontière du nul composite (`Δ_true = −0.010`), le taux empirique de faux succès varie de `2.0–3.0 %` pour Brier seul (`2.5 %` à `N=1 000`) et de `0.9–2.5 %` pour la règle conjointe. À `1 000` répétitions, l'erreur Monte Carlo d'une proportion proche de `2.5 %` est d'environ `0.5` point de pourcentage; ces chiffres vérifient le scénario simulé, mais ne remplacent pas un contrôle sous le bootstrap final.
+- Le taux observé est `0.0 %` quand le vrai gain vaut `0.000`, et reste bas (`0–1.4 %`) pour le scénario intérieur du nul `−0.0075`. Le contrôle à la frontière `−0.010` est le scénario le plus directement pertinent pour la règle de succès.
 - En revanche, pour la règle stricte `IC95 % sup(ΔBrier_12m) < −0.010` :
   - Sous `Δ_true = -0.0150` (`-1.5δ`), **`N = 2 500` ne dépasse encore que `52.4 %` de puissance** (aucune taille de la grille ≤ `2 500` n'atteint `80 %` !).
   - Sous un effet plus marqué `Δ_true = -0.0200` (`-2.0δ`, `C: 0.643 → 0.706`), la puissance atteint **`83.7 %` à `N_val = 1 500`**.
-  - Conséquence directe : tant que `δ = 0.010` n'est pas validé cliniquement (ou si l'objectif reste un effet modeste de `-0.015`), **toute cohorte unique de `300–750` patients est sous-dimensionnée pour une démonstration confirmatoire** et devra être présentée comme une validation externe d'**estimation précise** (sans prétendre à une puissance de `80 %` sur la marge `δ`).
+  - Conséquence directe : tant que `δ = 0.010` n'est pas validé cliniquement (ou si l'objectif reste un effet modeste de `-0.015`), **toute cohorte unique de `300–750` patients est sous-dimensionnée pour une démonstration confirmatoire** et devra être présentée comme une validation externe d'**estimation précise** (sans prétendre à une puissance de `80 %` sur la marge `δ`). Les puissances restent exploratoires car l'intervalle simulé est Wald, alors que le protocole prévoit un bootstrap stratifié par centre.
 
 ---
 

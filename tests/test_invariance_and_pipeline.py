@@ -573,18 +573,32 @@ class TestV224ProspectiveH1InvarianceSizingAndH4Contract(unittest.TestCase):
         pwr = sizing["primary_rule_power_thresholds_delta_010"]
         self.assertLess(pwr["null_type1_error_at_1000_brier_only"], 0.05)
         self.assertLess(pwr["null_type1_error_at_1000_joint_calib"], 0.05)
+        boundary = pwr["composite_null_boundary_delta_true_minus_0_0100"]
+        self.assertLess(boundary["max_type1_error_over_grid_brier_only"], 0.05)
+        self.assertLess(boundary["max_type1_error_over_grid_joint_calib"], 0.05)
+        self.assertIn("NOT_YET_ALIGNED", sizing["validation_inference_method"]["alignment_status"])
         self.assertEqual(pwr["prodige24_n309_snapshot_under_1p5x_delta"]["n_validation"], 309)
 
         df_grid = pd.read_csv(ROOT / "study_c" / "design_artifacts" / "h1_riley_sample_size_grid.csv")
-        self.assertEqual(len(df_grid), 40)
+        self.assertEqual(len(df_grid), 50)
         self.assertEqual(
             set(df_grid["scenario"].unique()),
-            {"null_0_000", "submargin_minus_0_0075", "target_1p5x_minus_0_0150", "strong_2p0x_minus_0_0200"},
+            {
+                "null_0_000",
+                "submargin_minus_0_0075",
+                "target_1p5x_minus_0_0150",
+                "strong_2p0x_minus_0_0200",
+                "margin_boundary_minus_0_0100",
+            },
         )
         self.assertIn(309, set(df_grid["n_validation"]))
         self.assertIn(2500, set(df_grid["n_validation"]))
         df_null = df_grid[df_grid["scenario"] == "null_0_000"]
         self.assertTrue((df_null["emp_power_primary_brier_only_delta_010"] < 0.05).all())
+        df_boundary = df_grid[df_grid["scenario"] == "margin_boundary_minus_0_0100"]
+        self.assertEqual(len(df_boundary), 10)
+        self.assertTrue((df_boundary["emp_power_primary_brier_only_delta_010"] < 0.05).all())
+        self.assertTrue((df_boundary["emp_power_primary_joint_calib_delta_010"] < 0.05).all())
         df_targ = df_grid[df_grid["scenario"] == "target_1p5x_minus_0_0150"].sort_values("n_validation")
         self.assertGreater(
             float(df_targ[df_targ["n_validation"] == 2500]["emp_power_primary_brier_only_delta_010"].iloc[0]),

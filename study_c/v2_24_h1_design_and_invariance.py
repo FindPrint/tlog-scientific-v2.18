@@ -494,8 +494,8 @@ def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dic
         d'une formule publiée de Riley 2022.
         Grille dense N ∈ {150, 250, 309, 350, 500, 750, 1000, 1500, 2000, 2500}, 1000 réplications
         par (scénario, N), K=6 centres avec hétérogénéité du risque de base (σ_centre = 0.12),
-        4 scénarios calibrés par bissection (null_0_000, submargin_minus_0_0075,
-        target_1p5x_minus_0_0150, strong_2p0x_minus_0_0200), distinguant strictement :
+        5 scénarios calibrés par bissection (null_0_000, margin_boundary_minus_0_0100,
+        submargin_minus_0_0075, target_1p5x_minus_0_0150, strong_2p0x_minus_0_0200), distinguant strictement :
           (a) planchers exploratoires de précision, et
           (b) puissance empirique directe de la règle primaire IC95 % sup(ΔBrier) < -δ.
     """
@@ -531,7 +531,7 @@ def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dic
         })
     base_dev = dev_sens_rows[0]
 
-    # 2. Validation externe : simulation dédiée du projet (1000 réplications × 10 tailles × 4 scénarios)
+    # 2. Validation externe : simulation dédiée du projet (1000 réplications × 10 tailles × 5 scénarios)
     lam0 = -math.log(0.72) / 12.0
     lam_c = -math.log(0.90) / 12.0
     sigma_lp_b = 0.56
@@ -545,6 +545,9 @@ def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dic
         ("submargin_minus_0_0075", -0.0075),
         ("target_1p5x_minus_0_0150", -0.0150),
         ("strong_2p0x_minus_0_0200", -0.0200),
+        # Frontière de H0 composite : Δ_true = -δ. Contrôler seulement Δ=0
+        # ne suffit pas pour vérifier l'erreur de type I de la règle de succès.
+        ("margin_boundary_minus_0_0100", -0.0100),
     ]
 
     calibrated_scenarios: Dict[str, Dict[str, Any]] = {}
@@ -644,6 +647,7 @@ def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dic
     df_targ = df_grid[df_grid["scenario"] == "target_1p5x_minus_0_0150"]
     df_strg = df_grid[df_grid["scenario"] == "strong_2p0x_minus_0_0200"]
     df_null = df_grid[df_grid["scenario"] == "null_0_000"]
+    df_boundary = df_grid[df_grid["scenario"] == "margin_boundary_minus_0_0100"]
 
     n_val_slope_015 = _first_n(df_targ, df_targ["se_calib_slope"] <= 0.15)
     n_val_oe_010 = _first_n(df_targ, df_targ["ci95_halfwidth_oe_12m"] <= 0.10)
@@ -656,6 +660,7 @@ def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dic
 
     r309_targ = df_targ[df_targ["n_validation"] == 309].iloc[0]
     r1000_null = df_null[df_null["n_validation"] == 1000].iloc[0]
+    r1000_boundary = df_boundary[df_boundary["n_validation"] == 1000].iloc[0]
 
     # Nettoyer les clés internes h0_12_b/h0_12_c avant export JSON (ou les conserver arrondies proprement)
     scenarios_export = {
@@ -669,6 +674,11 @@ def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dic
             "External validation: project-specific Monte Carlo simulation informed by the external validation precision "
             "principles of Riley et al. (Stat Med 2022, PMID 34915593); not a direct reproduction of a published Riley 2022 formula."
         ),
+        "validation_inference_method": {
+            "used_in_power_simulation": "Normal/Wald upper interval using the estimated paired IPCW influence-contribution standard error.",
+            "planned_protocol_analysis": "Paired bootstrap stratified by centre, with censoring distribution re-estimated within each bootstrap sample.",
+            "alignment_status": "NOT_YET_ALIGNED; simulation power values are exploratory and are not the final bootstrap-based sample-size justification.",
+        },
         "uses_b1_observed_effects": False,
         "clinical_assumptions_independent_of_b1": {
             "surv_12m_resected_pdac": 0.72,
@@ -712,6 +722,13 @@ def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dic
             "null_type1_error_at_1000_brier_only": float(r1000_null["emp_power_primary_brier_only_delta_010"]),
             "null_type1_error_at_1000_joint_calib": float(r1000_null["emp_power_primary_joint_calib_delta_010"]),
             "null_prob_rule_out_at_1000": float(r1000_null["emp_prob_rule_out_delta_010"]),
+            "composite_null_boundary_delta_true_minus_0_0100": {
+                "definition": "Least-favourable boundary of H0: ΔBrier_12m >= -δ for the success rule requiring the two-sided 95% CI upper endpoint < -δ.",
+                "type1_error_at_1000_brier_only": float(r1000_boundary["emp_power_primary_brier_only_delta_010"]),
+                "type1_error_at_1000_joint_calib": float(r1000_boundary["emp_power_primary_joint_calib_delta_010"]),
+                "max_type1_error_over_grid_brier_only": float(df_boundary["emp_power_primary_brier_only_delta_010"].max()),
+                "max_type1_error_over_grid_joint_calib": float(df_boundary["emp_power_primary_joint_calib_delta_010"].max()),
+            },
             "prodige24_n309_snapshot_under_1p5x_delta": {
                 "n_validation": 309,
                 "ci95_halfwidth_delta_brier12": float(r309_targ["ci95_halfwidth_delta_brier12"]),
