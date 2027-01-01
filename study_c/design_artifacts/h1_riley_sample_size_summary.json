@@ -1,32 +1,149 @@
 {
-  "methodology": "Independent prospective sizing (Riley et al. Stat Med 2019 for dev; Riley et al. Stat Med 2022 PMID 34915593 simulation for survival external validation)",
+  "methodology": "Development: analytical formulas of Riley et al. (Stat Med 2019, PMID 30357870) giving total participants n. External validation: project-specific Monte Carlo simulation informed by the external validation precision principles of Riley et al. (Stat Med 2022, PMID 34915593); not a direct reproduction of a published Riley 2022 formula.",
   "uses_b1_observed_effects": false,
   "clinical_assumptions_independent_of_b1": {
     "surv_12m_resected_pdac": 0.72,
     "early_censoring_before_12m": 0.1,
     "admin_censoring_months": 36.0,
-    "candidate_parameters_model_C": 8,
+    "n_centers": 6,
+    "center_log_hazard_sd": 0.12,
+    "candidate_parameters_model_C_base": 8,
     "anticipated_cox_snell_r2": 0.12,
     "target_shrinkage_dev": 0.9,
+    "event_fraction_36m_assumption": 0.56,
     "reference_model_lp_sd": 0.56,
-    "n_monte_carlo_sims_per_N": 350
+    "n_monte_carlo_sims_per_cell": 1000,
+    "grid_n_validation": [
+      150,
+      250,
+      309,
+      350,
+      500,
+      750,
+      1000,
+      1500,
+      2000,
+      2500
+    ]
+  },
+  "calibrated_scenarios": {
+    "null_0_000": {
+      "target_delta_brier12": 0.0,
+      "calibrated_sigma_add": 0.0,
+      "asymptotic_delta_brier12": -0.0,
+      "h0_12_b": 0.328729,
+      "h0_12_c": 0.328504,
+      "asymptotic_c_model_B": 0.6515,
+      "asymptotic_c_model_C": 0.6515
+    },
+    "submargin_minus_0_0075": {
+      "target_delta_brier12": -0.0075,
+      "calibrated_sigma_add": 0.34177,
+      "asymptotic_delta_brier12": -0.0075,
+      "h0_12_b": 0.340875,
+      "h0_12_c": 0.328504,
+      "asymptotic_c_model_B": 0.6439,
+      "asymptotic_c_model_C": 0.6696
+    },
+    "target_1p5x_minus_0_0150": {
+      "target_delta_brier12": -0.015,
+      "calibrated_sigma_add": 0.49214,
+      "asymptotic_delta_brier12": -0.015,
+      "h0_12_b": 0.348803,
+      "h0_12_c": 0.328504,
+      "asymptotic_c_model_B": 0.635,
+      "asymptotic_c_model_C": 0.6844
+    },
+    "strong_2p0x_minus_0_0200": {
+      "target_delta_brier12": -0.02,
+      "calibrated_sigma_add": 0.57663,
+      "asymptotic_delta_brier12": -0.02,
+      "h0_12_b": 0.355746,
+      "h0_12_c": 0.328504,
+      "asymptotic_c_model_B": 0.6429,
+      "asymptotic_c_model_C": 0.7055
+    }
   },
   "development_minimum": {
+    "unit": "participants",
+    "p_parameters": 8,
     "n_dev_criterion1_shrinkage_0_90": 560,
     "n_dev_criterion2_optimism_0_05": 203,
     "n_dev_criterion3_risk_12m_margin_0_05": 310,
     "recommended_n_dev_min": 560,
-    "expected_events_total_in_dev": 314
+    "expected_events_total_in_dev": 314,
+    "events_note": "Conditional projection assuming 56% cumulative event rate over 36 months; NOT a confusion between participants and events."
   },
-  "external_validation_minimum": {
+  "development_sensitivity_by_p": [
+    {
+      "p_parameters": 8,
+      "specification": "Model C base (6 clinical + S_hist + INHBA)",
+      "unit": "participants",
+      "n_dev_criterion1_shrinkage_0_90": 560,
+      "n_dev_criterion2_optimism_0_05": 203,
+      "n_dev_criterion3_risk_12m_margin_0_05": 310,
+      "recommended_n_dev_min": 560,
+      "projected_events_36m_at_56pct_assumption": 314
+    },
+    {
+      "p_parameters": 9,
+      "specification": "Model C + continuous age",
+      "unit": "participants",
+      "n_dev_criterion1_shrinkage_0_90": 629,
+      "n_dev_criterion2_optimism_0_05": 228,
+      "n_dev_criterion3_risk_12m_margin_0_05": 310,
+      "recommended_n_dev_min": 629,
+      "projected_events_36m_at_56pct_assumption": 352
+    },
+    {
+      "p_parameters": 10,
+      "specification": "Model C + continuous age + adjuvant treatment arm",
+      "unit": "participants",
+      "n_dev_criterion1_shrinkage_0_90": 699,
+      "n_dev_criterion2_optimism_0_05": 254,
+      "n_dev_criterion3_risk_12m_margin_0_05": 310,
+      "recommended_n_dev_min": 699,
+      "projected_events_36m_at_56pct_assumption": 391
+    },
+    {
+      "p_parameters": 11,
+      "specification": "Model C + continuous age + adjuvant arm + INHBA x treatment interaction",
+      "unit": "participants",
+      "n_dev_criterion1_shrinkage_0_90": 769,
+      "n_dev_criterion2_optimism_0_05": 279,
+      "n_dev_criterion3_risk_12m_margin_0_05": 310,
+      "recommended_n_dev_min": 769,
+      "projected_events_36m_at_56pct_assumption": 431
+    }
+  ],
+  "exploratory_precision_floors": {
+    "label": "EXPLORATORY_PRECISION_FLOORS_ONLY_NOT_ADEQUATE_POWER",
+    "warning": "These sample sizes target selected precision thresholds only; they do NOT guarantee >=80% power for the primary decision rule CI95%_upper(ΔBrier_12m) < -δ.",
     "n_val_for_calib_slope_SE_le_0_15": 250,
     "n_val_for_OE_12m_halfwidth_le_0_10": 750,
-    "n_val_for_delta_brier12_halfwidth_le_0_010": 350,
-    "recommended_n_val_min_combined": 750
+    "n_val_for_delta_brier12_halfwidth_le_0_010": 750
+  },
+  "primary_rule_power_thresholds_delta_010": {
+    "rule": "CI95%_upper(ΔBrier_12m) < -0.010 (joint rule also requires O/E in [0.85, 1.15] and slope in [0.80, 1.25])",
+    "n_val_for_80pct_power_under_1p5x_delta_brier_only": null,
+    "n_val_for_80pct_power_under_1p5x_delta_joint_calib": null,
+    "n_val_for_80pct_power_under_2p0x_delta_brier_only": 1500,
+    "n_val_for_80pct_power_under_2p0x_delta_joint_calib": 1500,
+    "null_type1_error_at_1000_brier_only": 0.0,
+    "null_type1_error_at_1000_joint_calib": 0.0,
+    "null_prob_rule_out_at_1000": 1.0,
+    "prodige24_n309_snapshot_under_1p5x_delta": {
+      "n_validation": 309,
+      "ci95_halfwidth_delta_brier12": 0.01248,
+      "ci95_halfwidth_oe_12m": 0.1488,
+      "emp_power_brier_only_delta_010": 0.102,
+      "emp_power_joint_calib_delta_010": 0.086
+    }
   },
   "proposed_minimal_useful_margin_delta": {
     "candidate_delta_brier12": 0.01,
     "clinical_rationale_independent_of_b1": "At baseline 12-month resected PDAC Brier ≈ 0.19 (S(12m) ≈ 0.72), a paired reduction δ = 0.010 corresponds to ≈ 5.3% relative Brier Skill Score gain — required to justify adding a standardized molecular assay on top of routine surgical pathology + histological stroma.",
-    "requires_clinician_signoff_before_lock": true
+    "requires_clinician_signoff_before_lock": true,
+    "fallback_if_unsigned": "If clinicians do not formally validate δ=0.010 prior to lock, remove δ from the decision rule and report continuous estimation with CI95%."
   }
 }

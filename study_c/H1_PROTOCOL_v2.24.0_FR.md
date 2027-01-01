@@ -1,8 +1,8 @@
 # Protocole prospectif `v2.24.0` — Étude H1 Pancréas (Version française)
 
-> **Statut : BROUILLON PROSPECTIF — PORTE DE FAISABILITÉ OUVERTE (`PROSPECTIVE_DRAFT_FEASIBILITY_GATE_OPEN`)**  
-> **Aucune nouvelle donnée de survie n'a été ouverte ni analysée.** Les résultats historiques de la [`v2.23.1`](../LIVRE_BLANC_TLOG_v2.23.1.md) (`E-MTAB-6134`, `TCGA-PAAD`, `CPTAC-3`, 4 cohortes GEO) et les sensibilités exploratoires du contre-audit `TLog_ContreAudit_2231` servent exclusivement de contexte méthodologique et ne peuvent **jamais** servir de validation confirmatoire.  
-> **Version anglaise autonome** : [`H1_PROTOCOL_v2.24.0_EN.md`](H1_PROTOCOL_v2.24.0_EN.md) · **Bilan de faisabilité & dimensionnement Riley** : [`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) · **Grille TRIPOD+AI** : [`H1_TRIPOD_AI_CHECKLIST_v2.24.0.md`](H1_TRIPOD_AI_CHECKLIST_v2.24.0.md) · **Théorie H3 (échelle vs temps)** : [`H3_SCALE_VS_TIME_THEORY_v2.24.0.md`](H3_SCALE_VS_TIME_THEORY_v2.24.0.md).
+> **Statut : BROUILLON PROSPECTIF — PORTE DE FAISABILITÉ OUVERTE (`PROSPECTIVE_DRAFT_FEASIBILITY_GATE_OPEN`, révision `r2`)**  
+> **Aucune nouvelle donnée de survie n'a été ouverte ni analysée ; aucune demande n'a été envoyée à un dépositaire.** Les résultats historiques de la [`v2.23.1`](../LIVRE_BLANC_TLOG_v2.23.1.md) et les sensibilités exploratoires de `TLog_ContreAudit_2231` servent exclusivement de contexte méthodologique et ne peuvent **jamais** servir de validation confirmatoire.  
+> **Version anglaise autonome** : [`H1_PROTOCOL_v2.24.0_EN.md`](H1_PROTOCOL_v2.24.0_EN.md) · **Faisabilité, puissance vs précision & PRODIGE-24** : [`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) · **Brouillon non envoyé PRODIGE-24** : [`PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md`](PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) · **Grille TRIPOD+AI** : [`H1_TRIPOD_AI_CHECKLIST_v2.24.0.md`](H1_TRIPOD_AI_CHECKLIST_v2.24.0.md) · **Théorie H3** : [`H3_SCALE_VS_TIME_THEORY_v2.24.0.md`](H3_SCALE_VS_TIME_THEORY_v2.24.0.md).
 
 ---
 
@@ -59,36 +59,42 @@ L'audit purement analytique des annotations `NCBI GPL13667` ([`gpl13667_12probes
 | **C** | **B** + expression continue standardisée d'`INHBA` (paramètres $\mu, \sigma$ figés sur le développement) | **Modèle étudié principal** |
 | **D** | **A** + indicateur ARN `COL1A1/POSTN` avec (`D+`) et sans (`D0`) `INHBA` | Pont secondaire avec B1 si les 3 gènes existent |
 
-### Règles méthodologiques pré-spécifiées
-1. **Population & temps zéro ($t_0$)** : PDAC canalaire réséqué de première intention confirmé par histologie (exclusion des tumeurs neuroendocrines, acinaires, IPMN non invasifs, résections `R2`, et recensement explicite des carcinomes adénosquameux et des traitements néoadjuvants). Origine temporelle $t_0$ = date de la résection chirurgicale (avec point de repère postopératoire optionnel à $t_{\text{landmark}} = 30$ ou $90$ jours déclaré **avant** verrouillage si la mortalité péri-opératoire ou le délai de rendu moléculaire l'impose ; population encore à risque nommée explicitement). Un seul épisode index par patient.
+### Règles méthodologiques pré-spécifiées & estimand (temps zéro / traitement)
+1. **Population, temps zéro ($t_0$) & rôle du traitement (distinct d'un essai d'efficacité)** :
+   - PDAC canalaire réséqué de première intention confirmé par histologie (exclusion des tumeurs neuroendocrines, acinaires, IPMN non invasifs, résections `R2`, et recensement explicite des carcinomes adénosquameux et des traitements néoadjuvants). Un seul épisode index par patient.
+   - **Distinction stricte de l'origine temporelle** : dans une cohorte chirurgicale standard, $t_0$ est la date de **résection chirurgicale** ; dans un essai adjuvant randomisé tel que **`PRODIGE-24 / CCTG PA6`**, la **survie depuis la randomisation** et la **survie depuis la chirurgie** ne définissent **pas le même estimand** (sélection postopératoire / temps immortel entre chirurgie et randomisation). Un **unique estimand** (`randomisation`, `chirurgie` ou `landmark` postopératoire fixe) doit donc être choisi et justifié **avant** le verrouillage.
+   - **Distinction stricte du bras de traitement** : une prédiction pronostique sous une politique de soins donnée (ajustée ou stratifiée sur le bras adjuvant `gemcitabine` vs `mFOLFIRINOX`, augmentant $p$ à `10`) est **distincte** d'une question d'interaction biomarqueur × traitement (`INHBA × bras`, augmentant $p$ à `11`), qui relève d'une question de bénéfice thérapeutique exigeant un protocole et un dimensionnement dédiés.
 2. **Mesure histologique indépendante ($S_{\text{hist}}$)** : unité (% d'aire stromale sur surface tumorale totale, intervalle $[0, 1]$), protocole de lecture (anatomopathologistes ou algorithme WSI figé) **en aveugle de la survie et de l'ARN**, reproductibilité inter-lecteurs (ICC ou Bland–Altman) et règle de traitement des lames non évaluables documentées avant verrouillage.
 3. **Séparation stricte** : développement et évaluation externes issus de centres / études **strictement disjoints**, avec contrôle de non-recouvrement contre **toutes** les cohortes historiques (`TCGA-PAAD`, `CPTAC-3`, `E-MTAB-6134`, `GSE85916`, `GSE21501`, `GSE57495`, `GSE62452`, `GSE183795`, `GSE28735`, `GSE71729`, `GSE71989`) via [`h4_data_contract.py`](h4_data_contract.py). Transformations, centrages, coefficients $\hat{\beta}$, risque cumulé de base de Breslow $\hat{H}_0(12\text{ m})$, imputation/exclusion des manquants et algorithme figés sur le développement.
 4. **Critère principal unique** : différence appariée du score de Brier pondéré pour la censure (IPCW) à 12 mois sur exactement les mêmes patients :
    $$\Delta\text{Brier}_{12\text{m}} = \text{Brier}_{12\text{m}}(C) - \text{Brier}_{12\text{m}}(B).$$
    Un $\Delta < 0$ correspond à une réduction d'erreur. Décompte obligatoire : décès $\le 12\text{ m}$, survivants $> 12\text{ m}$, censures précoces $\le 12\text{ m}$ ; convention stricte pour les ex æquo ; distribution des poids IPCW et analyse de sensibilité conditionnelle aux facteurs liés à la censure.
 5. **Incertitude & critères secondaires** : bootstrap apparié stratifié par centre ($B = 5\,000$ tirages, graine fixe, réestimation de la distribution de censure $\hat{G}(t)$ dans chaque tirage, modèles d'apprentissage figés ; nombre de tirages valides et échecs rapportés). Critères secondaires (ne pouvant jamais redéfinir le succès) : pente de calibration, calibration globale (`O/E` à 12 m), courbe de calibration, concordance de Harrell (`equal_profiles`), contraste `C` vs `A` et `D+` vs `A`, résultats par centre.
-6. **Règle de décision & marge minimale utile $\delta$** :
-   - **Marge candidate justifiée indépendamment de B1** : **$\delta = 0.010$** sur $\Delta\text{Brier}_{12\text{m}}$ (pour un Brier de référence $\approx 0.19$ lorsque $S(12\text{ m}) \approx 0.72$, une baisse de `0.010` correspond à un gain relatif de *Brier Skill Score* $\approx 5.3\,\%$, minimum raisonnable pour justifier l'ajout d'un dosage moléculaire standardisé à l'anatomopathologie de routine — **à faire valider par des cliniciens avant verrouillage définitif**).
+6. **Règle de décision, marge candidate $\delta$ & distinction précision vs puissance** :
+   - **Marge candidate justifiée indépendamment de B1** : **$\delta = 0.010$** sur $\Delta\text{Brier}_{12\text{m}}$ (pour un Brier de référence $\approx 0.19$ lorsque $S(12\text{ m}) \approx 0.72$, une baisse de `0.010` correspond à un gain relatif de *Brier Skill Score* $\approx 5.3\,\%$). **Si les cliniciens ne valident pas formellement $\delta = 0.010$ avant verrouillage, ce seuil devra être retiré de la règle de décision** au profit d'une estimation continue avec IC95 %.
    - **Gain soutenu** si et seulement si $\text{IC}_{95\%,\sup}(\Delta\text{Brier}_{12\text{m}}) < -\delta$ **ET** calibration externe conforme (`O/E` $\in [0.85, 1.15]$ et pente de calibration $\in [0.80, 1.25]$).
    - **Gain minimal écarté** si $\text{IC}_{95\%,\inf}(\Delta\text{Brier}_{12\text{m}}) > -\delta$.
    - **Résultat indécis** dans l'intervalle intermédiaire ; toute détérioration ($\Delta > 0$) est rapportée intégralement.
+   - **Avertissement puissance (`r2`)** : d'après la simulation propre au projet (informée par les principes de précision de Riley et al. 2022, `1 000` réplications / cellule), `N_val = 350` et `750` sont des **planchers exploratoires de précision** et **non** un dimensionnement suffisant en puissance (`20.0 %` à `N=750` sous $\Delta_{\text{true}} = -0.015$ ; `83.7 %` à `N=1 500` seulement sous $\Delta_{\text{true}} = -0.020$).
 
 ---
 
 ## 5. Conditions bloquantes avant passage au statut « verrouillé » (et politique d'amendement)
 
 Avant tout téléchargement de variable cible ou exécution d'analyse H1 :
-1. **Nommer** les cohortes de développement et d'évaluation répondant aux seuils de dimensionnement Riley ([`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) : $N_{\text{dev}} \ge 560$, $N_{\text{val}} \ge 350$ à $750$) avec autorisations d'accès effectives et zéro recouvrement.
-2. **Valider cliniquement** $\delta$, le point de repère $t_0$, la gestion des traitements néoadjuvants/adjuvants et les bornes de calibration.
+1. **Nommer** les cohortes de développement ($N_{\text{dev}} \ge 560$ participants pour $p=8$, jusqu'à $769$ pour $p=11$) et de validation externe répondant explicitement aux cibles de **puissance** (et non aux seuls planchers exploratoires de précision `350`/`750` — cf. [`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md)), avec autorisations d'accès effectives et zéro recouvrement. Note : **`PRODIGE-24 / CCTG PA6`** (`n = 309` RNA+H&E rapportés, déjà publiée) est éligible uniquement comme **validation externe secondaire** si ces vérifications aboutissent.
+2. **Valider cliniquement** $\delta$ (ou le retirer), l'**estimand** (temps zéro chirurgie vs randomisation, rôle du bras adjuvant) et les bornes de calibration.
 3. **Publier** dans un commit Git distinct horodaté et taggué (`v2.24.0-protocol-locked`) le protocole finalisé, les empreintes SHA-256 des données (ou la procédure de consignation par dépositaire indépendant dès réception) et le code de contrôle H4 **avant** toute ouverture des issues de survie.
-4. **Amendements** : toute modification ultérieure après verrouillage sera consignée dans une section datée *Amendements* en fin de document, sans jamais modifier rétroactivement le tag verrouillé.
+4. **Amendements** : toute modification ultérieure après verrouillage sera consignée dans une section datée *Amendements* en fin de document, sans jamais modifier rétroactivement les tags antérieurs (`v2.24.0-protocol-draft`, `v2.24.0-protocol-draft-r2`).
 
 ---
 
-## 6. Références méthodologiques primaires
+## 6. Références méthodologiques & cohortes primaires
 
 - Puleo F. et al., *Gastroenterology* 2018 ; PMID [`30165049`](https://pubmed.ncbi.nlm.nih.gov/30165049/) (cohorte historique B1 `E-MTAB-6134`).
-- Riley R. D. et al., *Statistics in Medicine* 2019 (développement de modèles de prédiction survie, `pmsampsize`).
-- Riley R. D. et al., *Statistics in Medicine* 2022 ; DOI `10.1002/sim.9275`, PMID [`34915593`](https://pubmed.ncbi.nlm.nih.gov/34915593/) (dimensionnement des validations externes de modèles de survie).
+- Riley R. D. et al., *Statistics in Medicine* 2019 ; PMID [`30357870`](https://pubmed.ncbi.nlm.nih.gov/30357870/) (développement de modèles de prédiction survie — formule du nombre total de participants $n$).
+- Riley R. D. et al., *Statistics in Medicine* 2022 ; DOI `10.1002/sim.9275`, PMID [`34915593`](https://pubmed.ncbi.nlm.nih.gov/34915593/) (principes de précision pour la validation externe de modèles de survie).
+- GemPred / PRODIGE-24, *Journal of Clinical Oncology* 2024 ; PMID [`37963313`](https://pubmed.ncbi.nlm.nih.gov/37963313/) (`350` spécimens FFPE RNA-seq : `167` gemcitabine, `183` mFOLFIRINOX).
+- PANCpAInt / PRODIGE-24, *Journal of Clinical Oncology* 2026 ; DOI `10.1200/JCO-26-00327`, PMID [`42507965`](https://pubmed.ncbi.nlm.nih.gov/42507965/) (`313` H&E évaluables, `309` RNA+H&E).
 - Collins G. S. et al., **TRIPOD+AI**, *BMJ* 2024 ; DOI [`10.1136/bmj-2023-078378`](https://www.bmj.com/lookup/doi/10.1136/bmj-2023-078378).
-- Collins G. S. et al., *Evaluation of clinical prediction models (part 1 & 2)*, *BMJ* 2024 ; DOI [`10.1136/bmj-2023-074820`](https://www.bmj.com/content/384/bmj-2023-074820).
+- Collins G. S. et al., *Evaluation of clinical prediction models*, *BMJ* 2024 ; DOI [`10.1136/bmj-2023-074820`](https://www.bmj.com/content/384/bmj-2023-074820).

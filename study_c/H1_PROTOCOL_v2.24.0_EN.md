@@ -1,8 +1,8 @@
 # Prospective Protocol `v2.24.0` — Study H1 Pancreatic Cancer (English Version)
 
-> **Status: PROSPECTIVE DRAFT — FEASIBILITY GATE OPEN (`PROSPECTIVE_DRAFT_FEASIBILITY_GATE_OPEN`)**  
-> **No new survival outcome data have been opened or analyzed.** Historical results from [`v2.23.1`](../ENGLISH.md) (`E-MTAB-6134`, `TCGA-PAAD`, `CPTAC-3`, 4 GEO cohorts) and exploratory sensitivity checks from counter-audit `TLog_ContreAudit_2231` provide methodological context only and can **never** serve as confirmatory validation.  
-> **French protocol**: [`H1_PROTOCOL_v2.24.0_FR.md`](H1_PROTOCOL_v2.24.0_FR.md) · **Feasibility & Riley Sizing**: [`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) · **TRIPOD+AI Checklist**: [`H1_TRIPOD_AI_CHECKLIST_v2.24.0.md`](H1_TRIPOD_AI_CHECKLIST_v2.24.0.md) · **H3 Scale-vs-Time Theory**: [`H3_SCALE_VS_TIME_THEORY_v2.24.0.md`](H3_SCALE_VS_TIME_THEORY_v2.24.0.md).
+> **Status: PROSPECTIVE DRAFT — FEASIBILITY GATE OPEN (`PROSPECTIVE_DRAFT_FEASIBILITY_GATE_OPEN`, revision `r2`)**  
+> **No new survival outcome data have been opened or analyzed; no request has been sent to any data custodian.** Historical results from [`v2.23.1`](../ENGLISH.md) and exploratory sensitivity checks from `TLog_ContreAudit_2231` provide methodological context only and can **never** serve as confirmatory validation.  
+> **French protocol**: [`H1_PROTOCOL_v2.24.0_FR.md`](H1_PROTOCOL_v2.24.0_FR.md) · **Feasibility, Power vs Precision & PRODIGE-24**: [`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md) · **Unsent PRODIGE-24 Inventory Draft**: [`PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md`](PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) · **TRIPOD+AI Checklist**: [`H1_TRIPOD_AI_CHECKLIST_v2.24.0.md`](H1_TRIPOD_AI_CHECKLIST_v2.24.0.md) · **H3 Scale-vs-Time Theory**: [`H3_SCALE_VS_TIME_THEORY_v2.24.0.md`](H3_SCALE_VS_TIME_THEORY_v2.24.0.md).
 
 ---
 
@@ -59,35 +59,41 @@ Purely analytical inspection of `NCBI GPL13667` annotations ([`gpl13667_12probes
 | **C** | **B** + standardized continuous `INHBA` expression ($\mu, \sigma$ frozen in development) | **Primary candidate model** |
 | **D** | **A** + RNA `COL1A1/POSTN` stroma proxy with (`D+`) and without (`D0`) `INHBA` | Secondary bridge to B1 when all 3 genes exist |
 
-1. **Population & time zero ($t_0$)**: Upfront surgically resected, histologically confirmed ductal PDAC (excluding PNET, acinar, non-invasive IPMN, `R2` resections; documenting adenosquamous cases and neoadjuvant/adjuvant therapy). Proposed $t_0$ = resection date (any postoperative landmark such as `30` or `90` days to account for surgical mortality or assay turnaround must be fixed before lock, naming the at-risk population explicitly). One index episode per patient.
+1. **Population, time zero ($t_0$), & treatment estimand**:
+   - Upfront surgically resected, histologically confirmed ductal PDAC (excluding PNET, acinar, non-invasive IPMN, `R2` resections; documenting adenosquamous cases and neoadjuvant/adjuvant therapy). One index episode per patient.
+   - **Time-zero distinction**: in a surgical cohort, $t_0$ is resection date; in an adjuvant randomized trial such as **`PRODIGE-24 / CCTG PA6`**, **survival from randomization** and **survival from surgery** are **not the same estimand** (postoperative selection / immortal time between surgery and randomization). A **single estimand** (`randomization`, `surgery`, or fixed postoperative `landmark`) must be fixed and justified before lock.
+   - **Treatment-arm distinction**: prognostic prediction under a given care policy (adjusting/stratifying on adjuvant arm `gemcitabine` vs `mFOLFIRINOX`, raising $p$ to `10`) is **distinct** from a biomarker × treatment interaction (`INHBA × arm`, raising $p$ to `11`), which addresses therapeutic benefit and requires its own protocol and sizing.
 2. **Independent histology ($S_{\text{hist}}$)**: Prespecified unit (stromal area / total tumor area $\in [0, 1]$), blinded reading protocol (blinded to survival and RNA), inter-rater reliability (ICC / Bland–Altman), and ungradable-slide rule fixed prior to lock.
 3. **Strict separation & zero overlap**: Strictly disjoint development and external evaluation cohorts with automated overlap rejection against all historical datasets (`TCGA-PAAD`, `CPTAC-3`, `E-MTAB-6134`, `GSE85916`, `GSE21501`, `GSE57495`, `GSE62452`, `GSE183795`, `GSE28735`, `GSE71729`, `GSE71989`) via [`h4_data_contract.py`](h4_data_contract.py). All transforms, coefficients, Breslow baseline $\hat{H}_0(12\text{m})$, and missing-data rules frozen in development.
 4. **Single primary endpoint**: Paired censoring-weighted (IPCW) 12-month Brier score difference on identical patients:
    $$\Delta\text{Brier}_{12\text{m}} = \text{Brier}_{12\text{m}}(C) - \text{Brier}_{12\text{m}}(B).$$
    Negative values indicate error reduction. Mandatory reporting of deaths $\le 12\text{m}$, survivors $> 12\text{m}$, early censoring $\le 12\text{m}$, tie handling, IPCW weight distribution, and conditional-censoring sensitivity analysis.
 5. **Uncertainty & secondary endpoints**: Center-stratified paired patient bootstrap ($B = 5\,000$, fixed seed, censoring survival $\hat{G}(t)$ re-estimated per draw, development models frozen; valid/failed draws reported). Secondary metrics (never used to redefine success): calibration slope, 12-month O/E ratio, calibration curve, equal-profile Harrell C, `C` vs `A` and `D+` vs `A` contrasts, and center-specific estimates.
-6. **Decision rule & minimal useful margin $\delta$**:
-   - **Candidate margin justified independently of B1**: **$\delta = 0.010$** on $\Delta\text{Brier}_{12\text{m}}$ (at baseline 12-month Brier $\approx 0.19$ for $S(12\text{m}) \approx 0.72$, $\delta = 0.010$ represents $\approx 5.3\%$ relative Brier Skill Score improvement — subject to clinician sign-off prior to lock).
+6. **Decision rule, candidate margin $\delta$, & precision vs power**:
+   - **Candidate margin justified independently of B1**: **$\delta = 0.010$** on $\Delta\text{Brier}_{12\text{m}}$ (at baseline 12-month Brier $\approx 0.19$ for $S(12\text{m}) \approx 0.72$, $\delta = 0.010$ represents $\approx 5.3\%$ relative Brier Skill Score improvement). **If clinicians do not formally validate $\delta = 0.010$ prior to lock, remove $\delta$ from the decision rule** and report continuous estimation with 95% CIs.
    - **Useful gain supported** iff $\text{CI}_{95\%,\text{upper}}(\Delta\text{Brier}_{12\text{m}}) < -\delta$ **AND** external calibration meets prespecified bounds (`O/E` $\in [0.85, 1.15]$, calibration slope $\in [0.80, 1.25]$).
    - **Minimal useful gain ruled out** if $\text{CI}_{95\%,\text{lower}}(\Delta\text{Brier}_{12\text{m}}) > -\delta$.
    - **Inconclusive** otherwise; any deterioration ($\Delta > 0$) must be reported in full.
+   - **Power warning (`r2`)**: in our project-specific Monte Carlo simulation (informed by Riley et al. 2022 precision principles, `1,000` replicates per cell), `N_val = 350` and `750` are **exploratory precision floors**, **not** adequate power sizing (`20.0%` power at `N=750` under $\Delta_{\text{true}} = -0.015$; `83.7%` power reached at `N=1,500` only under $\Delta_{\text{true}} = -0.020$).
 
 ---
 
 ## 5. Pre-Lock Gate Requirements & Amendment Policy
 
 Before opening any survival outcomes:
-1. Name overlap-audited, access-approved development and validation cohorts meeting Riley sample-size criteria ([`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md): $N_{\text{dev}} \ge 560$, $N_{\text{val}} \ge 350\text{–}750$).
-2. Obtain clinical sign-off on $\delta$, $t_0$, treatment handling, and calibration bounds.
+1. Name overlap-audited, access-approved development ($N_{\text{dev}} \ge 560$ participants for $p=8$, up to `769` for $p=11$) and external evaluation cohorts meeting explicit **power** targets (not merely exploratory precision floors `350`/`750` — see [`H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md`](H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md)). **`PRODIGE-24 / CCTG PA6`** (`n = 309` RNA+H&E reported, previously published) qualifies only as a **secondary external validation** if overlap, access, and estimand checks pass.
+2. Obtain clinical sign-off on $\delta$ (or remove it), the time-zero/treatment estimand, and calibration bounds.
 3. Publish the finalized protocol, data hashes (or independent custodian hashing protocol upon delivery), and H4 validation scripts in a dedicated timestamped, tagged commit (`v2.24.0-protocol-locked`) strictly prior to outcome access.
-4. Any subsequent change must be appended as a dated **Amendment** without altering historical commits or tags.
+4. Any subsequent change must be appended as a dated **Amendment** without altering prior tags (`v2.24.0-protocol-draft`, `v2.24.0-protocol-draft-r2`).
 
 ---
 
-## 6. Primary Methodological References
+## 6. Primary Methodological & Cohort References
 
 - Puleo F. et al., *Gastroenterology* 2018; PMID [`30165049`](https://pubmed.ncbi.nlm.nih.gov/30165049/).
-- Riley R. D. et al., *Statistics in Medicine* 2019 (`pmsampsize` development criteria).
-- Riley R. D. et al., *Statistics in Medicine* 2022; DOI `10.1002/sim.9275`, PMID [`34915593`](https://pubmed.ncbi.nlm.nih.gov/34915593/).
+- Riley R. D. et al., *Statistics in Medicine* 2019; PMID [`30357870`](https://pubmed.ncbi.nlm.nih.gov/30357870/) (development total participants $n$).
+- Riley R. D. et al., *Statistics in Medicine* 2022; DOI `10.1002/sim.9275`, PMID [`34915593`](https://pubmed.ncbi.nlm.nih.gov/34915593/) (precision principles for external validation of survival models).
+- GemPred / PRODIGE-24, *Journal of Clinical Oncology* 2024; PMID [`37963313`](https://pubmed.ncbi.nlm.nih.gov/37963313/) (`350` FFPE RNA-seq specimens: `167` gemcitabine, `183` mFOLFIRINOX).
+- PANCpAInt / PRODIGE-24, *Journal of Clinical Oncology* 2026; DOI `10.1200/JCO-26-00327`, PMID [`42507965`](https://pubmed.ncbi.nlm.nih.gov/42507965/) (`313` evaluable H&E, `309` RNA+H&E).
 - Collins G. S. et al., **TRIPOD+AI**, *BMJ* 2024; DOI [`10.1136/bmj-2023-078378`](https://www.bmj.com/lookup/doi/10.1136/bmj-2023-078378).
 - Collins G. S. et al., *BMJ* 2024; DOI [`10.1136/bmj-2023-074820`](https://www.bmj.com/content/384/bmj-2023-074820).

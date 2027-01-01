@@ -1,5 +1,14 @@
 # Changelog — T_log Scientific Pipeline
 
+## [2.24.0-protocol-draft-r2] — 2027-01-01 (Contre-revue H1 `TLog_224_Revue` : puissance vs précision, PRODIGE-24 & estimand)
+### Préservation historique stricte
+- `v2.24.0-protocol-draft` (`29fe581`), `v2.23.1` (`9cf7286`), `v2.23.0` (`ed74c31`), `v2.22.0` (`10e9d60`), `theoreme-tlog-archive` (`081cea8`), `Monolithe_2_17_0_Theoreme_Tlog.py`, `src/`, `results/` (`26`) et `study_b/results/` (`12`) demeurent strictement intacts.
+
+### Révisé & ajouté (zéro nouvelle donnée individuelle ouverte, zéro demande envoyée)
+- **Simulation dédiée puissance vs précision (`study_c/v2_24_h1_design_and_invariance.py`)** : confirmation de `N_dev = 560` **participants** (Riley 2019 PMID `30357870` + sensibilité `p = 8..11` jusqu'à `769`) ; nouvelle simulation Monte Carlo propre au projet (`1 000` réplications × `10` tailles `150..2500` dont `309` × `4` scénarios calibrés par bissection, `K=6` centres hétérogènes, Modèle B marginalement calibré), attribuée honnêtement comme informée par les principes de précision de Riley et al. 2022 (`PMID 34915593`). Séparation stricte planchers exploratoires de précision (`250`/`750`) vs puissance empirique directe de la règle principale (`Δ_true=-0.015` : `10.2 %` à `309`, `20.0 %` à `750`, `52.4 %` à `2 500` ; `Δ_true=-0.020` : `83.7 %` à `1 500` ; nul : `0.0 %` de faux positifs).
+- **Candidate contrôlée `PRODIGE-24 / CCTG PA6` (`study_c/H1_FEASIBILITY_AND_SAMPLE_SIZE_v2.24.0.md` & `study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md`)** : documentée comme **déjà publiée** (`GemPred` PMID `37963313` : `350` RNA-seq ; `PANCpAInt` PMID `42507965` : `313` H&E éval., `309` RNA+H&E) — validation externe secondaire uniquement, brouillon bilingue de demande d'inventaire **non envoyé**.
+- **Clarification estimand temps zéro & traitement (`study_c/H1_PROTOCOL_v2.24.0_FR.md` / `_EN.md`)** : distinction explicite survie depuis chirurgie vs randomisation vs landmark et ajustement bras adjuvant vs interaction `INHBA × traitement`.
+
 ## [2.24.0-protocol-draft] — 2027-01-01 (Préparation prospective H1/H3/H4 — zéro nouvelle donnée de survie ouverte)
 ### Préservation historique stricte
 - `v2.23.1` (`9cf7286`), `v2.23.0` (`ed74c31`), `v2.22.0` (`10e9d60`), `theoreme-tlog-archive` (`081cea8`), `Monolithe_2_17_0_Theoreme_Tlog.py`, `src/`, `results/` (`26` sorties) et `study_b/results/` (`12` sorties) demeurent strictement intacts.

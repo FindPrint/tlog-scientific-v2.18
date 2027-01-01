@@ -304,147 +304,421 @@ def verify_h1_linear_residualization_invariance() -> Dict[str, Any]:
     }
 
 
+def _fast_survival_metrics_batch(
+    t: np.ndarray,
+    e: np.ndarray,
+    lp_b: np.ndarray,
+    lp_c: np.ndarray,
+    h0_12_b: float,
+    h0_12_c: float,
+    horizon: float = 12.0,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Évaluation vectorisée sur un lot (n_sims, n_val) de temps continus simulés (sans ex æquo).
+    Retourne (slope_c, oe_12m_c, delta_brier12, paired_se_delta_brier12).
+    """
+    n_sims, n_val = t.shape
+    ord_t = np.argsort(t, axis=1, kind="mergesort")
+    rows = np.arange(n_sims)[:, None]
+    t_s = t[rows, ord_t]
+    e_s = e[rows, ord_t]
+    lp_bs = lp_b[rows, ord_t]
+    lp_cs = lp_c[rows, ord_t]
+
+    # 1. Pente de calibration Cox univariée vectorisée sur lp_c (Newton-Raphson)
+    x = lp_cs - lp_cs.mean(axis=1, keepdims=True)
+    x2 = x * x
+    b = np.ones((n_sims, 1), dtype=float)
+    ev_mask = (e_s == 1)
+    x_ev_sum = np.where(ev_mask, x, 0.0).sum(axis=1, keepdims=True)
+    for _ in range(18):
+        eta = np.clip(x * b, -30.0, 30.0)
+        w = np.exp(eta)
+        s0 = np.cumsum(w[:, ::-1], axis=1)[:, ::-1]
+        s1 = np.cumsum((w * x)[:, ::-1], axis=1)[:, ::-1]
+        s2 = np.cumsum((w * x2)[:, ::-1], axis=1)[:, ::-1]
+        m = s1 / np.maximum(s0, 1e-300)
+        var = np.maximum(s2 / np.maximum(s0, 1e-300) - m * m, 0.0)
+        grad = np.where(ev_mask, m, 0.0).sum(axis=1, keepdims=True) - x_ev_sum
+        hess = np.maximum(np.where(ev_mask, var, 0.0).sum(axis=1, keepdims=True), 1e-12)
+        step = np.clip(grad / hess, -2.0, 2.0)
+        b -= step
+        if float(np.max(np.abs(step))) < 1e-8:
+            break
+    slopes = b[:, 0]
+
+    # 2. Kaplan-Meier S_KM(12) et G(t-) vectorisés (temps continus distincts)
+    at_risk = np.arange(n_val, 0, -1, dtype=float)[None, :]
+    in_h = t_s <= horizon
+    ev_h = in_h & (e_s == 1)
+    cens_h = in_h & (e_s == 0)
+
+    log_km = np.where(ev_h, np.log(np.maximum(1.0 - 1.0 / at_risk, 1e-12)), 0.0).sum(axis=1)
+    s_km12 = np.exp(log_km)
+
+    # G(t-) = produit sur j < i des (1 - I(c_j)/at_risk_j)
+    log_g_step = np.where(cens_h, np.log(np.maximum(1.0 - 1.0 / at_risk, 1e-12)), 0.0)
+    log_g_cum = np.cumsum(log_g_step, axis=1)
+    g_minus = np.exp(np.hstack([np.zeros((n_sims, 1)), log_g_cum[:, :-1]]))
+    g_12 = np.exp(log_g_cum[:, -1])
+
+    s_pred_b = np.exp(-h0_12_b * np.exp(np.clip(lp_bs, -30.0, 30.0)))
+    s_pred_c = np.exp(-h0_12_c * np.exp(np.clip(lp_cs, -30.0, 30.0)))
+
+    oe_12m = (1.0 - s_km12) / np.maximum((1.0 - s_pred_c).mean(axis=1), 1e-12)
+
+    surv_h = t_s > horizon
+    g_eff_dead = np.maximum(g_minus, 1e-12)
+    g_eff_surv = np.maximum(g_12[:, None], 1e-12)
+
+    cb = np.where(ev_h, (s_pred_b ** 2) / g_eff_dead, 0.0) + np.where(surv_h, ((1.0 - s_pred_b) ** 2) / g_eff_surv, 0.0)
+    cc = np.where(ev_h, (s_pred_c ** 2) / g_eff_dead, 0.0) + np.where(surv_h, ((1.0 - s_pred_c) ** 2) / g_eff_surv, 0.0)
+    diff = cc - cb
+    delta_brier = diff.mean(axis=1)
+    paired_se = diff.std(axis=1, ddof=1) / math.sqrt(n_val)
+    return slopes, oe_12m, delta_brier, paired_se
+
+
+def _calibrate_scenario_sigma_add(
+    target_delta: float,
+    lam0: float,
+    lam_c: float,
+    sigma_lp_b: float,
+    sigma_center: float = 0.12,
+    n_ref: int = 100_000,
+    seed: int = 20270225,
+) -> Dict[str, Any]:
+    """
+    Calibre sigma_add par bissection déterministe sur une grande population synthétique
+    (N_ref = 100 000) afin que le gain asymptotique réel ΔBrier_12m(C - B) corresponde à target_delta,
+    avec B marginalement calibré (absorbant la variance omise add_c).
+    """
+    rng = np.random.default_rng(seed)
+    k_centers = 6
+    c_offsets = rng.normal(0.0, sigma_center, size=k_centers)
+    c_offsets -= c_offsets.mean()
+    center_idx = rng.integers(0, k_centers, size=n_ref)
+    eta_center = c_offsets[center_idx]
+
+    # Corrélation réaliste entre stroma histologique et INHBA (r ≈ 0.65) :
+    # lp_b porte l'information clinique + stroma (sd = sigma_lp_b) ; z_add est la composante orthogonale d'INHBA.
+    lp_b = rng.normal(0.0, sigma_lp_b, size=n_ref)
+    z_add = rng.normal(0.0, 1.0, size=n_ref)
+    u_ev = rng.uniform(1e-12, 1.0 - 1e-12, size=n_ref)
+    u_cs = rng.uniform(1e-12, 1.0 - 1e-12, size=n_ref)
+    t_cs = np.minimum(-np.log(u_cs) / lam_c, 36.0)
+    h0_12_c = lam0 * 12.0
+
+    def eval_sigma(sig: float) -> Tuple[float, float, float, float]:
+        lp_c = lp_b + sig * z_add
+        t_ev = -np.log(u_ev) / (lam0 * np.exp(np.clip(lp_c + eta_center, -20.0, 20.0)))
+        t_obs = np.minimum(t_ev, t_cs)
+        e_obs = (t_ev <= t_cs).astype(int)
+        # Baseline marginal de B calibré sur la population de référence (simule un Cox B bien calibré)
+        ev_h = (t_obs <= 12.0) & (e_obs == 1)
+        ord_t = np.argsort(t_obs, kind="mergesort")
+        ts, es = t_obs[ord_t], e_obs[ord_t]
+        at_risk = np.arange(n_ref, 0, -1, dtype=float)
+        ev_s = (ts <= 12.0) & (es == 1)
+        s_km12 = float(np.exp(np.where(ev_s, np.log(np.maximum(1.0 - 1.0 / at_risk, 1e-12)), 0.0).sum()))
+        target_risk = 1.0 - s_km12
+        exp_lp_b = np.exp(np.clip(lp_b, -30.0, 30.0))
+
+        # Bissection exacte pour h0_12_b tel que mean(1 - exp(-h0_12_b * exp(lp_b))) == target_risk
+        lo_h, hi_h = 0.01, 2.0
+        for _ in range(35):
+            mid_h = 0.5 * (lo_h + hi_h)
+            if float((1.0 - np.exp(-mid_h * exp_lp_b)).mean()) < target_risk:
+                lo_h = mid_h
+            else:
+                hi_h = mid_h
+        h0_12_b = 0.5 * (lo_h + hi_h)
+
+        # Évaluation Brier IPCW rapide (sur ord_t)
+        cens_s = (ts <= 12.0) & (es == 0)
+        log_g = np.cumsum(np.where(cens_s, np.log(np.maximum(1.0 - 1.0 / at_risk, 1e-12)), 0.0))
+        g_minus = np.exp(np.concatenate([[0.0], log_g[:-1]]))
+        g_12 = float(np.exp(log_g[-1]))
+        surv_s = ts > 12.0
+        sb = np.exp(-h0_12_b * np.exp(np.clip(lp_b[ord_t], -30.0, 30.0)))
+        sc = np.exp(-h0_12_c * np.exp(np.clip(lp_c[ord_t], -30.0, 30.0)))
+        br_b = float((np.where(ev_s, sb ** 2 / np.maximum(g_minus, 1e-12), 0.0) + np.where(surv_s, (1.0 - sb) ** 2 / max(g_12, 1e-12), 0.0)).mean())
+        br_c = float((np.where(ev_s, sc ** 2 / np.maximum(g_minus, 1e-12), 0.0) + np.where(surv_s, (1.0 - sc) ** 2 / max(g_12, 1e-12), 0.0)).mean())
+        # C-index approximatif (échantillon de 4000 pour rapidité)
+        m_sub = 2500
+        c_b = harrell_c(t_obs[:m_sub], e_obs[:m_sub], lp_b[:m_sub])
+        c_c = harrell_c(t_obs[:m_sub], e_obs[:m_sub], lp_c[:m_sub])
+        return br_c - br_b, h0_12_b, c_b, c_c
+
+    if abs(target_delta) < 1e-12:
+        d_br, h0_b, c_b, c_c = eval_sigma(0.0)
+        return {
+            "target_delta_brier12": 0.0,
+            "calibrated_sigma_add": 0.0,
+            "asymptotic_delta_brier12": round(d_br, 5),
+            "h0_12_b": h0_b,
+            "h0_12_c": h0_12_c,
+            "asymptotic_c_model_B": round(c_b, 4),
+            "asymptotic_c_model_C": round(c_c, 4),
+        }
+
+    lo_s, hi_s = 0.0, 1.5
+    best = (0.0, 0.0, h0_12_c, 0.0, 0.0)
+    for _ in range(28):
+        mid_s = 0.5 * (lo_s + hi_s)
+        d_br, h0_b, c_b, c_c = eval_sigma(mid_s)
+        best = (mid_s, d_br, h0_b, c_b, c_c)
+        if d_br > target_delta:
+            lo_s = mid_s
+        else:
+            hi_s = mid_s
+    return {
+        "target_delta_brier12": target_delta,
+        "calibrated_sigma_add": round(best[0], 5),
+        "asymptotic_delta_brier12": round(best[1], 5),
+        "h0_12_b": best[2],
+        "h0_12_c": h0_12_c,
+        "asymptotic_c_model_B": round(best[3], 4),
+        "asymptotic_c_model_C": round(best[4], 4),
+    }
+
+
 def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dict[str, Any]]:
     """
     Dimensionnement indépendant des données B1 :
-      - Développement (Riley et al., Stat Med 2019, pmsampsize survie) :
-        S(12 m) = 0.72, suivi moyen 20 mois, p = 8 paramètres (Modèle C : 6 cliniques + S_hist + INHBA),
-        R²_CS attendu = 0.12 (équivalent C ≈ 0.65), rétrécissement cible S >= 0.90.
-      - Validation externe (Riley et al., Stat Med 2022, PMID 34915593) par simulation Monte Carlo :
-        précision de la pente de calibration (SE <= 0.15 et <= 0.10), rapport O/E à 12 mois
-        (demi-largeur IC95 % <= 0.10), et précision / puissance sur ΔBrier_12m apparié
-        pour δ ∈ {0.005, 0.010, 0.015, 0.020}.
+      - Développement (Riley et al., Stat Med 2019, PMID 30357870) :
+        la formule donne n = nombre TOTAL de PARTICIPANTS ; les événements sont calculés ensuite
+        via une hypothèse de risque cumulé de 56 % sur 36 mois. Table de sensibilité p ∈ {8, 9, 10, 11}.
+      - Validation externe : simulation Monte Carlo PROPRE AU PROJET, informée par les principes
+        de précision de Riley et al. (Stat Med 2022, PMID 34915593), et NON une reproduction directe
+        d'une formule publiée de Riley 2022.
+        Grille dense N ∈ {150, 250, 309, 350, 500, 750, 1000, 1500, 2000, 2500}, 1000 réplications
+        par (scénario, N), K=6 centres avec hétérogénéité du risque de base (σ_centre = 0.12),
+        4 scénarios calibrés par bissection (null_0_000, submargin_minus_0_0075,
+        target_1p5x_minus_0_0150, strong_2p0x_minus_0_0200), distinguant strictement :
+          (a) planchers exploratoires de précision, et
+          (b) puissance empirique directe de la règle primaire IC95 % sup(ΔBrier) < -δ.
     """
-    # 1. Développement (formules analytiques Riley et al., Stat Med 2019)
-    p_params = 8  # 6 covariables cliniques + S_hist + INHBA
+    # 1. Développement (formules analytiques Riley et al., Stat Med 2019, PMID 30357870)
     r2_cs = 0.12  # hypothèse indépendante PDAC réséqué (C ≈ 0.65)
     s_target = 0.90
-    # Critère 1 (rétrécissement <= 10 %) : n1 = p / ((S - 1) * ln(1 - R²_CS / S))
-    n_dev_shrink = int(math.ceil(p_params / ((s_target - 1.0) * math.log(1.0 - r2_cs / s_target))))
-    # Critère 2 (optimisme R²_CS <= 0.05) :
     max_r2_cs = 1.0 - math.exp(2.0 * (0.65 * math.log(0.65) + 0.35 * math.log(0.35)))
     s_c2 = r2_cs / (r2_cs + 0.05 * max_r2_cs)
-    n_dev_opt = int(math.ceil(p_params / ((s_c2 - 1.0) * math.log(1.0 - r2_cs / s_c2))))
-    # Critère 3 (précision du risque global à 12 m : marge +/- 0.05, event rate 28 %) :
     p12 = 0.28
+    event_frac_36m_assumption = 0.56
     n_dev_risk = int(math.ceil((1.96 / 0.05) ** 2 * p12 * (1.0 - p12)))
-    n_dev_min = max(n_dev_shrink, n_dev_opt, n_dev_risk)
 
-    # 2. Validation externe par simulation Monte Carlo (Riley et al., 2022, PMID 34915593)
-    # Paramètres indépendants de B1 : survie 12 m = 0.72 -> λ0 ≈ 0.027375 / mois,
-    # censure exponentielle précoce ~ 10 % avant 12 m -> λ_c = -ln(0.90)/12 ≈ 0.00878 / mois,
-    # censure administrative à 36 mois ; LP_B ~ N(0, 0.56^2) (C ≈ 0.65).
-    rng = np.random.default_rng(20270224)
+    p_labels = {
+        8: "Model C base (6 clinical + S_hist + INHBA)",
+        9: "Model C + continuous age",
+        10: "Model C + continuous age + adjuvant treatment arm",
+        11: "Model C + continuous age + adjuvant arm + INHBA x treatment interaction",
+    }
+    dev_sens_rows: List[Dict[str, Any]] = []
+    for p_val, desc in p_labels.items():
+        n_c1 = int(math.ceil(p_val / ((s_target - 1.0) * math.log(1.0 - r2_cs / s_target))))
+        n_c2 = int(math.ceil(p_val / ((s_c2 - 1.0) * math.log(1.0 - r2_cs / s_c2))))
+        n_min_p = max(n_c1, n_c2, n_dev_risk)
+        dev_sens_rows.append({
+            "p_parameters": p_val,
+            "specification": desc,
+            "unit": "participants",
+            "n_dev_criterion1_shrinkage_0_90": n_c1,
+            "n_dev_criterion2_optimism_0_05": n_c2,
+            "n_dev_criterion3_risk_12m_margin_0_05": n_dev_risk,
+            "recommended_n_dev_min": n_min_p,
+            "projected_events_36m_at_56pct_assumption": int(round(n_min_p * event_frac_36m_assumption)),
+        })
+    base_dev = dev_sens_rows[0]
+
+    # 2. Validation externe : simulation dédiée du projet (1000 réplications × 10 tailles × 4 scénarios)
     lam0 = -math.log(0.72) / 12.0
     lam_c = -math.log(0.90) / 12.0
     sigma_lp_b = 0.56
-    # Scénario d'effet modeste-à-utile d'INHBA (pour estimer l'écart-type apparié de ΔBrier_12m) :
-    # ajout orthogonal d'amplitude σ_add = 0.35 (ΔBrier théorique ≈ -0.010, C passe ~0.65 -> ~0.68).
-    sigma_add = 0.35
-    h0_12 = lam0 * 12.0
-    n_sims = 350
-    grid_n = [150, 250, 350, 500, 750, 1000]
-    deltas = (0.005, 0.010, 0.015, 0.020)
+    sigma_center = 0.12
+    k_centers = 6
+    n_sims = 1000
+    batch_size = 100
+    grid_n = [150, 250, 309, 350, 500, 750, 1000, 1500, 2000, 2500]
+    scenario_targets = [
+        ("null_0_000", 0.0),
+        ("submargin_minus_0_0075", -0.0075),
+        ("target_1p5x_minus_0_0150", -0.0150),
+        ("strong_2p0x_minus_0_0200", -0.0200),
+    ]
+
+    calibrated_scenarios: Dict[str, Dict[str, Any]] = {}
+    for s_idx, (sname, target_d) in enumerate(scenario_targets):
+        calibrated_scenarios[sname] = _calibrate_scenario_sigma_add(
+            target_delta=target_d,
+            lam0=lam0,
+            lam_c=lam_c,
+            sigma_lp_b=sigma_lp_b,
+            sigma_center=sigma_center,
+            n_ref=100_000,
+            seed=20270225 + s_idx,
+        )
 
     rows: List[Dict[str, Any]] = []
-    for n_val in grid_n:
-        slopes = []
-        oe_ratios = []
-        dbriers = []
-        se_dbriers = []
-        ev12_counts = []
-        ev_tot_counts = []
-        for _ in range(n_sims):
-            lp_b = rng.normal(0.0, sigma_lp_b, size=n_val)
-            add_c = rng.normal(0.0, sigma_add, size=n_val)
-            lp_c = lp_b + add_c
-            # Temps de survie sous Modèle C vrai (calibration parfaite pour évaluer SE(pente) et O/E)
-            t_ev = rng.exponential(scale=1.0 / (lam0 * np.exp(lp_c)))
-            t_cs = np.minimum(rng.exponential(scale=1.0 / lam_c, size=n_val), 36.0)
-            t_obs = np.minimum(t_ev, t_cs)
-            e_obs = (t_ev <= t_cs).astype(int)
-            ev12_counts.append(int(((t_obs <= 12.0) & (e_obs == 1)).sum()))
-            ev_tot_counts.append(int(e_obs.sum()))
+    for s_idx, (sname, target_d) in enumerate(scenario_targets):
+        cal = calibrated_scenarios[sname]
+        sig_add = cal["calibrated_sigma_add"]
+        h0_12_b = cal["h0_12_b"]
+        h0_12_c = cal["h0_12_c"]
 
-            # Pente de calibration (Cox univarié vectorisé sur lp_c)
-            slopes.append(fit_univariate_cox_slope(t_obs, e_obs, lp_c))
+        for n_idx, n_val in enumerate(grid_n):
+            rng = np.random.default_rng(20270224 + s_idx * 100 + n_idx)
+            slopes_all = np.empty(n_sims, dtype=float)
+            oe_all = np.empty(n_sims, dtype=float)
+            db_all = np.empty(n_sims, dtype=float)
+            se_p_all = np.empty(n_sims, dtype=float)
+            ev12_all = np.empty(n_sims, dtype=float)
+            evtot_all = np.empty(n_sims, dtype=float)
 
-            # O/E à 12 mois : (1 - S_KM(12)) / mean(1 - S_pred(12))
-            ord_t = np.argsort(t_obs, kind="mergesort")
-            ts_o, es_o = t_obs[ord_t], e_obs[ord_t]
-            ev_h = (ts_o <= 12.0) & (es_o == 1)
-            at_risk_arr = np.arange(n_val, 0, -1, dtype=float)[ev_h]
-            s_km = float(np.prod(1.0 - 1.0 / at_risk_arr)) if ev_h.any() else 1.0
-            s_pred_c = np.exp(-h0_12 * np.exp(np.clip(lp_c, -30.0, 30.0)))
-            s_pred_b = np.exp(-h0_12 * np.exp(np.clip(lp_b, -30.0, 30.0)))
-            oe_ratios.append((1.0 - s_km) / max(float((1.0 - s_pred_c).mean()), 1e-12))
+            for start in range(0, n_sims, batch_size):
+                end = min(start + batch_size, n_sims)
+                bs = end - start
+                # Effets aléatoires centre équilibrés (K=6 centres, σ_centre=0.12)
+                c_eff = rng.normal(0.0, sigma_center, size=(bs, k_centers))
+                c_eff -= c_eff.mean(axis=1, keepdims=True)
+                c_ids = np.arange(n_val) % k_centers
+                eta_ctr = c_eff[:, c_ids]
 
-            br_b, cb = brier_ipcw_12(t_obs, e_obs, s_pred_b, 12.0)
-            br_c, cc = brier_ipcw_12(t_obs, e_obs, s_pred_c, 12.0)
-            diff_i = cc - cb
-            dbriers.append(br_c - br_b)
-            se_dbriers.append(float(diff_i.std(ddof=1) / math.sqrt(n_val)))
+                lp_b = rng.normal(0.0, sigma_lp_b, size=(bs, n_val))
+                z_add = rng.normal(0.0, 1.0, size=(bs, n_val))
+                lp_c = lp_b + sig_add * z_add
 
-        slopes_a = np.asarray(slopes)
-        oe_a = np.asarray(oe_ratios)
-        db_a = np.asarray(dbriers)
-        se_db_emp = float(db_a.std(ddof=1))
-        se_slope = float(slopes_a.std(ddof=1))
-        se_oe = float(oe_a.std(ddof=1))
-        row: Dict[str, Any] = {
-            "n_validation": n_val,
-            "mean_events_12m": round(float(np.mean(ev12_counts)), 1),
-            "mean_events_total_36m": round(float(np.mean(ev_tot_counts)), 1),
-            "se_calib_slope": round(se_slope, 4),
-            "ci95_halfwidth_slope": round(1.96 * se_slope, 4),
-            "se_oe_12m": round(se_oe, 4),
-            "ci95_halfwidth_oe_12m": round(1.96 * se_oe, 4),
-            "mean_delta_brier12_under_alt": round(float(db_a.mean()), 5),
-            "emp_se_delta_brier12": round(se_db_emp, 5),
-            "ci95_halfwidth_delta_brier12": round(1.96 * se_db_emp, 5),
-        }
-        # Puissance pour rejeter H0: Δ >= -δ lorsque le vrai gain vaut Δ_true = -2*δ (ou moitié de largeur <= δ/2)
-        for dlt in deltas:
-            tag = f"delta_{int(round(dlt * 1000)):03d}"
-            # Précision : demi-largeur IC95 % <= δ (indépendant du scénario de taille d'effet)
-            row[f"precision_halfwidth_le_{tag}"] = bool(1.96 * se_db_emp <= dlt)
-            # Puissance si vrai gain = -1.5 * δ (borne sup IC95 % < -δ)
-            z_crit = 1.96
-            row[f"power_if_true_minus1p5x_{tag}"] = round(
-                float(stats.norm.cdf((0.5 * dlt) / max(se_db_emp, 1e-12) - z_crit)), 3
-            )
-        rows.append(row)
+                t_ev = rng.exponential(scale=1.0 / (lam0 * np.exp(np.clip(lp_c + eta_ctr, -20.0, 20.0))))
+                t_cs = np.minimum(rng.exponential(scale=1.0 / lam_c, size=(bs, n_val)), 36.0)
+                t_obs = np.minimum(t_ev, t_cs)
+                e_obs = (t_ev <= t_cs).astype(int)
+
+                ev12_all[start:end] = ((t_obs <= 12.0) & (e_obs == 1)).sum(axis=1)
+                evtot_all[start:end] = e_obs.sum(axis=1)
+
+                sl, oe, db, sp = _fast_survival_metrics_batch(t_obs, e_obs, lp_b, lp_c, h0_12_b, h0_12_c, 12.0)
+                slopes_all[start:end] = sl
+                oe_all[start:end] = oe
+                db_all[start:end] = db
+                se_p_all[start:end] = sp
+
+            se_slope = float(slopes_all.std(ddof=1))
+            se_oe = float(oe_all.std(ddof=1))
+            emp_se_db = float(db_all.std(ddof=1))
+            mean_se_p = float(se_p_all.mean())
+            upper_95 = db_all + 1.96 * se_p_all
+            lower_95 = db_all - 1.96 * se_p_all
+            calib_ok = (oe_all >= 0.85) & (oe_all <= 1.15) & (slopes_all >= 0.80) & (slopes_all <= 1.25)
+
+            rows.append({
+                "scenario": sname,
+                "target_delta_brier12": target_d,
+                "n_validation": n_val,
+                "n_sims": n_sims,
+                "mean_events_12m": round(float(ev12_all.mean()), 1),
+                "mean_events_total_36m": round(float(evtot_all.mean()), 1),
+                "se_calib_slope": round(se_slope, 4),
+                "ci95_halfwidth_slope": round(1.96 * se_slope, 4),
+                "se_oe_12m": round(se_oe, 4),
+                "ci95_halfwidth_oe_12m": round(1.96 * se_oe, 4),
+                "mean_delta_brier12": round(float(db_all.mean()), 5),
+                "emp_se_delta_brier12": round(emp_se_db, 5),
+                "mean_paired_se_delta_brier12": round(mean_se_p, 5),
+                "se_ratio_paired_over_emp": round(mean_se_p / max(emp_se_db, 1e-12), 3),
+                "ci95_halfwidth_delta_brier12": round(1.96 * emp_se_db, 5),
+                "precision_halfwidth_le_delta_010": bool(1.96 * emp_se_db <= 0.010),
+                "emp_power_primary_brier_only_delta_010": round(float((upper_95 < -0.010).mean()), 4),
+                "emp_power_primary_joint_calib_delta_010": round(float(((upper_95 < -0.010) & calib_ok).mean()), 4),
+                "emp_prob_rule_out_delta_010": round(float((lower_95 > -0.010).mean()), 4),
+                "emp_power_primary_brier_only_delta_015": round(float((upper_95 < -0.015).mean()), 4),
+                "emp_power_primary_joint_calib_delta_015": round(float(((upper_95 < -0.015) & calib_ok).mean()), 4),
+                "emp_prob_calib_ok": round(float(calib_ok.mean()), 4),
+            })
 
     df_grid = pd.DataFrame(rows)
-    n_val_slope_015 = int(df_grid.loc[df_grid["se_calib_slope"] <= 0.15, "n_validation"].min())
-    n_val_oe_010 = int(df_grid.loc[df_grid["ci95_halfwidth_oe_12m"] <= 0.10, "n_validation"].min())
-    n_val_brier_010 = int(df_grid.loc[df_grid["ci95_halfwidth_delta_brier12"] <= 0.010, "n_validation"].min())
+
+    def _first_n(sub: pd.DataFrame, mask: pd.Series) -> int | None:
+        hits = sub.loc[mask, "n_validation"]
+        return int(hits.min()) if len(hits) > 0 else None
+
+    df_targ = df_grid[df_grid["scenario"] == "target_1p5x_minus_0_0150"]
+    df_strg = df_grid[df_grid["scenario"] == "strong_2p0x_minus_0_0200"]
+    df_null = df_grid[df_grid["scenario"] == "null_0_000"]
+
+    n_val_slope_015 = _first_n(df_targ, df_targ["se_calib_slope"] <= 0.15)
+    n_val_oe_010 = _first_n(df_targ, df_targ["ci95_halfwidth_oe_12m"] <= 0.10)
+    n_val_brier_010 = _first_n(df_targ, df_targ["ci95_halfwidth_delta_brier12"] <= 0.010)
+
+    n_pow80_1p5_brier = _first_n(df_targ, df_targ["emp_power_primary_brier_only_delta_010"] >= 0.80)
+    n_pow80_1p5_joint = _first_n(df_targ, df_targ["emp_power_primary_joint_calib_delta_010"] >= 0.80)
+    n_pow80_2p0_brier = _first_n(df_strg, df_strg["emp_power_primary_brier_only_delta_010"] >= 0.80)
+    n_pow80_2p0_joint = _first_n(df_strg, df_strg["emp_power_primary_joint_calib_delta_010"] >= 0.80)
+
+    r309_targ = df_targ[df_targ["n_validation"] == 309].iloc[0]
+    r1000_null = df_null[df_null["n_validation"] == 1000].iloc[0]
+
+    # Nettoyer les clés internes h0_12_b/h0_12_c avant export JSON (ou les conserver arrondies proprement)
+    scenarios_export = {
+        k: {sk: (round(sv, 6) if isinstance(sv, float) else sv) for sk, sv in v.items()}
+        for k, v in calibrated_scenarios.items()
+    }
 
     summary = {
-        "methodology": "Independent prospective sizing (Riley et al. Stat Med 2019 for dev; Riley et al. Stat Med 2022 PMID 34915593 simulation for survival external validation)",
+        "methodology": (
+            "Development: analytical formulas of Riley et al. (Stat Med 2019, PMID 30357870) giving total participants n. "
+            "External validation: project-specific Monte Carlo simulation informed by the external validation precision "
+            "principles of Riley et al. (Stat Med 2022, PMID 34915593); not a direct reproduction of a published Riley 2022 formula."
+        ),
         "uses_b1_observed_effects": False,
         "clinical_assumptions_independent_of_b1": {
             "surv_12m_resected_pdac": 0.72,
             "early_censoring_before_12m": 0.10,
             "admin_censoring_months": 36.0,
-            "candidate_parameters_model_C": p_params,
+            "n_centers": k_centers,
+            "center_log_hazard_sd": sigma_center,
+            "candidate_parameters_model_C_base": 8,
             "anticipated_cox_snell_r2": r2_cs,
             "target_shrinkage_dev": s_target,
+            "event_fraction_36m_assumption": event_frac_36m_assumption,
             "reference_model_lp_sd": sigma_lp_b,
-            "n_monte_carlo_sims_per_N": n_sims,
+            "n_monte_carlo_sims_per_cell": n_sims,
+            "grid_n_validation": grid_n,
         },
+        "calibrated_scenarios": scenarios_export,
         "development_minimum": {
-            "n_dev_criterion1_shrinkage_0_90": n_dev_shrink,
-            "n_dev_criterion2_optimism_0_05": n_dev_opt,
-            "n_dev_criterion3_risk_12m_margin_0_05": n_dev_risk,
-            "recommended_n_dev_min": n_dev_min,
-            "expected_events_total_in_dev": int(round(n_dev_min * 0.56)),
+            "unit": "participants",
+            "p_parameters": 8,
+            "n_dev_criterion1_shrinkage_0_90": base_dev["n_dev_criterion1_shrinkage_0_90"],
+            "n_dev_criterion2_optimism_0_05": base_dev["n_dev_criterion2_optimism_0_05"],
+            "n_dev_criterion3_risk_12m_margin_0_05": base_dev["n_dev_criterion3_risk_12m_margin_0_05"],
+            "recommended_n_dev_min": base_dev["recommended_n_dev_min"],
+            "expected_events_total_in_dev": base_dev["projected_events_36m_at_56pct_assumption"],
+            "events_note": "Conditional projection assuming 56% cumulative event rate over 36 months; NOT a confusion between participants and events.",
         },
-        "external_validation_minimum": {
+        "development_sensitivity_by_p": dev_sens_rows,
+        "exploratory_precision_floors": {
+            "label": "EXPLORATORY_PRECISION_FLOORS_ONLY_NOT_ADEQUATE_POWER",
+            "warning": "These sample sizes target selected precision thresholds only; they do NOT guarantee >=80% power for the primary decision rule CI95%_upper(ΔBrier_12m) < -δ.",
             "n_val_for_calib_slope_SE_le_0_15": n_val_slope_015,
             "n_val_for_OE_12m_halfwidth_le_0_10": n_val_oe_010,
             "n_val_for_delta_brier12_halfwidth_le_0_010": n_val_brier_010,
-            "recommended_n_val_min_combined": max(n_val_slope_015, n_val_oe_010, n_val_brier_010),
+        },
+        "primary_rule_power_thresholds_delta_010": {
+            "rule": "CI95%_upper(ΔBrier_12m) < -0.010 (joint rule also requires O/E in [0.85, 1.15] and slope in [0.80, 1.25])",
+            "n_val_for_80pct_power_under_1p5x_delta_brier_only": n_pow80_1p5_brier,
+            "n_val_for_80pct_power_under_1p5x_delta_joint_calib": n_pow80_1p5_joint,
+            "n_val_for_80pct_power_under_2p0x_delta_brier_only": n_pow80_2p0_brier,
+            "n_val_for_80pct_power_under_2p0x_delta_joint_calib": n_pow80_2p0_joint,
+            "null_type1_error_at_1000_brier_only": float(r1000_null["emp_power_primary_brier_only_delta_010"]),
+            "null_type1_error_at_1000_joint_calib": float(r1000_null["emp_power_primary_joint_calib_delta_010"]),
+            "null_prob_rule_out_at_1000": float(r1000_null["emp_prob_rule_out_delta_010"]),
+            "prodige24_n309_snapshot_under_1p5x_delta": {
+                "n_validation": 309,
+                "ci95_halfwidth_delta_brier12": float(r309_targ["ci95_halfwidth_delta_brier12"]),
+                "ci95_halfwidth_oe_12m": float(r309_targ["ci95_halfwidth_oe_12m"]),
+                "emp_power_brier_only_delta_010": float(r309_targ["emp_power_primary_brier_only_delta_010"]),
+                "emp_power_joint_calib_delta_010": float(r309_targ["emp_power_primary_joint_calib_delta_010"]),
+            },
         },
         "proposed_minimal_useful_margin_delta": {
             "candidate_delta_brier12": 0.010,
@@ -454,6 +728,7 @@ def compute_riley_development_and_validation_sizing() -> Tuple[pd.DataFrame, Dic
                 "adding a standardized molecular assay on top of routine surgical pathology + histological stroma."
             ),
             "requires_clinician_signoff_before_lock": True,
+            "fallback_if_unsigned": "If clinicians do not formally validate δ=0.010 prior to lock, remove δ from the decision rule and report continuous estimation with CI95%.",
         },
     }
     return df_grid, summary
@@ -530,7 +805,11 @@ def main() -> int:
     print("  abs_diff_brier12_val:", inv["unpenalized_cox_equivalence"]["abs_diff_brier12_val"])
     print("  l2_penalized_diff:", inv["expected_non_equivalence_controls"]["l2_penalized_max_abs_diff_surv12"])
     print("  histology_diff:", inv["expected_non_equivalence_controls"]["independent_histology_vs_rna_max_abs_diff_surv12"])
-    print("Riley sizing summary:", json.dumps(sizing["development_minimum"]), json.dumps(sizing["external_validation_minimum"]))
+    print("Calibrated scenarios:", json.dumps(sizing["calibrated_scenarios"], indent=2))
+    print("Development minimum:", json.dumps(sizing["development_minimum"]))
+    print("Development sensitivity by p:", json.dumps(sizing["development_sensitivity_by_p"], indent=2))
+    print("Exploratory precision floors:", json.dumps(sizing["exploratory_precision_floors"]))
+    print("Primary rule power thresholds (delta=0.010):", json.dumps(sizing["primary_rule_power_thresholds_delta_010"], indent=2))
     print(df_grid.to_string(index=False))
     return 0
 

@@ -559,11 +559,48 @@ class TestV224ProspectiveH1InvarianceSizingAndH4Contract(unittest.TestCase):
     def test_v224_h1_riley_sample_size_and_gpl13667_probe_qc_artifacts(self):
         sizing = json.loads((ROOT / "study_c" / "design_artifacts" / "h1_riley_sample_size_summary.json").read_text(encoding="utf-8"))
         self.assertFalse(sizing["uses_b1_observed_effects"])
-        self.assertGreaterEqual(sizing["development_minimum"]["recommended_n_dev_min"], 500)
-        self.assertGreaterEqual(sizing["external_validation_minimum"]["n_val_for_delta_brier12_halfwidth_le_0_010"], 350)
+        self.assertIn("not a direct reproduction", sizing["methodology"])
+        self.assertEqual(sizing["development_minimum"]["unit"], "participants")
+        self.assertEqual(sizing["development_minimum"]["recommended_n_dev_min"], 560)
+        dev_sens = sizing["development_sensitivity_by_p"]
+        self.assertEqual([r["p_parameters"] for r in dev_sens], [8, 9, 10, 11])
+        self.assertTrue(all(a["recommended_n_dev_min"] < b["recommended_n_dev_min"] for a, b in zip(dev_sens, dev_sens[1:])))
+
+        # Strict separation between exploratory precision floors and primary rule power thresholds
+        self.assertIn("exploratory_precision_floors", sizing)
+        self.assertIn("primary_rule_power_thresholds_delta_010", sizing)
+        self.assertEqual(sizing["exploratory_precision_floors"]["label"], "EXPLORATORY_PRECISION_FLOORS_ONLY_NOT_ADEQUATE_POWER")
+        pwr = sizing["primary_rule_power_thresholds_delta_010"]
+        self.assertLess(pwr["null_type1_error_at_1000_brier_only"], 0.05)
+        self.assertLess(pwr["null_type1_error_at_1000_joint_calib"], 0.05)
+        self.assertEqual(pwr["prodige24_n309_snapshot_under_1p5x_delta"]["n_validation"], 309)
+
         df_grid = pd.read_csv(ROOT / "study_c" / "design_artifacts" / "h1_riley_sample_size_grid.csv")
-        self.assertEqual(len(df_grid), 6)
-        self.assertTrue((df_grid["se_calib_slope"].diff().dropna() < 0).all())
+        self.assertEqual(len(df_grid), 40)
+        self.assertEqual(
+            set(df_grid["scenario"].unique()),
+            {"null_0_000", "submargin_minus_0_0075", "target_1p5x_minus_0_0150", "strong_2p0x_minus_0_0200"},
+        )
+        self.assertIn(309, set(df_grid["n_validation"]))
+        self.assertIn(2500, set(df_grid["n_validation"]))
+        df_null = df_grid[df_grid["scenario"] == "null_0_000"]
+        self.assertTrue((df_null["emp_power_primary_brier_only_delta_010"] < 0.05).all())
+        df_targ = df_grid[df_grid["scenario"] == "target_1p5x_minus_0_0150"].sort_values("n_validation")
+        self.assertGreater(
+            float(df_targ[df_targ["n_validation"] == 2500]["emp_power_primary_brier_only_delta_010"].iloc[0]),
+            float(df_targ[df_targ["n_validation"] == 350]["emp_power_primary_brier_only_delta_010"].iloc[0]),
+        )
+        self.assertTrue((df_targ["se_calib_slope"].diff().dropna() < 0).all())
+        df_strg = df_grid[df_grid["scenario"] == "strong_2p0x_minus_0_0200"]
+        self.assertGreaterEqual(
+            float(df_strg[df_strg["n_validation"] == 2500]["emp_power_primary_brier_only_delta_010"].iloc[0]),
+            0.80,
+        )
+
+        # Unsent PRODIGE-24 draft check
+        draft_txt = (ROOT / "study_c" / "PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md").read_text(encoding="utf-8")
+        self.assertIn("NON ENVOYÉ", draft_txt)
+        self.assertIn("UNSENT DRAFT", draft_txt)
 
         qc = json.loads((ROOT / "study_c" / "design_artifacts" / "gpl13667_12probes_annotation_qc.json").read_text(encoding="utf-8"))
         self.assertTrue(qc["analytical_qc_only_no_survival_data"])
