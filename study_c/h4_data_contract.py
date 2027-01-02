@@ -126,6 +126,23 @@ def verify_expression_matrix_contract(
     }
 
 
+def _checked_ids(values: Iterable[Any], field: str, *, allow_empty: bool = False) -> list[str]:
+    """Validate before conversion. Reject padding instead of altering an identifier."""
+    if isinstance(values, (str, bytes)):
+        raise DataContractError(f"Expected a collection of IDs in {field}")
+    checked = []
+    for raw in values:
+        if not pd.api.types.is_scalar(raw) or pd.isna(raw):
+            raise DataContractError(f"Missing or invalid ID in {field}")
+        value = str(raw)
+        if not value or value.strip() != value:
+            raise DataContractError(f"Empty ID or leading/trailing whitespace in {field}")
+        checked.append(value)
+    if not checked and not allow_empty:
+        raise DataContractError(f"Empty set of IDs in {field}")
+    return checked
+
+
 def verify_clinical_contract(
     df: pd.DataFrame,
     patient_id_col: str,
@@ -138,23 +155,17 @@ def verify_clinical_contract(
         if col not in df.columns:
             raise DataContractError(f"Missing required clinical column: '{col}'")
 
-    pids = df[patient_id_col].astype(str)
-    sids = df[sample_id_col].astype(str)
-    if pids.isna().any() or (pids.str.strip() == "").any():
-        raise DataContractError(f"Empty/missing IDs in '{patient_id_col}'")
-    if sids.isna().any() or (sids.str.strip() == "").any():
-        raise DataContractError(f"Empty/missing IDs in '{sample_id_col}'")
-    if not pids.is_unique:
-        dups = sorted(pids[pids.duplicated()].unique().tolist())[:5]
-        raise DataContractError(f"Non-unique patient IDs in '{patient_id_col}': {dups}")
-    if not sids.is_unique:
-        dups = sorted(sids[sids.duplicated()].unique().tolist())[:5]
-        raise DataContractError(f"Non-unique sample IDs in '{sample_id_col}': {dups}")
+    pids = _checked_ids(df[patient_id_col], patient_id_col)
+    sids = _checked_ids(df[sample_id_col], sample_id_col)
+    if len(set(pids)) != len(pids):
+        raise DataContractError(f"Non-unique patient IDs in '{patient_id_col}'")
+    if len(set(sids)) != len(sids):
+        raise DataContractError(f"Non-unique sample IDs in '{sample_id_col}'")
 
-    forb = {str(x) for x in forbidden_overlap_ids}
-    overlap = sorted(set(pids).intersection(forb) | set(sids).intersection(forb))
+    forb = set(_checked_ids(forbidden_overlap_ids, "forbidden", allow_empty=True))
+    overlap = (set(pids) | set(sids)) & forb
     if overlap:
-        raise DataContractError(f"Forbidden patient/sample overlap detected ({len(overlap)} IDs): {overlap[:5]}")
+        raise DataContractError(f"Forbidden patient/sample overlap detected ({len(overlap)} IDs)")
 
     missing_summary: Dict[str, int] = {}
     for col, allowed in allowed_categories.items():
@@ -185,11 +196,11 @@ def verify_clinical_contract(
 
 
 def verify_disjoint_splits(dev_ids: Iterable[str], eval_ids: Iterable[str]) -> Dict[str, Any]:
-    s_dev = {str(x) for x in dev_ids}
-    s_eval = {str(x) for x in eval_ids}
+    s_dev = set(_checked_ids(dev_ids, "development"))
+    s_eval = set(_checked_ids(eval_ids, "evaluation"))
     shared = sorted(s_dev.intersection(s_eval))
     if shared:
-        raise DataContractError(f"Development/evaluation leakage detected ({len(shared)} shared IDs): {shared[:5]}")
+        raise DataContractError(f"Development/evaluation leakage detected ({len(shared)} shared IDs)")
     return {"n_dev": len(s_dev), "n_eval": len(s_eval), "shared": 0, "status": "DISJOINT_OK"}
 
 
