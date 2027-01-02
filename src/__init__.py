@@ -1,3 +1,7 @@
-"""T_log Scientific Pipeline (v2.20.0) — Reproducible Longitudinal, Omics, and Therapeutic Audit."""
+"""T_log Scientific Pipeline — Reproducible Longitudinal, Omics, and Methodological Audit.
 
-__version__ = "2.20.0"
+Package distribution version matches the release metadata (v2.24.1).
+Historical frozen outputs retain their own run-time version labels.
+"""
+
+__version__ = "2.24.1"

@@ -1,14 +1,14 @@
-# T_log Scientific Pipeline — Référence de recherche (`v2.24.0`)
+# T_log Scientific Pipeline — Référence de recherche (`v2.24.1`)
 
 [![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-2.24.0-blue)
+![Version](https://img.shields.io/badge/version-2.24.1-blue)
 ![Monolithe](https://img.shields.io/badge/Monolithe-2.17.0_intact-green)
-![Tests](https://img.shields.io/badge/pytest-80%2F80_passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-122%2F122_passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 **English readers**: see **[`ENGLISH.md`](ENGLISH.md)** and the bilingual research synthesis **[`LIVRE_BLANC_TLOG_v2.24.0.md`](LIVRE_BLANC_TLOG_v2.24.0.md)**.
 
-Cette **référence documentaire de recherche `v2.24.0`** réunit les analyses reproductibles du cadre théorique **$T_{\log}$**, le **Monolithe canonique 2.17.0** intact, l'**audit indépendant (`audit_independent/`)**, les études Stage B/C et les audits H1–H4. Elle conserve l'erratum correctif `v2.23.1` et ses sources historiques sans les réécrire.
+Cette **révision corrective logicielle et documentaire `v2.24.1`** préserve intégralement `v2.24.0` (`e8ff45d`), `v2.23.1` (`9cf7286`), `v2.23.0` (`ed74c31`), `v2.22.0` (`10e9d60`) et le **Monolithe canonique 2.17.0** intact. Elle corrige la validation des identifiants dans le contrat **H4**, précise la formulation des comparateurs alternatifs **H3b**, sépare les populations principale (`INHBA`) et secondaire (`COL1A1`/`POSTN`) de faisabilité **H1** (avec brouillon APGI Markdown non envoyé), introduit la **Porte 0 mathématique H5** (géométrie spatiale multi-échelle + contre-exemple rationnel exact `16×16`) et harmonise les métadonnées de diffusion/citation en **`2.24.1`**.
 
 > **Conclusion claire (aucun remède ni supériorité prédictive démontrés)**
 > - **Pancréas (`E-MTAB-6134`, `284` PDAC complets / `309`, `177` décès ; `Belgium` `79`, `57` OS dont `19 ≤ 12 mois` ; matrice EBI canonique complète `258 Mo`, `5/5` sondes `COL1A1`)** : `INHBA` corrèle à `r = 0.7490` (`0.7416` en `v2.23.0` tronquée `4/5`) avec le stroma `COL1A1/POSTN` ; son utilité prédictive additionnelle au-delà de la clinique et du stroma reste **non démontrée dans les conditions étudiées** (`HR = 0.8923 [0.7027–1.1331], p = 0.3499` ; `ΔBrier_12m = −0.00255 [−0.01012; +0.00377]`, rotation exploratoire 4 centres : `4/4` IC95 % incluant `0`).
@@ -36,12 +36,13 @@ Cette **référence documentaire de recherche `v2.24.0`** réunit les analyses r
 | **Clôture H2 r10, audit des fenêtres et plafond exact (FR/EN)** | [Rapport et preuve](study_c/H2_AUDIT_R10_FR_EN.md) · [Script](study_c/audit_h2_ltstdb.py) · [Résultats agrégés](study_c/design_artifacts/h2_r9_audit.json) |
 | **H3 r11, preuve, simulations, comparateurs et reproduction (FR/EN)** | [Rapport](study_c/H3_RESULTS_R11_FR_EN.md) · [Plan daté](study_c/H3_PLAN_R11_FR_EN.md) · [Preuve analytique](study_c/H3_PROOF_R11_FR_EN.md) · [Tests](tests/test_h3_synthetic.py) |
 | **H3b r12, benchmark à budget égal (FR/EN)** | [Résultats](study_c/H3B_RESULTS_R12_FR_EN.md) · [Plan publié avant calcul](study_c/H3B_PLAN_R12_FR_EN.md) · [Code](study_c/run_h3b_matched_benchmark.py) · [Tests](tests/test_h3b_matched.py) |
-| **H1 pancréas, faisabilité externe (FR/EN)** | [PRODIGE-24 / PA.6](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [voies d’accès mises à jour](study_c/H1_EXTERNAL_COHORT_UPDATE_2027_FR_EN.md) · [demande agrégée, brouillon non envoyé](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) |
+| **H1 pancréas, faisabilité externe (FR/EN)** | [PRODIGE-24 / PA.6](study_c/H1_PRODIGE24_FEASIBILITY_R11_FR_EN.md) · [voies d’accès mises à jour](study_c/H1_EXTERNAL_COHORT_UPDATE_2027_FR_EN.md) · [brouillon APGI non envoyé](study_c/APGI_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) · [brouillon PRODIGE-24 non envoyé](study_c/PRODIGE24_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md) |
+| **H5 Porte 0, géométrie spatiale multi-échelle (FR/EN)** | [Note FR](study_c/H5_PORTE_0_FR.md) · [Gate 0 EN](study_c/H5_GATE_0_EN.md) · [Contre-exemple exact 16×16](study_c/h5_gate0_counterexample.py) · [Tests](tests/test_h5_gate0_counterexample.py) |
 | **Inventaire exact du périmètre des données en Git & licences** | 👉 **[data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md)** |
 | **Standalone English overview** | 👉 **[ENGLISH.md](ENGLISH.md)** |
 | **Vérifier le statut daté du protocole Étape B (`3d9bbe5`)** | 👉 **[study_b/PROTOCOL_STATUS_v2.23.1.md](study_b/PROTOCOL_STATUS_v2.23.1.md)** |
 | **Vérifier le lien Théorème ↔ Monolithe 2.17.0 ↔ Code ↔ Tests** | 👉 **[TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md](TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md)** |
-| **Versions historiques préservées (immuables)** | 👉 **[v2.23.0 (`ed74c31`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.23.0)** · **[v2.22.0 (`10e9d60`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.22.0)** · **[theoreme-tlog-archive](https://github.com/FindPrint/theoreme-tlog-archive)** |
+| **Versions historiques préservées (immuables)** | 👉 **[v2.24.0 (`e8ff45d`)](https://github.com/FindPrint/tlog-scientific-v2.18/tree/v2.24.0)** · **[v2.23.1 (`9cf7286`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.23.1)** · **[v2.23.0 (`ed74c31`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.23.0)** · **[v2.22.0 (`10e9d60`)](https://github.com/FindPrint/tlog-scientific-v2.18/releases/tag/v2.22.0)** · **[theoreme-tlog-archive](https://github.com/FindPrint/theoreme-tlog-archive)** |
 
 ---
 
@@ -94,24 +95,24 @@ Remove-Item -Force study_b\results\*
 
 ---
 
-## Organisation du dépôt (`v2.24.0`)
+## Organisation du dépôt (`v2.24.1`)
 
 ```text
 tlog-scientific-v2.18/
 ├── README.md / ENGLISH.md                       # Points d'entrée FR et EN
 ├── LIVRE_BLANC_TLOG_v2.24.0.md                  # Synthèse bilingue de référence H1–H4
 ├── LIVRE_BLANC_TLOG_v2.23.1.md                  # Livre Blanc historique + table maîtresse
-├── ERRATUM_ET_VERSIONS_v2.23.1.md               # Les 8 corrections + réconciliation v2.22/v2.23 + H1–H4
+├── ERRATUM_ET_VERSIONS_v2.23.1.md               # Les 9 corrections (P0–P8) + réconciliation v2.22/v2.23 + H1–H4
 ├── TABLE_CORRESPONDANCE_THEOREME_MONOLITHE.md   # Équations ↔ Monolithe 2.17.0 ↔ Code ↔ Tests
 ├── METHODOLOGIE_ET_LIMITES.md                   # Fondements, confusions & séparation épistémique
 ├── audit_independent/                           # Audit externe complet de la v2.22.0 (référence 10e9d60)
 ├── study_b/                                     # fetch_stage_b_sources.py, scripts B1/B2 corrigés, results/ (12), historical/
-├── study_c/                                     # H1 accès/faisabilité, H2 LTSTDB, H3/H3b synthétique, H4
+├── study_c/                                     # H1 accès/faisabilité, H2 LTSTDB, H3/H3b synthétique, H4, H5 Porte 0
 ├── scripts/verify_ci_contract.py                # Vérificateur strict (SHA-256 de référence, entiers/catégories exacts + max_rel_raw)
 ├── monolithe/Monolithe_2_17_0_Theoreme_Tlog.py  # Monolithe 2.17.0 original intact (SHA-256 dab8ea82...)
 ├── SHA256SUMS.txt                               # Empreintes amont strictes
 ├── RESULTS_SHA256SUMS_v2.23.0.txt               # 26 sorties principales results/
 ├── STAGE_B_SHA256SUMS_v2.23.1.txt               # 12 sorties agrégées study_b/results/
 ├── STAGE_C_SHA256SUMS_v2.24.0.txt               # 3 sorties agrégées study_c/results/
-└── tests/                                        # Tests automatisés des étapes A à C et de l’audit H2
+└── tests/                                        # Tests automatisés (Stages A–C, H1–H5 & cohérence des métadonnées)
 ```

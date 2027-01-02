@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-title: "T_log Scientific Pipeline — Corrective Erratum v2.23.1 (Monolithe 2.17.0, Counter-Audit Fixes for B1/B2, Both-Sex Device Control, Ischemia Audit, & Dual-OS Reproducibility)"
+title: "T_log Scientific Pipeline — Corrective Software & Documentary Release v2.24.1 (Monolithe 2.17.0 intact, H1–H4, H4 ID Contract Fix, & H5 Spatial-Scale Gate 0)"
 message: "If you use this software or audit framework, please cite this metadata."
 type: software
 authors:
   - alias: "FindPrint"
 repository-code: "https://github.com/FindPrint/tlog-scientific-v2.18"
 url: "https://github.com/FindPrint/tlog-scientific-v2.18"
-version: "2.23.1"
-date-released: "2027-01-01"
+version: "2.24.1"
+date-released: "2027-01-02"
 license: "MIT"
 keywords:
   - T_log

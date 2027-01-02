@@ -1,5 +1,7 @@
 # T_log Scientific Pipeline · Référence de recherche v2.24.0
 
+> **Note de mise à jour `v2.24.1` (`2027-01-02`) / `v2.24.1` update note** : cette synthèse `v2.24.0` (`e8ff45d`, CI `53210668067` `6/6`, distincte de la CI `r12` `53207506950` `6/6`) est conservée intacte comme référence historique. La révision corrective `v2.24.1` (voir [`CHANGELOG.md`](CHANGELOG.md)) corrige la validation des identifiants **H4** (`h4_data_contract.py`), précise la formulation des enrichissements alternatifs **H3b**, sépare les populations principale (`C` vs `B`, `INHBA`) et secondaire (`D0`/`D+`, `COL1A1`/`POSTN`) de faisabilité **H1** (avec brouillon APGI Markdown non envoyé), ajoute la **Porte 0 H5** ([FR](study_c/H5_PORTE_0_FR.md) / [EN](study_c/H5_GATE_0_EN.md)) et harmonise les métadonnées de diffusion/citation en `2.24.1`.
+
 **Synthèse bilingue / Bilingual research synthesis**
 
 **État / Status:** release documentaire de recherche. Le protocole H1 reste en brouillon de faisabilité.

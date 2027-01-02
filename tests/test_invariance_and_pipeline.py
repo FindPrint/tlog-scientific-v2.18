@@ -482,8 +482,19 @@ class TestOption1NonlinearBenchmarkAndOption2Survival3D(unittest.TestCase):
 
     def test_zenodo_metadata_valid_json(self):
         z = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(z["version"], "2.23.1")
+        self.assertEqual(z["version"], "2.24.1")
         self.assertEqual(z["license"], "MIT")
+        cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        self.assertIn('version: "2.24.1"', cff)
+        pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn('version = "2.24.1"', pyproject)
+        import src as pkg_src
+        self.assertEqual(pkg_src.__version__, "2.24.1")
+        english = (ROOT / "ENGLISH.md").read_text(encoding="utf-8")
+        self.assertEqual(english.count("study_c/run_h3_synthetic.py --check"), 1)
+        apgi = (ROOT / "study_c" / "APGI_FEASIBILITY_INVENTORY_REQUEST_DRAFT_FR_EN.md").read_text(encoding="utf-8")
+        self.assertIn("NON ENVOYÉ", apgi)
+        self.assertIn("UNSENT DRAFT", apgi)
 
     def test_pdb_3d_structural_audit_prmt5_wdr77(self):
         d = json.loads((ROOT / "data" / "biomed_evidence" / "pdb_prmt5_wdr77_structural_audit.json").read_text(encoding="utf-8"))
