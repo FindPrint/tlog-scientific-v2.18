@@ -3,7 +3,7 @@
 [![CI Reproducible Pipeline](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml/badge.svg)](https://github.com/FindPrint/tlog-scientific-v2.18/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/version-2.24.1-blue)
 ![Monolithe](https://img.shields.io/badge/Monolithe-2.17.0_intact-green)
-![Tests](https://img.shields.io/badge/pytest-122%2F122_passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-128%2F128_passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 **English readers**: see **[`ENGLISH.md`](ENGLISH.md)** and the bilingual research synthesis **[`LIVRE_BLANC_TLOG_v2.24.0.md`](LIVRE_BLANC_TLOG_v2.24.0.md)**.
@@ -48,7 +48,7 @@ Cette **révision corrective logicielle et documentaire `v2.24.1`** préserve in
 
 ## Reproduire intégralement (pipeline principal + Étapes B et C)
 
-> **Périmètre exact des données en Git** : les données sources individuelles des études B1/B2 (`inputs_stage_b/`) et de la future `v2.24.0` sont strictement exclues de Git. Cinq extractions publiques historiques dé-identifiées TCGA/CPTAC (`889` lignes avec identifiants d'étude) restent conservées dans `data/biomed_evidence/` pour la reproductibilité des versions `v2.21–v2.23` et sont documentées avec leurs licences dans [`DATA_SCOPE_AND_LICENSES.md`](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md).
+> **Périmètre exact des données en Git** : les données sources individuelles des études B1/B2 (`inputs_stage_b/`) et du programme prospectif H1 sont strictement exclues de Git. Cinq extractions publiques historiques dé-identifiées TCGA/CPTAC (`889` lignes avec identifiants d'étude) restent conservées dans `data/biomed_evidence/` pour la reproductibilité des versions `v2.21–v2.23` et sont documentées avec leurs licences dans [`DATA_SCOPE_AND_LICENSES.md`](data/biomed_evidence/DATA_SCOPE_AND_LICENSES.md).
 
 ```bash
 # Linux / macOS (.venv)
@@ -56,7 +56,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip install -e ".[h2]"
 sha256sum -c SHA256SUMS.txt
-rm -rf results/* && .venv/bin/python reproduce.py && .venv/bin/pytest -v
+rm -rf results/* && .venv/bin/python reproduce.py && .venv/bin/python -m pytest -v
 .venv/bin/python scripts/verify_ci_contract.py --manifest RESULTS_SHA256SUMS_v2.23.0.txt --target-dir results --label MainResults
 .venv/bin/python study_b/fetch_stage_b_sources.py
 rm -rf study_b/results/* && .venv/bin/python study_b/run_stage_b1_pancreas_emtab6134.py && .venv/bin/python study_b/run_stage_b2_tlog_flow_ltstdb.py

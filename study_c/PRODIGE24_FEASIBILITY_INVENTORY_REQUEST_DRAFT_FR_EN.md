@@ -33,10 +33,12 @@
 
 > Bonjour,
 >
-> Nous préparons une étude académique de validation externe secondaire d'un modèle pronostique postopératoire de l'adénocarcinome canalaire du pancréas (PDAC), entièrement figé avant application. Avant toute demande formelle d'accès à des données individuelles, pourriez-vous nous indiquer si votre équipe peut fournir un **inventaire strictement agrégé et non individuel** de la cohorte PRODIGE-24/CCTG PA6 et de ses matériels associés ?
+> Nous préparons une étude académique de validation externe secondaire d'un modèle pronostique postopératoire de l'adénocarcinome canalaire du pancréas (PDAC). Le modèle sera figé avant évaluation. Avant toute demande formelle d'accès à des données individuelles, pourriez-vous nous indiquer si votre équipe peut fournir un **inventaire strictement agrégé et non individuel** de la cohorte PRODIGE-24/CCTG PA6 et de ses matériels associés ?
+>
+> Merci de masquer les petits effectifs et les totaux permettant de les déduire. Si la ventilation est impossible, un total global suffit.
 >
 > Nous souhaiterions connaître, **par bras de traitement (`gemcitabine` / `mFOLFIRINOX`) et par centre** (sans aucune date individuelle ni identifiant), en séparant les deux populations ci-dessous afin d'éviter d'exclure inutilement des participants de l'analyse principale :
-> 1. **Population principale H1 (`C` vs `B`, et `C` vs `A`)** : le nombre de sujets uniques (PDAC canalaire réséqué d'emblée R0/R1 sans traitement néoadjuvant) disposant simultanément d'une expression quantifiable d'**`INHBA`** (`ENSG00000122641`, en distinguant **RNA-seq** et éventuelles **puces/microarrays** avec déduplication des personnes), de lames **HES** / images WSI exploitables pour une quantification stromale indépendante (et de la **compatibilité HES vs H&E**), et des variables cliniques complètes ;
+> 1. **Population principale H1 (`C` vs `B` principal, `C` vs `A` secondaire sur les mêmes personnes)** : le nombre de sujets uniques (PDAC canalaire réséqué d'emblée R0/R1 sans traitement néoadjuvant) disposant simultanément d'une expression quantifiable d'**`INHBA`** (`ENSG00000122641`, en distinguant **RNA-seq** et éventuelles **puces/microarrays** avec déduplication des personnes), de lames **HES** / images WSI exploitables pour une quantification stromale indépendante (et de la **compatibilité HES vs H&E**), et des variables cliniques complètes ;
 > 2. **Sous-ensemble secondaire H1 (`D0` / `D+`)** : parmi la population principale ci-dessus, combien disposent également de mesures compatibles pour **`COL1A1`** et **`POSTN`** ;
 > 3. la **définition exacte et la disponibilité des champs** (sans dates individuelles) pour la **survie globale (OS)**, les décès, les censures et le suivi depuis la **chirurgie** et depuis la **randomisation** (distinctes entre elles, ainsi que de la DFS et de la survie spécifique) ;
 > 4. la disponibilité des variables de stade (`pT`, `pN` et édition TNM), grade, marge chirurgicale (`R0/R1`), sexe, âge, traitement néoadjuvant/adjuvant et randomisation ;
@@ -58,10 +60,12 @@
 
 > Dear Data Custodian,
 >
-> We are preparing an academic secondary external validation study of a fully frozen postoperative prognostic model for pancreatic ductal adenocarcinoma (PDAC). Before submitting any formal request for individual-level data, could you indicate whether your team can provide a **strictly aggregated, non-identifying feasibility inventory** of the PRODIGE-24/CCTG PA6 cohort and associated specimens?
+> We are preparing an academic secondary external validation study of a postoperative prognostic model for pancreatic ductal adenocarcinoma (PDAC). We will freeze the model before evaluation. Before submitting any formal request for individual-level data, could you indicate whether your team can provide a **strictly aggregated, non-identifying feasibility inventory** of the PRODIGE-24/CCTG PA6 cohort and associated specimens?
+>
+> Please suppress small counts and any totals that would allow them to be inferred. An overall count is sufficient if a breakdown cannot be shared.
 >
 > **By treatment arm (`gemcitabine` / `mFOLFIRINOX`) and participating centre** (no individual dates or identifiers), separating the two populations below so participants are not unnecessarily excluded from the primary analysis, we would like to learn:
-> 1. **Primary H1 population (`C` vs `B`, and `C` vs `A`)**: the number of unique participants (upfront-resected R0/R1 ductal PDAC without neoadjuvant therapy) with simultaneously quantifiable **`INHBA`** expression (`ENSG00000122641`, distinguishing **RNA-seq** from any historical **microarrays** with deduplicated participant counts), usable **HES** slides/whole-slide images for independent stromal quantification (plus **HES vs H&E compatibility**), and complete clinical predictors;
+> 1. **Primary H1 population (`C` vs `B` primary, `C` vs `A` secondary in the same participants)**: the number of unique participants (upfront-resected R0/R1 ductal PDAC without neoadjuvant therapy) with simultaneously quantifiable **`INHBA`** expression (`ENSG00000122641`, distinguishing **RNA-seq** from any historical **microarrays** with deduplicated participant counts), usable **HES** slides/whole-slide images for independent stromal quantification (plus **HES vs H&E compatibility**), and complete clinical predictors;
 > 2. **Secondary H1 subset (`D0` / `D+`)**: among the primary population above, how many also have compatible **`COL1A1`** and **`POSTN`** measurements;
 > 3. exact **field definitions and availability** (no individual dates) for **overall survival (OS)**, death, censoring, and follow-up measured from **surgery** versus from **randomisation** (distinct from each other and from DFS and cancer-specific survival);
 > 4. availability of stage (`pT`, `pN` and TNM edition), grade, resection margin (`R0/R1`), sex, age, neoadjuvant/adjuvant treatment, and randomisation variables;

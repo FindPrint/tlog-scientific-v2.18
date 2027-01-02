@@ -73,8 +73,27 @@ def predict_fourth_inverse(
 def verify_four_scale_identity(
     v0: Fraction, v1: Fraction, v2: Fraction, v3: Fraction
 ) -> Fraction:
-    """Return exact residual (v3 - v2)*(v1 - v0) - (v2 - v1)^2 (zero iff flow-compatible)."""
+    """Return exact residual (v3 - v2)*(v1 - v0) - (v2 - v1)^2 (zero is necessary only)."""
     return (v3 - v2) * (v1 - v0) - (v2 - v1) ** 2
+
+
+def reduced_flow_status(
+    v0: Fraction, v1: Fraction, v2: Fraction, v3: Fraction
+) -> str:
+    """Classify positive exact reciprocals at four doubled scales.
+
+    This only tests a finite real k and a > 0 in the reduced recurrence.
+    It does not test the shared k=s(R-D) model or its parameter bounds.
+    A constant equilibrium permits infinitely many (q,c) pairs.
+    """
+    if min(v0, v1, v2, v3) <= 0:
+        raise ValueError("Inverse variances must be positive")
+    if v0 == v1:
+        return "constant_unidentified" if v0 == v2 == v3 else "incompatible"
+    q, c, predicted = predict_fourth_inverse(v0, v1, v2)
+    if q <= 0 or c <= 0 or predicted != v3:
+        return "incompatible"
+    return "compatible"
 
 
 def run_counterexample() -> dict[str, Any]:
@@ -86,6 +105,7 @@ def run_counterexample() -> dict[str, Any]:
     v3_actual = inverses[3]
     rel_error = abs(v3_hat - v3_actual) / v3_actual
     residual = verify_four_scale_identity(*inverses)
+    status = reduced_flow_status(*inverses)
     return {
         "synthetic_binary_grid": "16x16",
         "side_in_pixels": list(sides),
@@ -100,7 +120,9 @@ def run_counterexample() -> dict[str, Any]:
         "fourth_actual_variance": str(variances[3]),
         "relative_error_inverse": str(rel_error),
         "four_scale_identity_residual": str(residual),
-        "flow_compatible": residual == 0,
+        "four_scale_identity_holds": residual == 0,
+        "reduced_flow_status": status,
+        "flow_compatible": None if status == "constant_unidentified" else status == "compatible",
     }
 
 

@@ -26,7 +26,7 @@ L’[EGA](https://ega-archive.org/datasets/EGAD00001004548) répertorie un dép�
 
 Avant toute ouverture d’issues individuelles, demander uniquement des décomptes cumulés non identifiants et un dictionnaire de variables (sans dates individuelles ni identifiants), en précisant que le modèle pronostique sera **figé avant évaluation**. Afin d’éviter d’exclure inutilement des personnes de l’analyse principale, distinguer deux décomptes :
 
-- **Population principale H1 (`C` contre `B`, et `C` contre `A`)** :
+- **Population principale H1 (`C` contre `B` principal, `C` contre `A` secondaire sur les mêmes personnes)** :
   1. personnes uniques ayant un PDAC canalaire réséqué d’emblée R0/R1 sans traitement néoadjuvant, satisfaisant les critères H1 ;
   2. expression quantifiable d’**`INHBA`** (`ENSG00000122641`), en rapportant **séparément RNA-seq et puces (microarrays) historiques** (personnes uniques dédupliquées), histologie **H&E / HES** exploitable (compatibilité **HES vs H&E** vérifiée pour PRODIGE-24) et appariement exact tumeur–aliquote–lame permettant une lecture stromale en aveugle ;
   3. covariables cliniques (`sexe`, `pT`, `pN` + édition TNM, grade, marges, âge et traitement adjuvant), **définition et disponibilité des champs** de suivi, décès, censure et critère OS à 12 mois depuis le temps zéro retenu (**chirurgie vs randomisation** distinguées ; aucune date individuelle demandée).
@@ -67,7 +67,7 @@ The [EGA](https://ega-archive.org/datasets/EGAD00001004548) lists a PanCuRx RNA-
 
 Before access to individual outcomes, request only non-identifying aggregate counts and a data dictionary (no individual dates or identifiers), stating that the prognostic model will be **frozen before evaluation**. To avoid unnecessarily excluding participants from the primary analysis, report two distinct counts:
 
-- **Primary H1 population (`C` vs `B`, and `C` vs `A`)**:
+- **Primary H1 population (`C` vs `B` primary, `C` vs `A` secondary in the same participants)**:
   1. unique patients with upfront-resected R0/R1 ductal PDAC without neoadjuvant therapy meeting H1 eligibility;
   2. quantifiable **`INHBA`** expression (`ENSG00000122641`), reporting **RNA-seq and historical microarrays separately** (deduplicated unique patients), usable **H&E / HES** material (**HES vs H&E** compatibility verified for PRODIGE-24) and exact tumour–aliquot–slide linkage supporting blinded stromal scoring;
   3. clinical predictors (`sex`, `pT`, `pN` + TNM edition, grade, margins, age and adjuvant treatment), **field definitions and availability** for follow-up, death, censoring and 12-month OS from the selected time origin (**surgery vs randomisation** distinguished; no individual dates requested).

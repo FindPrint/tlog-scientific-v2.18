@@ -4,7 +4,7 @@
 > **Compagnon Markdown versionnable du document Word local `H1_APGI_Inventaire_EN_FR.docx` (hors dépôt).**
 > **Ne contacter aucun dépositaire avant approbation formelle du responsable scientifique, vérification des recouvrements et validation du plan d'analyse statistique (SAP).**
 > **Aucune donnée individuelle, aucune date individuelle, aucun identifiant, aucun résultat de survie, aucune image et aucun échantillon ne sont sollicités à cette étape.**
-> **Portée :** ce brouillon prépare uniquement l'évaluation de faisabilité d'un modèle pronostique `INHBA` figé avant évaluation (`H1` : `C` vs `B`, et `C` vs `A`). Il ne démontre ni causalité biologique, ni efficacité thérapeutique, ni nouveau remède.
+> **Portée :** ce brouillon prépare uniquement l'évaluation de faisabilité d'un modèle pronostique `INHBA` figé avant évaluation (`H1` : `C` vs `B` principal, `C` vs `A` secondaire sur les mêmes personnes). Il ne démontre ni causalité biologique, ni efficacité thérapeutique, ni nouveau remède.
 
 ---
 
@@ -21,7 +21,7 @@
 >
 > If permitted, please count each person once, keeping all preceding criteria at each step. Approximate totals are welcome. Please suppress small counts and any totals that could reveal them by subtraction. Mark unavailable counts as `unknown`.
 >
-> | Cumulative criteria (primary H1 population: `C` vs `B`, and `C` vs `A`) | People |
+> | Cumulative criteria (primary H1 population: `C` vs `B` primary, `C` vs `A` secondary in the same participants) | People |
 > |---|---|
 > | 1. Histologically confirmed PDAC, upfront R0/R1 resection, no neoadjuvant treatment. One index resection per person. | `[ ]` |
 > | 2. Reuse and linkage permitted for the proposed research. | `[ ]` |
@@ -54,7 +54,7 @@
 >
 > Si vos règles le permettent, comptez chaque personne une seule fois. Chaque ligne conserve les critères précédents. Des estimations suffisent. Masquez les petits effectifs et ceux qui permettraient de les déduire par soustraction. Indiquez `inconnu` si nécessaire.
 >
-> | Critères cumulatifs (population principale H1 : `C` contre `B`, et `C` contre `A`) | Personnes |
+> | Critères cumulatifs (population principale H1 : `C` contre `B` principal, `C` contre `A` secondaire sur les mêmes personnes) | Personnes |
 > |---|---|
 > | 1. PDAC canalaire confirmé, réséqué d'emblée R0/R1 sans traitement néoadjuvant. Un seul épisode par personne. | `[ ]` |
 > | 2. Réutilisation et appariement permis pour la recherche envisagée. | `[ ]` |

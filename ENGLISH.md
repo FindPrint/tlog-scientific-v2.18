@@ -46,7 +46,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip install -e ".[h2]"
 sha256sum -c SHA256SUMS.txt
-rm -rf results/* && .venv/bin/python reproduce.py && .venv/bin/pytest -v
+rm -rf results/* && .venv/bin/python reproduce.py && .venv/bin/python -m pytest -v
 .venv/bin/python scripts/verify_ci_contract.py --manifest RESULTS_SHA256SUMS_v2.23.0.txt --target-dir results --label MainResults
 .venv/bin/python study_b/fetch_stage_b_sources.py
 rm -rf study_b/results/* && .venv/bin/python study_b/run_stage_b1_pancreas_emtab6134.py && .venv/bin/python study_b/run_stage_b2_tlog_flow_ltstdb.py

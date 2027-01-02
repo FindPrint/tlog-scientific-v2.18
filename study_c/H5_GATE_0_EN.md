@@ -14,6 +14,8 @@ At fixed coefficients across scales, the [H3 flow](H3_PROOF_R11_FR_EN.md) implie
 
 $$(v_3 - v_2)(v_1 - v_0) = (v_2 - v_1)^2.$$
 
+**A zero residual is insufficient.** For positive reciprocals with $v_1 \ne v_0$, also check $q > 0$ and $c > 0$. Two synthetic 16 × 16 binary masks yield $(4,8,8,8)$ and $(4,16,64,256)$. Both satisfy the identity, yet the first requires $q = 0$ and the second $c = 0$. When $v_0 = v_1$, only a constant sequence is compatible and its coefficients remain unidentified. The [exact tests](../tests/test_h5_gate0_counterexample.py) concern the reduced recurrence with finite real $k$ and $a > 0$.
+
 **Exact counterexample.** On a synthetic `16 × 16` binary mask, at side lengths `1`, `2`, `4` and `8` pixels, the mean remains `1/2`. The variances are `1/4`, `5/32`, `1/8` and `1/16`. Their reciprocals are `4`, `32/5`, `8` and `16`. The first three yield $q = 2/3$ and $c = 56/15$, predicting a fourth reciprocal of `136/15` ($\approx 9.0667$), whereas the actual value is `16` (relative error `13/30`, or `43.33%`). This rules out automatic validity for arbitrary geometry. Performance on human tissue remains unknown. See the [exact rational computation](h5_gate0_counterexample.py).
 
 ## Limits and gate conditions

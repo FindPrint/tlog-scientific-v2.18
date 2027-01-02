@@ -14,6 +14,8 @@ Pour $v_j = 1/u_j$, le [flot de H3, §4](H3_PROOF_R11_FR_EN.md) impose, à coeff
 
 $$(v_3 - v_2)(v_1 - v_0) = (v_2 - v_1)^2.$$
 
+**Un résidu nul ne suffit pas.** Pour quatre inverses positifs avec $v_1 \ne v_0$, vérifier aussi $q > 0$ et $c > 0$. Deux masques binaires synthétiques de 16 × 16 donnent les profils $(4,8,8,8)$ et $(4,16,64,256)$. Les deux satisfont l’égalité, mais le premier impose $q = 0$ et le second $c = 0$. Si $v_0 = v_1$, seule une suite constante est compatible et ses coefficients restent indéterminés. Les [tests exacts](../tests/test_h5_gate0_counterexample.py) concernent la récurrence réduite avec $k$ réel fini et $a > 0$.
+
 **Contre-exemple exact.** Sur un masque binaire synthétique de `16 × 16`, aux côtés `1`, `2`, `4` et `8` pixels, la moyenne reste `1/2`. Les variances valent `1/4`, `5/32`, `1/8`, `1/16`. Les inverses donnent `4`, `32/5`, `8`, `16`. Les trois premières valeurs donnent $q = 2/3$ et $c = 56/15$, et prédisent `136/15` ($\approx 9{,}0667$) pour la dernière, qui vaut `16` (écart relatif `13/30`, soit `43,33 %`). Ce calcul réfute une validité automatique pour toute géométrie. Il ne tranche rien sur les lames humaines. Voir [le calcul en fractions exactes](h5_gate0_counterexample.py).
 
 ## Limites et conditions de passage
