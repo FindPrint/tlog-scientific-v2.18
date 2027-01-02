@@ -11,8 +11,8 @@
 
 - **Essai randomisé parent** : PRODIGE-24 / CCTG PA6 (`493` patients randomisés, adjuvant `gemcitabine` vs `mFOLFIRINOX`).
 - **GemPred (`PMID 37963313`, *JCO* 2024)** : rapporte `350` spécimens FFPE analysés par RNA-seq (`167` gemcitabine, `183` mFOLFIRINOX).
-- **PANCpAInt / PANCprAId (`PMID 42507965`, *JCO* 2026, DOI `10.1200/JCO-26-00327`)** : rapporte `366` spécimens chirurgicaux disponibles, `313` cas évaluables avec lames H&E, et **`309` tumeurs avec RNA-seq et H&E disponibles**.
-- **Statut exact dans le programme H1** : **`CANDIDAT CONTRÔLÉ DÉJÀ PUBLIÉ — VALIDATION EXTERNE SECONDAIRE UNIQUEMENT`** (ne **jamais** qualifier cette cohorte de « vierge »). Les analyses publiées portent principalement sur la DFS et la survie spécifique au cancer ; l'effectif rapporté `n = 309` reste inférieur aux planchers exploratoires de précision (`350` / `750`) et très inférieur au seuil de puissance de `80 %` pour `δ = 0.010`.
+- **PANCpAInt / PANCprAId (`PMID 42507965`, *JCO* 2026, DOI `10.1200/JCO-26-00327`)** : rapporte `366` spécimens chirurgicaux disponibles, `313` cas évaluables avec lames **HES** (hématoxyline, éosine, safran), et **`309` tumeurs avec RNA-seq et HES disponibles**.
+- **Statut exact dans le programme H1** : **`CANDIDAT CONTRÔLÉ DÉJÀ PUBLIÉ — VALIDATION EXTERNE SECONDAIRE UNIQUEMENT`** (ne **jamais** qualifier cette cohorte de « vierge »). Les analyses publiées portent principalement sur la DFS et la survie spécifique au cancer ; l'effectif rapporté `n = 309` reste inférieur aux planchers exploratoires de précision (`350` / `750`) et, dans le scénario synthétique `r4` (`ΔBrier = −0,015`), la probabilité simulée de succès est de `11,8 %` pour le critère de Brier seul et de `9,8 %` pour la règle conjointe avec calibration (non confirmatoire).
 
 ---
 
@@ -35,16 +35,17 @@
 >
 > Nous préparons une étude académique de validation externe secondaire d'un modèle pronostique postopératoire de l'adénocarcinome canalaire du pancréas (PDAC), entièrement figé avant application. Avant toute demande formelle d'accès à des données individuelles, pourriez-vous nous indiquer si votre équipe peut fournir un **inventaire strictement agrégé et non individuel** de la cohorte PRODIGE-24/CCTG PA6 et de ses matériels associés ?
 >
-> Nous souhaiterions connaître, **par bras de traitement (`gemcitabine` / `mFOLFIRINOX`) et par centre** :
-> 1. le nombre de sujets disposant simultanément d'un RNA-seq quantifiable (`INHBA` / `COL1A1` / `POSTN`), de lames H&E / images WSI exploitables pour une quantification stromale indépendante, et des variables cliniques complètes ;
-> 2. la définition exacte et les dates disponibles pour la **survie globale (OS)**, les décès, les censures et le suivi (ainsi que la distinction avec la DFS et la survie spécifique) ;
-> 3. la disponibilité des variables de stade (`pT`, `pN`), grade, marge chirurgicale (`R0/R1`), sexe, âge, traitement néoadjuvant/adjuvant et randomisation ;
-> 4. les exclusions, doublons, échantillons répétés et règles d'appariement patient–aliquote ;
-> 5. tout chevauchement potentiel avec les cohortes transcriptomiques ou histologiques déjà publiées (`TCGA-PAAD`, `CPTAC-3`, `E-MTAB-6134`, `GSE85916`, `GEO`) ;
-> 6. les restrictions de consentement, d'éthique, de transfert et de publication ;
-> 7. la procédure d'accès contrôlé, les délais, les frais éventuels et les exigences de collaboration.
+> Nous souhaiterions connaître, **par bras de traitement (`gemcitabine` / `mFOLFIRINOX`) et par centre** (sans aucune date individuelle ni identifiant), en séparant les deux populations ci-dessous afin d'éviter d'exclure inutilement des participants de l'analyse principale :
+> 1. **Population principale H1 (`C` vs `B`, et `C` vs `A`)** : le nombre de sujets uniques (PDAC canalaire réséqué d'emblée R0/R1 sans traitement néoadjuvant) disposant simultanément d'une expression quantifiable d'**`INHBA`** (`ENSG00000122641`, en distinguant **RNA-seq** et éventuelles **puces/microarrays** avec déduplication des personnes), de lames **HES** / images WSI exploitables pour une quantification stromale indépendante (et de la **compatibilité HES vs H&E**), et des variables cliniques complètes ;
+> 2. **Sous-ensemble secondaire H1 (`D0` / `D+`)** : parmi la population principale ci-dessus, combien disposent également de mesures compatibles pour **`COL1A1`** et **`POSTN`** ;
+> 3. la **définition exacte et la disponibilité des champs** (sans dates individuelles) pour la **survie globale (OS)**, les décès, les censures et le suivi depuis la **chirurgie** et depuis la **randomisation** (distinctes entre elles, ainsi que de la DFS et de la survie spécifique) ;
+> 4. la disponibilité des variables de stade (`pT`, `pN` et édition TNM), grade, marge chirurgicale (`R0/R1`), sexe, âge, traitement néoadjuvant/adjuvant et randomisation ;
+> 5. les exclusions, doublons, échantillons répétés et règles d'appariement patient–aliquote–lame ;
+> 6. tout chevauchement potentiel avec les cohortes transcriptomiques ou histologiques déjà publiées (`TCGA-PAAD`, `CPTAC-3`, `E-MTAB-6134`, `GSE85916`, `GEO`), y compris après recodage des identifiants ;
+> 7. les restrictions de consentement, d'éthique, de transfert et de publication ;
+> 8. la procédure d'accès contrôlé, les délais, les frais éventuels et les exigences de collaboration.
 >
-> À cette étape, nous ne sollicitons **aucun fichier individuel ni aucune donnée de survie**. Nous cherchons uniquement à déterminer si une validation externe secondaire d'un modèle figé est faisable et conforme aux autorisations existantes. Nous tenons à votre disposition le synopsis de protocole et le plan d'analyse statistique pour examen.
+> Le modèle pronostique sera **entièrement figé avant son évaluation**. À cette étape, nous ne sollicitons **aucun fichier individuel, aucune date individuelle ni aucune donnée de survie**. Nous cherchons uniquement à déterminer si une validation externe secondaire d'un modèle figé est faisable et conforme aux autorisations existantes. Nous tenons à votre disposition le synopsis de protocole et le plan d'analyse statistique pour examen.
 >
 > Cordialement,  
 > [Nom, affiliation, responsable scientifique et coordonnées]
@@ -59,16 +60,17 @@
 >
 > We are preparing an academic secondary external validation study of a fully frozen postoperative prognostic model for pancreatic ductal adenocarcinoma (PDAC). Before submitting any formal request for individual-level data, could you indicate whether your team can provide a **strictly aggregated, non-identifying feasibility inventory** of the PRODIGE-24/CCTG PA6 cohort and associated specimens?
 >
-> **By treatment arm (`gemcitabine` / `mFOLFIRINOX`) and participating centre**, we would like to learn:
-> 1. the number of participants with simultaneously quantifiable RNA sequencing (`INHBA` / `COL1A1` / `POSTN`), usable H&E slides/whole-slide images for independent stromal quantification, and complete clinical predictors;
-> 2. exact definitions and available dates for **overall survival (OS)**, death, censoring, and follow-up (distinct from DFS and cancer-specific survival);
-> 3. availability of stage (`pT`, `pN`), grade, resection margin (`R0/R1`), sex, age, neoadjuvant/adjuvant treatment, and randomisation variables;
-> 4. exclusions, duplicate or repeated specimens, and patient–aliquot linkage rules;
-> 5. any potential overlap with previously published transcriptomic or histology cohorts (`TCGA-PAAD`, `CPTAC-3`, `E-MTAB-6134`, `GSE85916`, `GEO`);
-> 6. consent, ethics, data-transfer, and publication restrictions;
-> 7. the controlled-access process, timelines, fees (if any), and collaboration requirements.
+> **By treatment arm (`gemcitabine` / `mFOLFIRINOX`) and participating centre** (no individual dates or identifiers), separating the two populations below so participants are not unnecessarily excluded from the primary analysis, we would like to learn:
+> 1. **Primary H1 population (`C` vs `B`, and `C` vs `A`)**: the number of unique participants (upfront-resected R0/R1 ductal PDAC without neoadjuvant therapy) with simultaneously quantifiable **`INHBA`** expression (`ENSG00000122641`, distinguishing **RNA-seq** from any historical **microarrays** with deduplicated participant counts), usable **HES** slides/whole-slide images for independent stromal quantification (plus **HES vs H&E compatibility**), and complete clinical predictors;
+> 2. **Secondary H1 subset (`D0` / `D+`)**: among the primary population above, how many also have compatible **`COL1A1`** and **`POSTN`** measurements;
+> 3. exact **field definitions and availability** (no individual dates) for **overall survival (OS)**, death, censoring, and follow-up measured from **surgery** versus from **randomisation** (distinct from each other and from DFS and cancer-specific survival);
+> 4. availability of stage (`pT`, `pN` and TNM edition), grade, resection margin (`R0/R1`), sex, age, neoadjuvant/adjuvant treatment, and randomisation variables;
+> 5. exclusions, duplicate or repeated specimens, and patient–aliquot–slide linkage rules;
+> 6. any potential overlap with previously published transcriptomic or histology cohorts (`TCGA-PAAD`, `CPTAC-3`, `E-MTAB-6134`, `GSE85916`, `GEO`), including under recoded identifiers;
+> 7. consent, ethics, data-transfer, and publication restrictions;
+> 8. the controlled-access process, timelines, fees (if any), and collaboration requirements.
 >
-> We are **not requesting any individual-level files or survival data at this stage**. We seek only to determine whether secondary external validation of a fully frozen model is feasible and consistent with existing approvals. A protocol synopsis and statistical analysis plan are available for review.
+> The prognostic model will be **fully frozen before evaluation**. We are **not requesting any individual-level files, individual dates, or survival data at this stage**. We seek only to determine whether secondary external validation of a fully frozen model is feasible and consistent with existing approvals. A protocol synopsis and statistical analysis plan are available for review.
 >
 > Sincerely,  
 > [Name, affiliation, principal investigator, and contact details]
